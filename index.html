@@ -118,6 +118,13 @@
       /* ---- copyable heading anchors -------------------------------------- */
 
       h2, h3 { position: relative; }
+      h3 {
+        font: 400 0.72rem/1 var(--mono);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--dim);
+        margin: 1.9rem 0 1rem;
+      }
       .anchor {
         margin-left: 0.6ch;
         border-bottom: none;
@@ -518,19 +525,29 @@
       <section id="kitchens">
         <h2>Implementations<a class="anchor" href="#kitchens" aria-label="Copy link to this heading">#</a></h2>
         <p>
-          Kitchens, in order of use. Only the first is current; the others are
-          left standing because the papers point at them.
+          Kitchens, present and past. The present ones are maintained; the past
+          ones are left standing because the papers, and anyone who built on
+          them, point at them.
         </p>
+        <h3 id="present">Present<a class="anchor" href="#present" aria-label="Copy link to this heading">#</a></h3>
         <ul class="links">
           <li>
             <span class="what">fumola</span>
-            <span class="desc"><a href="https://github.com/Adapton/fumola">Rust &mdash; current</a>
-            <small>A language of its own, rather than a library. See <a href="#now">above</a>.</small></span>
+            <span class="desc"><a href="https://github.com/Adapton/fumola">Rust &mdash; a language</a>
+            <small>Adapton as the execution model of a language of its own, with symbolic space and time. See <a href="#now">above</a> and <a href="https://fumola.org/">fumola.org</a>.</small></span>
           </li>
           <li>
+            <span class="what">adapton-rs</span>
+            <span class="desc"><a href="https://github.com/Adapton/adapton-rs">Rust &mdash; a library</a>
+            <small>Adapton for ordinary Rust programs, with Fumola&rsquo;s primitives and semantics: named cells and thunks over Rust data, with allocation, read and force edges as Nominal Adapton gives them. On <a href="https://crates.io/crates/adapton-rs">crates.io</a> since December 2026; measured in Hazel report <a href="https://matthewhammer.org/hazel/reports/094/">94</a>.</small></span>
+          </li>
+        </ul>
+        <h3 id="past">Past<a class="anchor" href="#past" aria-label="Copy link to this heading">#</a></h3>
+        <ul class="links">
+          <li>
             <span class="what">adapton.rust</span>
-            <span class="desc"><a href="https://github.com/adapton/adapton.rust">Rust &mdash; a library</a>
-            <small>Adapton as a crate: <a href="https://docs.rs/adapton/">documentation</a>, last published December 2019.</small></span>
+            <span class="desc"><a href="https://github.com/adapton/adapton.rust">Rust &mdash; the first library, 2016&ndash;2019</a>
+            <small>The <a href="https://crates.io/crates/adapton"><code>adapton</code> crate</a> and its <a href="https://docs.rs/adapton/0.3">documentation</a>; archived, with adapton-rs as its successor.</small></span>
           </li>
           <li>
             <span class="what">fungi-lang.rust</span>
