@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+<meta name="theme-support" content="data-theme">
 <!-- nav: begin --><script src="https://matthewhammer.org/nav/nav.js"></script><!-- nav: end -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Adapton</title>
@@ -13,24 +14,48 @@
     <style>
       /* Same palette as the Fumola page, which takes it from the Fumola VS Code
          theme. Same family of work, so: same paint. */
+      /* (Matthew, 2026-12-12: the nav bar's auto / light / dark drives the whole page) Light by default; the dark
+         palette, the original one, under the system's dark preference unless light is chosen, and when dark is. */
       :root {
-        --bg:    #000000;
-        --panel: #0b0b0d;
-        --rule:  #212124;
-        --fg:    #d4d4d4;
-        --dim:   #7d7d82;
+        color-scheme: light;
+        --bg:    #ffffff;
+        --panel: #f5f5f6;
+        --rule:  #e3e3e6;
+        --fg:    #1f1f1f;
+        --dim:   #6b6b70;
 
-        --green: #6A9955;  /* comment    */
-        --blue:  #569CD6;  /* keyword    */
-        --type:  #a989d0;  /* type name  */
-        --sym:   #a086a5;  /* symbol     */
-        --op:    #9999dd;  /* operator   */
-        --eff:   #ffaaaa;  /* := and @   */
-        --str:   #c87e60;  /* string     */
-        --var:   #f6ead2;  /* identifier */
+        --green: #3f7d2c;  /* comment    */
+        --blue:  #0451a5;  /* keyword    */
+        --type:  #267f99;  /* type name  */
+        --sym:   #7a3e9d;  /* symbol     */
+        --op:    #3b3bb3;  /* operator   */
+        --eff:   #b8323a;  /* := and @   */
+        --str:   #a31515;  /* string     */
+        --var:   #001080;  /* identifier */
+
+        --link-rule:  #b9cbe3;
+        --link-hover: #0b63c4;
+        --link-hover-rule: #6b95cf;
+        --hover-rule: #c4c4ca;
 
         --ui:   "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
         --mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      /* Same palette as the Fumola page, which takes it from the Fumola VS Code
+         theme. Same family of work, so: same paint. */
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          color-scheme: dark;
+          --bg: #000000; --panel: #0b0b0d; --rule: #212124; --fg: #d4d4d4; --dim: #7d7d82;
+          --green: #6A9955; --blue: #569CD6; --type: #a989d0; --sym: #a086a5; --op: #9999dd; --eff: #ffaaaa; --str: #c87e60; --var: #f6ead2;
+          --link-rule: #2b3f52; --link-hover: #7db6e8; --link-hover-rule: #4a7ba6; --hover-rule: #3a3a40;
+        }
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #000000; --panel: #0b0b0d; --rule: #212124; --fg: #d4d4d4; --dim: #7d7d82;
+        --green: #6A9955; --blue: #569CD6; --type: #a989d0; --sym: #a086a5; --op: #9999dd; --eff: #ffaaaa; --str: #c87e60; --var: #f6ead2;
+        --link-rule: #2b3f52; --link-hover: #7db6e8; --link-hover-rule: #4a7ba6; --hover-rule: #3a3a40;
       }
 
       * { box-sizing: border-box; }
@@ -88,8 +113,8 @@
       p { margin: 0 0 1.05rem; }
       p:last-child { margin-bottom: 0; }
 
-      a { color: var(--blue); text-decoration: none; border-bottom: 1px solid #2b3f52; }
-      a:hover { color: #7db6e8; border-bottom-color: #4a7ba6; }
+      a { color: var(--blue); text-decoration: none; border-bottom: 1px solid var(--link-rule); }
+      a:hover { color: var(--link-hover); border-bottom-color: var(--link-hover-rule); }
 
       strong { font-weight: 600; color: var(--var); }
       em { color: var(--fg); }
@@ -293,7 +318,7 @@
         color: var(--fg);
         cursor: pointer;
       }
-      .outline-toggle:hover { border-color: #3a3a40; }
+      .outline-toggle:hover { border-color: var(--hover-rule); }
       .outline-toggle:focus-visible { outline: 1px solid var(--eff); outline-offset: 2px; }
       .outline-toggle svg { width: 1.15rem; height: 1.15rem; display: block; }
       .outline-toggle .bars { display: block; }
