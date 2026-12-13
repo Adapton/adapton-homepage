@@ -429,56 +429,62 @@
         </div>
         <p class="tagline">
           Programming language abstractions for <strong>incremental
-          computation</strong>: a program's run leaves behind a graph of what it
-          named, read and demanded, and that graph is what the next run repairs
-          instead of redoing.
+          computation</strong>: a run leaves behind a graph of what it named,
+          read and demanded, and the next run repairs that graph instead of
+          starting over.
         </p>
         <p class="masthead-note">
-          Adapton is not one implementation. It is a recipe &mdash; a handful of
-          primitives and the rules for running them &mdash; set down in papers
-          since 2014 and cooked in several languages since.
+          Adapton is a recipe, not one implementation: a handful of primitives
+          and the rules for running them, set down in papers since 2014.
         </p>
       </header>
 
       <section id="now">
         <h2>Where the recipe is cooking<a class="anchor" href="#now" aria-label="Copy link to this heading">#</a></h2>
         <p class="lede">
-          A recipe outlives its kitchens. <a href="https://fumola.org/">Fumola</a>
-          is the one it is cooking in now &mdash; the fullest expression of
-          Adapton so far, and by a distance the most written down.
+          Three implementations, held to one standard.
+          <a href="https://github.com/Adapton/fumola">Fumola</a>,
+          <a href="https://github.com/Adapton/adapton-rs">adapton-rs</a> and
+          <a href="https://github.com/Adapton/adapton-ml">adapton-ml</a> log the
+          same history for the same program &mdash; every event, node version and
+          edge, in order &mdash; and none is canonical.
         </p>
         <p>
-          Fumola is an experimental language whose surface is ordinary
-          &mdash; functions, records, variants, modules, borrowed from
-          <a href="https://github.com/caffeinelabs/motoko.rs">Motoko</a> &mdash; and
-          whose execution model is Adapton. Its incremental primitives are this
-          project's, extended with symbolic space and time, and a program can
-          read back the graph its own run left behind, as ordinary data.
+          <strong>adapton-rs</strong> and <strong>adapton-ml</strong> are Adapton as
+          libraries for Rust and OCaml: named cells and thunks over the
+          language&rsquo;s own data, with a fast performance mode and a history
+          mode that keeps the full log.
         </p>
         <p>
-          Its page is the one to read: the primitives one at a time, the two
-          modes a program runs in, the two semantics the runtime implements,
-          the papers underneath, and a console running the whole thing,
-          compiled to WebAssembly, in the browser. Fumola also runs inside
-          <a href="https://hazel.org">Hazel</a>, a live programming
-          environment, where editing a program re-forces the same named thunk
-          &mdash; which is what an incremental edit was always meant to be.
+          <strong>Fumola</strong> is a language with a niche of its own: live
+          programming against a demanded computation graph, without enforced
+          type-checking. It builds the primitives into the language more deeply
+          than a library can: names with symbolic space and time, and programs
+          that read back the graph their own run left behind. It runs inside
+          <a href="https://hazel.org">Hazel</a>;
+          <a href="https://fumola.org/">fumola.org</a> explains it, with a console
+          to type into.
         </p>
         <ul class="links">
           <li>
-            <span class="what">fumola.org</span>
-            <span class="desc"><a href="https://fumola.org/">The language, explained</a>
-            <small>The primitives, the semantics, the history, and a Fumola console you can type into.</small></span>
+            <span class="what">adapton-consensus</span>
+            <span class="desc"><a href="https://github.com/Adapton/adapton-consensus">The standard, and how it changes</a>
+            <small>The shared experiments, the agreed history, and the check each implementation runs against it. <a href="#consensus">Below</a>.</small></span>
           </li>
           <li>
-            <span class="what">Adapton/fumola</span>
-            <span class="desc"><a href="https://github.com/Adapton/fumola">The implementation</a>
-            <small>Rust, with the Fumola module library and the examples alongside it.</small></span>
+            <span class="what">adapton-rs</span>
+            <span class="desc"><a href="https://github.com/Adapton/adapton-rs">Rust &mdash; a library</a>
+            <small>On <a href="https://crates.io/crates/adapton-rs">crates.io</a>.</small></span>
           </li>
           <li>
-            <span class="what">adapton-recipe</span>
-            <span class="desc"><a href="https://github.com/matthewhammer/adapton-recipe">The Extended Adapton Recipe</a>
-            <small>The recipe itself, written out: demanded computation graphs with symbolic space and time. What Fumola implements.</small></span>
+            <span class="what">adapton-ml</span>
+            <span class="desc"><a href="https://github.com/Adapton/adapton-ml">OCaml &mdash; a library</a>
+            <small>Ported from adapton-rs in December 2026.</small></span>
+          </li>
+          <li>
+            <span class="what">fumola</span>
+            <span class="desc"><a href="https://fumola.org/">Rust &mdash; a language</a>
+            <small>Live programming against a demanded computation graph; <a href="https://github.com/Adapton/fumola">the implementation</a>.</small></span>
           </li>
           <li>
             <span class="what">replayground</span>
@@ -488,24 +494,74 @@
         </ul>
       </section>
 
+      <section id="consensus">
+        <h2>One semantics, three implementations<a class="anchor" href="#consensus" aria-label="Copy link to this heading">#</a></h2>
+        <p class="lede">
+          <a href="https://github.com/Adapton/adapton-consensus">adapton-consensus</a>
+          defines what Adapton means: the history all three implementations agree
+          on, for a set of shared experiments, is the standard.
+        </p>
+        <p>
+          Each implementation logs events, node versions and edges with the same
+          identities: a node is its name, its time, and the step that made this
+          version; edges are numbered in order. Agreement means the same items in
+          the same order, up to how each language prints values and functions.
+          On the first experiment, a lazy incremental merge sort with 20 kept
+          removals, the three agree on all 21,536 events, and every output is
+          right.
+        </p>
+        <h3 id="changes">Changing the semantics<a class="anchor" href="#changes" aria-label="Copy link to this heading">#</a></h3>
+        <p>
+          Every pull request to an implementation runs the shared experiments and
+          compares its history with the standard. Then one of two things
+          happens:
+        </p>
+        <ul class="steps">
+          <li>
+            <strong>A change that drifts</strong> fails its own check, which names the
+            first differing item, and conforms again before merging. The standard
+            stays put.
+          </li>
+          <li>
+            <strong>A new semantics</strong> can come from any implementation: a pull
+            request to adapton-consensus updates the standard and says what changes
+            and why. The other two follow with analogous changes. It is accepted
+            only when all three reproduce it, and the four pull requests merge
+            together. Each change is logged in the repository&rsquo;s
+            <a href="https://github.com/Adapton/adapton-consensus/blob/main/HISTORY.md">history</a>.
+          </li>
+        </ul>
+        <p class="aside">
+          The rules: its <a href="https://github.com/Adapton/adapton-consensus/blob/main/WORKFLOW.md">workflow</a>.
+          The first decision made this way: a thunk is compared by the values its
+          body uses, not by everything in scope.
+        </p>
+        <h3 id="formal">The recipe, formally<a class="anchor" href="#formal" aria-label="Copy link to this heading">#</a></h3>
+        <p>
+          The formal recipe document, the
+          <a href="https://github.com/matthewhammer/adapton-recipe">Extended Adapton Recipe</a>,
+          is a work in progress: demanded computation graphs with symbolic space
+          and time, as inference rules. It will soon be integrated with the
+          official implementation semantics, as the source of truth the standard
+          answers to. The process above stays the same.
+        </p>
+      </section>
+
       <section id="recipe">
         <h2>The recipe, in short<a class="anchor" href="#recipe" aria-label="Copy link to this heading">#</a></h2>
         <p>
-          A program is run so that changing its input does not mean running it
-          again. As it executes it builds a <strong>demanded computation
-          graph</strong>: <em>cells</em>, which hold values, and
-          <em>thunks</em>, which are suspended computations, with an edge for
-          every action a thunk took &mdash; every cell it wrote, every cell it
-          read, every thunk it forced &mdash; kept in the order it took them.
+          Adapton runs a program so that a changed input doesn't mean running it
+          again. The run builds a <strong>demanded computation graph</strong>:
+          <em>cells</em> hold values, <em>thunks</em> are suspended computations,
+          and every action a thunk takes &mdash; each write, read and force &mdash;
+          is an edge, kept in order.
         </p>
         <p>
-          The graph exists so that a later run can be <em>repaired</em> rather
-          than redone. When a cell changes, the thunks that read it are the
-          ones whose results are in question; the rest of the graph is still
-          good, and is reused as it stands. What makes this addressable at all
-          is that every cell and thunk has a <strong>name</strong>: the run
-          after the edit has to recognise the node it is about to recompute as
-          the same node as last time, and a name is how it does.
+          A later run <em>repairs</em> the graph instead of redoing it: when a cell
+          changes, only the thunks that read it are in question, and the rest is
+          reused. <strong>Names</strong> make this possible: every cell and thunk
+          has one, so the run after an edit recognizes a node as the same node as
+          last time.
         </p>
         <pre><code><span class="k">thunk</span> { <span class="v">e</span> }                <span class="c">// suspend a computation</span>
 <span class="sy">`n</span> <span class="eff">:=</span> <span class="v">e</span>                    <span class="c">// put: write the cell named `n</span>
@@ -515,10 +571,8 @@
 <span class="k">force</span>(<span class="sy">`n</span> <span class="eff">:=</span> <span class="k">thunk</span> { <span class="v">e</span> })   <span class="c">// the idiom: name it, store it, demand it.</span>
                            <span class="c">// running it again with the same name is an edit</span></code></pre>
         <p class="aside">
-          Two papers are between them the whole of that: the first is the
-          machinery, the second is what makes it addressable. Everything after
-          them has been a matter of saying it more precisely, or building it
-          somewhere new.
+          Two papers hold all of it: the first is the machinery, the second the
+          names. Later work says it more precisely, or builds it somewhere new.
         </p>
       </section>
 
@@ -530,9 +584,8 @@
             <span class="pub-authors">Matthew A. Hammer, Khoo Yit Phang, Michael Hicks, Jeffrey S. Foster</span>
             <span class="pub-venue">PLDI 2014 &middot; pp. 156&ndash;166 &middot; doi:10.1145/2594291.2594324</span>
             <span class="pub-why">
-              Adapton itself. Demand drives the computation, the demanded
-              computation graph records what that demand touched, and the graph
-              is what a later run repairs.
+              Adapton itself: demand drives the computation, and the graph of what it
+              touched is what a later run repairs.
             </span>
           </li>
           <li>
@@ -540,9 +593,8 @@
             <span class="pub-authors">Matthew A. Hammer, Jana Dunfield, Kyle Headley, Nicholas Labich, Jeffrey S. Foster, Michael Hicks, David Van Horn</span>
             <span class="pub-venue">OOPSLA 2015 &middot; pp. 748&ndash;766 &middot; doi:10.1145/2814270.2814305</span>
             <span class="pub-why">
-              Names, made explicit and first-class. Without them a second run
-              has to infer which node is which; with them, reuse becomes
-              something a program can control deliberately.
+              Names, explicit and first-class: without them a later run must guess
+              which node is which; with them, a program controls reuse.
             </span>
           </li>
         </ul>
@@ -563,21 +615,26 @@
       <section id="kitchens">
         <h2>Implementations<a class="anchor" href="#kitchens" aria-label="Copy link to this heading">#</a></h2>
         <p>
-          Kitchens, present and past. The present ones are maintained; the past
-          ones are left standing because the papers, and anyone who built on
-          them, point at them.
+          Present and past. The present ones are maintained and held to one
+          standard (<a href="#consensus">above</a>); the past ones stay because
+          the papers point at them.
         </p>
         <h3 id="present">Present<a class="anchor" href="#present" aria-label="Copy link to this heading">#</a></h3>
         <ul class="links">
           <li>
             <span class="what">fumola</span>
             <span class="desc"><a href="https://github.com/Adapton/fumola">Rust &mdash; a language</a>
-            <small>Adapton as the execution model of a language of its own, with symbolic space and time. See <a href="#now">above</a> and <a href="https://fumola.org/">fumola.org</a>.</small></span>
+            <small>A language with Adapton as its execution model, for live programming without enforced type-checking. See <a href="#now">above</a> and <a href="https://fumola.org/">fumola.org</a>.</small></span>
           </li>
           <li>
             <span class="what">adapton-rs</span>
             <span class="desc"><a href="https://github.com/Adapton/adapton-rs">Rust &mdash; a library</a>
-            <small>Adapton for ordinary Rust programs, with Fumola&rsquo;s primitives and semantics: named cells and thunks over Rust data, with allocation, read and force edges as Nominal Adapton gives them. On <a href="https://crates.io/crates/adapton-rs">crates.io</a> since December 2026; measured in Hazel report <a href="https://matthewhammer.org/hazel/reports/094/">94</a>.</small></span>
+            <small>Adapton for Rust programs. On <a href="https://crates.io/crates/adapton-rs">crates.io</a> since December 2026; measured in Hazel report <a href="https://matthewhammer.org/hazel/reports/094/">94</a>.</small></span>
+          </li>
+          <li>
+            <span class="what">adapton-ml</span>
+            <span class="desc"><a href="https://github.com/Adapton/adapton-ml">OCaml &mdash; a library</a>
+            <small>Adapton for OCaml programs, ported from adapton-rs in December 2026.</small></span>
           </li>
         </ul>
         <h3 id="past">Past<a class="anchor" href="#past" aria-label="Copy link to this heading">#</a></h3>
@@ -604,9 +661,8 @@
           </li>
         </ul>
         <p class="aside">
-          The first two prototypes, in OCaml and Python circa 2014, were
-          Mercurial repositories on Bitbucket and did not survive its removal
-          of Mercurial hosting.
+          The first two prototypes (OCaml and Python, 2014) lived in Mercurial on
+          Bitbucket, and were lost when Bitbucket dropped Mercurial.
         </p>
       </section>
 
@@ -634,11 +690,11 @@
         <p>
           Ryan Vandersmith built
           <a href="https://github.com/rvanasa/fungi-vis">Human-Fungi
-          Interface</a>, the web interface to Fungi: it pretty-printed the code
-          and its traces, ran the program in the browser, and drew the
-          type-and-effect derivations themselves. It is the first of the
-          <a href="https://fumola.org/#views">three interfaces</a> this work has
-          had, and the only one so far to have shown the types.
+          Interface</a>, Fungi&rsquo;s web interface: it pretty-printed code and
+          traces, ran programs in the browser, and drew the type-and-effect
+          derivations. It is the first of this work&rsquo;s
+          <a href="https://fumola.org/#views">three interfaces</a>, and the only one
+          yet to show types.
         </p>
         <p class="aside">
           The academic work was funded by a Facebook Faculty Research Award
@@ -649,22 +705,20 @@
         </p>
         <p class="aside">
           The names above are a summary. The full record &mdash; every
-          contributor to every implementation, what each one built, the
-          attributions this page owes, and what is still missing from it
-          &mdash; is kept as
-          <a href="https://github.com/Adapton/adapton-homepage/issues/1">an
-          issue that stays open</a>. Corrections and additions are welcome
-          there from anyone, including from the people named.
+          contributor, what each built, and what is still missing &mdash; is
+          <a href="https://github.com/Adapton/adapton-homepage/issues/1">an open
+          issue</a>; corrections are welcome from anyone, including the people
+          named.
         </p>
       </section>
 
       <footer>
         Built from <code>index.html</code> on the <code>gh-pages</code> branch of
         <a href="https://github.com/Adapton/adapton-homepage">Adapton/adapton-homepage</a>.
-        The bonsai is the project's own, first planted here in 2017 and redrawn now
-        for a dark ground, with the half of it that was always below the line. The
-        <a href="lab-results/">lab results</a> from the Rust library are still
-        here, as published.
+        The bonsai is the project's own, planted here in 2017 and redrawn for a
+        dark ground, with the half that was always below the line. The Rust
+        library's <a href="lab-results/">lab results</a> are still here, as
+        published.
       </footer>
     </main>
     <script>
