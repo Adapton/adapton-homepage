@@ -442,10 +442,11 @@
       <section id="now">
         <h2>Where the recipe is cooking<a class="anchor" href="#now" aria-label="Copy link to this heading">#</a></h2>
         <p class="lede">
-          Three implementations, held to one standard.
+          Four members, held to one standard.
           <a href="https://github.com/Adapton/fumola">Fumola</a>,
-          <a href="https://github.com/Adapton/adapton-rs">adapton-rs</a> and
-          <a href="https://github.com/Adapton/adapton-ml">adapton-ml</a> log the
+          <a href="https://github.com/Adapton/adapton-rs">adapton-rs</a>,
+          <a href="https://github.com/Adapton/adapton-ml">adapton-ml</a> and
+          <a href="https://github.com/Adapton/adapton-lean">adapton-lean</a> log the
           same history for the same program &mdash; every event, node version and
           edge, in order &mdash; and none is canonical.
         </p>
@@ -465,6 +466,14 @@
           <a href="https://fumola.org/">fumola.org</a> explains it, with a console
           to type into.
         </p>
+        <p>
+          <strong>adapton-lean</strong> is a formalization, not an implementation:
+          Adapton&rsquo;s graphical semantics in Lean 4, over a small core calculus
+          with Adapton&rsquo;s primitives. Its evaluator runs, to give concrete
+          histories, and builds a derivation tree as it goes; the history is read
+          off that tree. Lean can also reason about it. It is an equal member of
+          the consensus group.
+        </p>
         <ul class="links">
           <li>
             <span class="what">adapton-consensus</span>
@@ -482,6 +491,11 @@
             <small>Ported from adapton-rs in December 2026.</small></span>
           </li>
           <li>
+            <span class="what">adapton-lean</span>
+            <span class="desc"><a href="https://github.com/Adapton/adapton-lean">Lean 4 &mdash; a formalization</a>
+            <small>The graphical semantics, runnable, with histories from derivation trees.</small></span>
+          </li>
+          <li>
             <span class="what">fumola</span>
             <span class="desc"><a href="https://fumola.org/">Rust &mdash; a language</a>
             <small>Live programming against a demanded computation graph; <a href="https://github.com/Adapton/fumola">the implementation</a>.</small></span>
@@ -495,11 +509,11 @@
       </section>
 
       <section id="consensus">
-        <h2>One semantics, three implementations<a class="anchor" href="#consensus" aria-label="Copy link to this heading">#</a></h2>
+        <h2>One semantics, four members<a class="anchor" href="#consensus" aria-label="Copy link to this heading">#</a></h2>
         <p class="lede">
           <a href="https://github.com/Adapton/adapton-consensus">adapton-consensus</a>
-          defines what Adapton means: the history all three implementations agree
-          on, for a set of shared experiments, is the standard.
+          defines what Adapton means: the history all four members agree on, for a
+          set of shared experiments, is the standard.
         </p>
         <p>
           Each implementation logs events, node versions and edges with the same
@@ -507,7 +521,7 @@
           version; edges are numbered in order. Agreement means the same items in
           the same order, up to how each language prints values and functions.
           On the first experiment, a lazy incremental merge sort with 20 kept
-          removals, the three agree on all 21,536 events, and every output is
+          removals, the four agree on all 21,536 events, and every output is
           right.
         </p>
         <h3 id="changes">Changing the semantics<a class="anchor" href="#changes" aria-label="Copy link to this heading">#</a></h3>
@@ -525,8 +539,8 @@
           <li>
             <strong>A new semantics</strong> can come from any implementation: a pull
             request to adapton-consensus updates the standard and says what changes
-            and why. The other two follow with analogous changes. It is accepted
-            only when all three reproduce it, and the four pull requests merge
+            and why. The other three follow with analogous changes. It is accepted
+            only when all four reproduce it, and the five pull requests merge
             together. Each change is logged in the repository&rsquo;s
             <a href="https://github.com/Adapton/adapton-consensus/blob/main/HISTORY.md">history</a>.
           </li>
@@ -537,6 +551,16 @@
           body uses, not by everything in scope.
         </p>
         <h3 id="formal">The recipe, formally<a class="anchor" href="#formal" aria-label="Copy link to this heading">#</a></h3>
+        <p>
+          <a href="https://github.com/Adapton/adapton-lean">adapton-lean</a> states
+          the graphical semantics in Lean 4: a core calculus, an evaluator for it
+          over the demanded computation graph, and derivation trees from which the
+          history is read. Fumola&rsquo;s pinned test histories are theorems the
+          Lean kernel checks, and the standard&rsquo;s merge sort, written in the
+          calculus, reproduces the standard item for item. Later, for Lean to
+          agree to a change of semantics, its theorems about from-scratch
+          consistency will be redone too.
+        </p>
         <p>
           The formal recipe document, the
           <a href="https://github.com/matthewhammer/adapton-recipe">Extended Adapton Recipe</a>,
@@ -635,6 +659,11 @@
             <span class="what">adapton-ml</span>
             <span class="desc"><a href="https://github.com/Adapton/adapton-ml">OCaml &mdash; a library</a>
             <small>Adapton for OCaml programs, ported from adapton-rs in December 2026.</small></span>
+          </li>
+          <li>
+            <span class="what">adapton-lean</span>
+            <span class="desc"><a href="https://github.com/Adapton/adapton-lean">Lean 4 &mdash; a formalization</a>
+            <small>Adapton&rsquo;s graphical semantics, runnable and provable; a member of the consensus group since December 2026.</small></span>
           </li>
         </ul>
         <h3 id="past">Past<a class="anchor" href="#past" aria-label="Copy link to this heading">#</a></h3>
