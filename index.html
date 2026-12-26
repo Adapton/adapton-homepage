@@ -107,6 +107,10 @@
 
       .tagline { margin: 0; max-width: 34rem; font-size: 1.06rem; color: var(--fg); }
 
+      .reports { margin: 1.4rem 0 0; max-width: 34rem; }
+      .reports a { font: 600 1.1rem/1.4 var(--ui); }
+      .reports > span { display: block; margin-top: 0.3rem; font-size: 0.95rem; }
+
       .masthead-note {
         margin: 1.6rem 0 0;
         padding-left: 0.9rem;
@@ -413,6 +417,7 @@
       <p class="outline-label">Pages</p>
       <ul class="outline-pages">
         <li><span class="here">adapton.org</span></li>
+        <li><a href="https://adapton.github.io/adapton-reports/">Adapton reports</a></li>
         <li><a href="https://fumola.org/">fumola.org</a></li>
         <li><a href="https://fumola.org/alignment/">fumola.org/alignment/</a></li>
         <li><a href="https://fumola.org/web-play/">fumola.org/web-play/</a></li>
@@ -432,6 +437,10 @@
           computation</strong>: a run leaves behind a graph of what it named,
           read and demanded, and the next run repairs that graph instead of
           starting over.
+        </p>
+        <p class="reports">
+          <a href="https://adapton.github.io/adapton-reports/">Explore the Adapton reports <span aria-hidden="true">→</span></a>
+          <span>Step through a graph repair, compare implementations, and see how many edits it takes for incremental computation to pay off.</span>
         </p>
         <p class="masthead-note">
           Adapton is a recipe, not one implementation: a handful of primitives
