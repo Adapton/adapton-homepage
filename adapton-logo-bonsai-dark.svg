@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 660" width="660" height="660" role="img" aria-labelledby="title desc">
 <title id="title">The Adapton bonsai</title>
-<desc id="desc">A violet bonsai with flowing branches and angular green and teal foliage pads. A cutaway reveals branching roots fading into fine threads of mycelium.</desc>
+<desc id="desc">Moonlight falls on a violet bonsai with flowing branches and angular green and teal foliage pads. A cutaway reveals branching roots fading into fine threads of mycelium.</desc>
 <defs>
   <linearGradient id="wood" gradientUnits="userSpaceOnUse" x1="0" y1="65" x2="0" y2="470">
     <stop stop-color="#a989d0"/><stop offset="1" stop-color="#7461a8"/>
@@ -8,8 +8,42 @@
   <linearGradient id="root" gradientUnits="userSpaceOnUse" x1="0" y1="470" x2="0" y2="640">
     <stop stop-color="#7461a8"/><stop offset="1" stop-color="#a38ac6"/>
   </linearGradient>
+  <clipPath id="sky"><path d="M5.5 470V30A24.5 24.5 0 0 1 30 5.5H630A24.5 24.5 0 0 1 654.5 30V470Z"/></clipPath>
+  <linearGradient id="night" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="470">
+    <stop stop-color="#081430"/><stop offset=".55" stop-color="#16264d"/><stop offset="1" stop-color="#413d7a"/>
+  </linearGradient>
+  <radialGradient id="halo" gradientUnits="userSpaceOnUse" cx="560" cy="75" r="165">
+    <stop stop-color="#a6dfff" stop-opacity=".8"/><stop offset=".25" stop-color="#538ed9" stop-opacity=".55"/><stop offset="1" stop-color="#538ed9" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="ray" gradientUnits="userSpaceOnUse" x1="560" y1="75" x2="200" y2="470">
+    <stop stop-color="#89caff" stop-opacity=".14"/><stop offset="1" stop-color="#89caff" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="soft" x="-12%" y="-12%" width="124%" height="124%"><feGaussianBlur stdDeviation="5"/></filter>
+  <radialGradient id="moonlit" gradientUnits="userSpaceOnUse" cx="560" cy="75" r="460">
+    <stop stop-color="#b2e5ff" stop-opacity=".27"/>
+    <stop offset=".38" stop-color="#99ccff" stop-opacity=".07"/>
+    <stop offset="1" stop-color="#99ccff" stop-opacity="0"/>
+  </radialGradient>
+  <mask id="leafMask" mask-type="alpha" style="mask-type:alpha"><use href="#pads"/></mask>
 </defs>
 <rect x="4" y="4" width="652" height="652" rx="26" fill="#0b0b0d" stroke="#212124" stroke-width="3"/>
+<path d="M4 470V30A26 26 0 0 1 30 4H630A26 26 0 0 1 656 30V470" fill="none" stroke="#46577b" stroke-width="3"/>
+<g clip-path="url(#sky)">
+<rect x="4" y="4" width="652" height="470" fill="url(#night)"/>
+<rect x="4" y="4" width="652" height="470" fill="url(#halo)"/>
+<g fill="url(#ray)" filter="url(#soft)">
+<path d="M560 75 L60 330 L90 400Z"/><path d="M560 75 L170 470 L250 470Z"/><path d="M560 75 L360 470 L420 470Z"/><path d="M560 75 L20 160 L30 215Z"/><path d="M560 75 L540 470 L585 470Z"/>
+</g>
+<!-- Crescent and stars -->
+<path fill="#edf8ff" d="M558 44 A30 30 0 1 1 534 92 A28 28 0 0 0 558 44Z"/>
+<g fill="#d3ebff">
+  <path id="star" d="M0-3.6Q.4-.4 3.6 0Q.4.4 0 3.6Q-.4.4-3.6 0Q-.4-.4 0-3.6Z" transform="translate(76 99)"/>
+  <use href="#star" x="117" y="-52"/><use href="#star" x="411" y="-66"/>
+  <use href="#star" x="541" y="4"/><use href="#star" x="117" y="249"/>
+  <use href="#star" x="321" y="201"/><use href="#star" x="62" y="308"/>
+  <use href="#star" x="346" y="319"/>
+</g>
+</g>
 <rect x="18" y="470" width="624" height="176" rx="10" fill="#17122a" stroke="#2e2545" stroke-width="2"/>
 <!-- Trunk and primary limbs -->
 <g fill="url(#wood)">
@@ -63,6 +97,7 @@ M244 198 Q260 177 287 168 Q256 176 244 198
 M344 113 Q348 95 325 91 Q345 96 344 113"/>
 </g>
 <!-- Angular foliage pads -->
+<g id="pads">
 <g fill="#3d5c34">
 <path d="M241 80l13-8 5 1 23-17 18 12 5-2 18 12-22-1 3 3-30-2Z"/>
 <path d="M101 154l16-13 5 2 11-13 9 4 24-17 6 2 24-17 23 16-7 1 14 8 5-3 25 17-30 1 5 3-38-1 5 4-56 0 4 3Z"/>
@@ -83,6 +118,25 @@ M344 113 Q348 95 325 91 Q345 96 344 113"/>
 <path fill="#2f6f74" d="M485 271l21-13 6 2 22-15 8 3 27-16 27 16-10 1 16 8 6-1 28 14-60-1 6 4-49 1 8-5Z"/>
 <path fill="#3d5c34" d="M432 139l14 24h-28Z M418 163l14 24h-28Z M446 163l14 24h-28Z"/>
 <path fill="#2f6f74" d="M463 188l13 22h-26Z M450 210l13 22h-26Z M476 210l13 22h-26Z"/>
+</g>
+
+<rect width="660" height="460" fill="url(#moonlit)" mask="url(#leafMask)"/>
+<!-- Moonbeams fading through the canopy -->
+<g clip-path="url(#sky)">
+  <g fill="#a1cbff" filter="url(#soft)" opacity=".09">
+    <path d="M547 92L355 470H393L562 91Z M531 85L106 470H143L549 92Z M568 93L512 470H542L576 96Z"/>
+  </g>
+</g>
+<!-- Moonlit edges, lit from the upper right -->
+<g fill="#b6ddff">
+  <path d="M282 56l18 12 5-2 18 12-6 0-12-9-5 2-21-13Z M196 102l23 16-6 0-20-14Z M226 127l5-3 25 17-6 0-19-14-5 2Z"/>
+  <path d="M279 114l12 8 5-2 20 13-6 0-14-10-5 2-15-9Z M146 212l18 14-6 0-15-12Z M156 226l24 13 8-2 23 17-6 0-17-14-8 2-24-14Z M203 254l29 19-6 0-23-16Z"/>
+  <path d="M262 272l17 12 6-1 13 8-6 0-7-5-6 1-20-13Z M549 341l26 17-6 0-23-15Z M566 358l13 9 6-2 15 12-6 0-9-9-6 2-13-9Z"/>
+  <path d="M367 19l27 17-7 0-23-15Z M383 36l22 12 7-2 18 10 7-1 22 14-7 0-15-11-7 1-18-10-7 2-22-12Z"/>
+  <path d="M432 122l31 19-7 0-28-17Z M453 142l13 10 7-2 24 17-7 0-17-14-7 2-13-10Z M484 167l23 12-7 0-16-9Z M500 180l32 21 8-3 43 29-8 0-35-25-8 3-32-22Z"/>
+  <path d="M450 311l28 15-7 0-24-13Z M469 327l36 18-7 0-29-15Z M481 150l19-13 5 0-18 13Z M492 137l17-10 6 2 13-9 6 3 18-12 20 13 6-2 12 9-7 0-5-5-6 2-20-13-18 12-6-3-13 9-6-2-10 6Z"/>
+  <path d="M512 260l22-15 8 3 27-16 27 16-8 0-19-12-27 16-8-3-20 13Z M586 249l16 8 6-1 28 14-8 0-20-11-6 1-16-8Z"/>
+</g>
 <!-- Root flare and primary roots -->
 <g fill="url(#root)">
 <path d="M307 470 L308.5 469 H398 L400 470 C442 485 425 514 485 520 C549 526 537 477 619 491 C555 484 552 521 510 525 C556 539 576 517 615 529 C557 521 559 553 478 527 C457 522 436 525 416 506 C423 539 456 547 479 566 C513 595 543 565 581 578 C539 569 526 593 499 581 Q563 611 560 641 C545 600 510 608 475 571 C419 539 420 552 404 506 Q398 487 376 480 C427 535 356 560 436 587 Q492 607 496 637 Q483 606 437 593 C469 608 440 628 472 641 C441 634 462 610 436 598 C396 579 396 586 388 563 C377 533 405 514 362 485 C349 516 392 525 354 572 C330 602 351 619 342 643 C343 612 326 611 339 581 C320 605 285 597 265 608 Q240 622 234 639 C246 603 276 602 281 601 Q246 600 225 581 C261 607 322 602 343 567 C372 517 328 528 341 483 C318 498 302 554 312 568 C291 549 320 507 318 500 C286 529 240 543 211 571 Q174 606 176 641 C169 619 187 592 196 582 Q156 608 115 609 C191 594 195 565 231 546 C194 555 182 541 135 562 Q151 551 171 548 Q152 549 128 533 C169 552 231 545 261 519 C208 547 183 508 154 522 C108 544 82 503 30 511 C74 500 102 529 137 522 C105 517 114 489 78 480 C121 487 109 520 151 518 C197 494 222 565 307 470Z"/>
