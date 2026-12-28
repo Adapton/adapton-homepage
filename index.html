@@ -430,10 +430,29 @@
     <main>
       <header>
         <div class="mark">
-          <a href="adapton-logo-bonsai-dark.svg" title="View the full-size Adapton bonsai">
+          <a id="bonsai" href="adapton-logo-bonsai-dark.svg" title="View the full-size Adapton bonsai">
             <img src="adapton-logo-bonsai-dark.svg" alt="View the full-size Adapton bonsai"
                  width="96" height="96" onerror="this.parentElement.hidden = true">
           </a>
+          <script>
+            (() => {
+              const link = document.getElementById('bonsai');
+              const image = link.querySelector('img');
+              const icon = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
+              const systemDark = matchMedia('(prefers-color-scheme: dark)');
+              const root = document.documentElement;
+              function updateBonsai() {
+                const theme = root.dataset.theme;
+                const dark = theme === 'dark' || (theme !== 'light' && systemDark.matches);
+                const src = dark ? 'adapton-logo-bonsai-dark.svg' : 'adapton-logo-bonsai-light.svg';
+                if (image.getAttribute('src') === src) return;
+                link.href = image.src = icon.href = src;
+              }
+              updateBonsai();
+              new MutationObserver(updateBonsai).observe(root, {attributeFilter: ['data-theme']});
+              systemDark.addEventListener('change', updateBonsai);
+            })();
+          </script>
           <h1>adapton</h1>
         </div>
         <p class="tagline">
@@ -827,8 +846,8 @@
       <footer>
         Built from <code>index.html</code> on the <code>gh-pages</code> branch of
         <a href="https://github.com/Adapton/adapton-homepage">Adapton/adapton-homepage</a>.
-        The bonsai is the project's own, planted here in 2017 and redrawn for a
-        dark ground, with the half that was always below the line. Graphics of
+        The bonsai is the project's own, planted here in 2017 and redrawn with
+        the half that was always below the line. Graphics of
         Adapton&rsquo;s graphs will be drawn from the histories the standard
         holds every implementation to
         (<a href="https://github.com/Adapton/adapton-consensus">adapton-consensus</a>).
