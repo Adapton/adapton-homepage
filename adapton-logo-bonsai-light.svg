@@ -9,8 +9,8 @@
     <stop stop-color="#7461a8"/><stop offset="1" stop-color="#a38ac6"/>
   </linearGradient>
   <clipPath id="sky"><path d="M5.5 470V30A24.5 24.5 0 0 1 30 5.5H630A24.5 24.5 0 0 1 654.5 30V470Z"/></clipPath>
-  <linearGradient id="morning" x1="0" y1="0" x2="0" y2="1">
-    <stop stop-color="#fff7dd"/><stop offset=".55" stop-color="#fff8e4"/><stop offset="1" stop-color="#f4f4e8"/>
+  <linearGradient id="morning" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="470">
+    <stop stop-color="#fff7dd"/><stop offset=".55" stop-color="#f2f6ee"/><stop offset="1" stop-color="#e3eef6"/>
   </linearGradient>
   <radialGradient id="sunglow" gradientUnits="userSpaceOnUse" cx="560" cy="92" r="330">
     <stop stop-color="#fff3b8" stop-opacity=".95"/><stop offset=".25" stop-color="#ffe9a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/>
@@ -18,12 +18,20 @@
   <linearGradient id="ray" gradientUnits="userSpaceOnUse" x1="560" y1="92" x2="200" y2="470">
     <stop stop-color="#fff0b0" stop-opacity=".55"/><stop offset="1" stop-color="#fff0b0" stop-opacity="0"/>
   </linearGradient>
+  <filter id="soft" x="-12%" y="-12%" width="124%" height="124%"><feGaussianBlur stdDeviation="5"/></filter>
+  <radialGradient id="sunlit" gradientUnits="userSpaceOnUse" cx="560" cy="92" r="460">
+    <stop stop-color="#fff3a4" stop-opacity=".43"/>
+    <stop offset=".38" stop-color="#ffef9c" stop-opacity=".14"/>
+    <stop offset="1" stop-color="#ffe696" stop-opacity="0"/>
+  </radialGradient>
+  <mask id="leafMask" mask-type="alpha" style="mask-type:alpha"><use href="#pads"/></mask>
 </defs>
 <rect x="4" y="4" width="652" height="652" rx="26" fill="#0b0b0d" stroke="#212124" stroke-width="3"/>
+<path d="M4 470V30A26 26 0 0 1 30 4H630A26 26 0 0 1 656 30V470" fill="none" stroke="#c9c2b0" stroke-width="3"/>
 <g clip-path="url(#sky)">
 <rect x="4" y="4" width="652" height="470" fill="url(#morning)"/>
 <rect x="4" y="4" width="652" height="470" fill="url(#sunglow)"/>
-<g fill="url(#ray)">
+<g fill="url(#ray)" filter="url(#soft)">
 <path d="M560 92 L60 330 L90 400Z"/><path d="M560 92 L170 470 L250 470Z"/><path d="M560 92 L360 470 L420 470Z"/><path d="M560 92 L20 160 L30 215Z"/><path d="M560 92 L540 470 L585 470Z"/>
 </g>
 <circle cx="560" cy="92" r="34" fill="#fff6c9"/><circle cx="560" cy="92" r="24" fill="#fffbe6"/>
@@ -81,6 +89,7 @@ M244 198 Q260 177 287 168 Q256 176 244 198
 M344 113 Q348 95 325 91 Q345 96 344 113"/>
 </g>
 <!-- Angular foliage pads -->
+<g id="pads">
 <g fill="#3d5c34">
 <path d="M241 80l13-8 5 1 23-17 18 12 5-2 18 12-22-1 3 3-30-2Z"/>
 <path d="M101 154l16-13 5 2 11-13 9 4 24-17 6 2 24-17 23 16-7 1 14 8 5-3 25 17-30 1 5 3-38-1 5 4-56 0 4 3Z"/>
@@ -101,6 +110,24 @@ M344 113 Q348 95 325 91 Q345 96 344 113"/>
 <path fill="#2f6f74" d="M485 271l21-13 6 2 22-15 8 3 27-16 27 16-10 1 16 8 6-1 28 14-60-1 6 4-49 1 8-5Z"/>
 <path fill="#3d5c34" d="M432 139l14 24h-28Z M418 163l14 24h-28Z M446 163l14 24h-28Z"/>
 <path fill="#2f6f74" d="M463 188l13 22h-26Z M450 210l13 22h-26Z M476 210l13 22h-26Z"/>
+</g>
+
+<rect width="660" height="460" fill="url(#sunlit)" mask="url(#leafMask)"/>
+<!-- Shafts of sunlight through the canopy, and motes in the light -->
+<g clip-path="url(#sky)">
+<g filter="url(#soft)">
+<g fill="#fff4c2">
+<path opacity=".24" d="M548 104 L392 470 L438 470 L566 112Z"/>
+<path opacity=".19" d="M540 98 L236 470 L292 470 L556 106Z"/>
+<path opacity=".18" d="M534 92 L96 430 L118 470 L148 470 L548 102Z"/>
+<path opacity=".17" d="M570 112 L560 470 L596 470 L580 112Z"/>
+</g></g>
+</g>
+<g fill="#fffbe0">
+<circle cx="420" cy="300" r="2.2" opacity=".9"/><circle cx="452" cy="352" r="1.6" opacity=".8"/><circle cx="321" cy="392" r="1.8" opacity=".75"/>
+<circle cx="262" cy="420" r="1.4" opacity=".7"/><circle cx="398" cy="410" r="1.5" opacity=".8"/><circle cx="210" cy="360" r="1.6" opacity=".65"/>
+<circle cx="566" cy="330" r="1.5" opacity=".75"/><circle cx="512" cy="246" r="1.3" opacity=".7"/>
+</g>
 <!-- Sunward edges, lit from the upper right -->
 <g fill="#f6cc66">
   <path d="M282 56l18 12 5-2 18 12-6 0-12-9-5 2-21-13Z M196 102l23 16-6 0-20-14Z M226 127l5-3 25 17-6 0-19-14-5 2Z"/>
