@@ -12,14 +12,20 @@
   <linearGradient id="night" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="470">
     <stop stop-color="#081430"/><stop offset=".55" stop-color="#16264d"/><stop offset="1" stop-color="#413d7a"/>
   </linearGradient>
-  <radialGradient id="halo" gradientUnits="userSpaceOnUse" cx="560" cy="75" r="165">
+  <radialGradient id="halo" gradientUnits="userSpaceOnUse" cx="560" cy="71" r="165">
     <stop stop-color="#a6dfff" stop-opacity=".8"/><stop offset=".25" stop-color="#538ed9" stop-opacity=".55"/><stop offset="1" stop-color="#538ed9" stop-opacity="0"/>
   </radialGradient>
-  <linearGradient id="ray" gradientUnits="userSpaceOnUse" x1="560" y1="75" x2="200" y2="470">
-    <stop stop-color="#89caff" stop-opacity=".14"/><stop offset="1" stop-color="#89caff" stop-opacity="0"/>
-  </linearGradient>
+  <radialGradient id="ray" gradientUnits="userSpaceOnUse" cx="560" cy="71" r="435">
+    <stop stop-color="#acd8ff" stop-opacity=".19"/>
+    <stop offset=".5" stop-color="#95caff" stop-opacity=".085"/>
+    <stop offset="1" stop-color="#80bfff" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="lunar" cx=".42" cy=".41" r=".61">
+    <stop stop-color="#fffff6"/><stop offset=".74" stop-color="#e6f3ff"/><stop offset="1" stop-color="#bcd4f0"/>
+  </radialGradient>
+  <clipPath id="disk"><circle cx="560" cy="71" r="33"/></clipPath>
   <filter id="soft" x="-12%" y="-12%" width="124%" height="124%"><feGaussianBlur stdDeviation="5"/></filter>
-  <radialGradient id="moonlit" gradientUnits="userSpaceOnUse" cx="560" cy="75" r="460">
+  <radialGradient id="moonlit" gradientUnits="userSpaceOnUse" cx="560" cy="71" r="460">
     <stop stop-color="#b2e5ff" stop-opacity=".27"/>
     <stop offset=".38" stop-color="#99ccff" stop-opacity=".07"/>
     <stop offset="1" stop-color="#99ccff" stop-opacity="0"/>
@@ -31,11 +37,31 @@
 <g clip-path="url(#sky)">
 <rect x="4" y="4" width="652" height="470" fill="url(#night)"/>
 <rect x="4" y="4" width="652" height="470" fill="url(#halo)"/>
+<!-- Three soft shafts share the center of the full moon. -->
 <g fill="url(#ray)" filter="url(#soft)">
-<path d="M560 75 L60 330 L90 400Z"/><path d="M560 75 L170 470 L250 470Z"/><path d="M560 75 L360 470 L420 470Z"/><path d="M560 75 L20 160 L30 215Z"/><path d="M560 75 L540 470 L585 470Z"/>
+  <path d="M560 71L118 238 145 284Z M560 71L202 450 258 462Z M560 71L400 470 446 470Z"/>
 </g>
-<!-- Crescent and stars -->
-<path fill="#edf8ff" d="M558 44 A30 30 0 1 1 534 92 A28 28 0 0 0 558 44Z"/>
+<!-- Full moon. The dark plains are drawn in a north-up view. -->
+<circle cx="560" cy="71" r="33" fill="url(#lunar)"/>
+<g clip-path="url(#disk)">
+  <g fill="#8eaacb" opacity=".65">
+    <path d="M526 67L530 56 535 54 537 58 541 55 545 59 544 63 547 65 545 70 550 74 546 78 541 75 538 78 536 74 532 75 530 68Z"/>
+    <path d="M539 54Q544 46 551 48L555 50 559 50 563 56 560 62 554 63 553 66 549 63 546 59 541 58Z"/>
+    <path d="M550 69L555 65 562 64 565 66 561 69 553 71Z M549 76L555 71 557 76 553 81 549 80Z"/>
+    <path d="M563 57Q565 51 571 54T575 63L571 65 565 63Z M570 65L575 62 578 64 582 64 581 67 578 69 581 74 578 77 575 73 570 73 568 69Z"/>
+    <path d="M582 57Q588 56 587 62Q583 65 581 61Z M582 69L587 67 589 73 586 80 584 75Z"/>
+    <path d="M537 49Q552 39 568 45L576 50 566 47 554 45 545 47Z" opacity=".6"/>
+  </g>
+  <g fill="#9fb8d2" opacity=".52">
+    <circle cx="534" cy="80" r="2.3"/><circle cx="563" cy="76" r="1.6"/><circle cx="582" cy="82" r="2.6"/>
+    <circle cx="553" cy="88" r="2.1"/><circle cx="569" cy="84" r="1.5"/><circle cx="543" cy="84" r="1.8"/>
+    <circle cx="559" cy="47" r="1.5"/><circle cx="575" cy="91" r="2.4"/><circle cx="565" cy="95" r="1.9"/>
+  </g>
+  <path fill="#fff" opacity=".8" d="M554 90L538 82 553 88 549 75 555 88 573 68 557 89 584 85 557 90 568 103 555 92 551 104 553 92 539 98Z"/>
+  <circle cx="555" cy="90" r="1.8" fill="#a2bbd7" stroke="white"/>
+  <circle cx="545" cy="65" r="1.4" fill="#c3d7e6" stroke="white"/>
+</g>
+<circle cx="560" cy="71" r="33" fill="none" stroke="#eefaff" stroke-width="1.3"/>
 <g fill="#d3ebff">
   <path id="star" d="M0-3.6Q.4-.4 3.6 0Q.4.4 0 3.6Q-.4.4-3.6 0Q-.4-.4 0-3.6Z" transform="translate(76 99)"/>
   <use href="#star" x="117" y="-52"/><use href="#star" x="411" y="-66"/>
@@ -121,12 +147,6 @@ M344 113 Q348 95 325 91 Q345 96 344 113"/>
 </g>
 
 <rect width="660" height="460" fill="url(#moonlit)" mask="url(#leafMask)"/>
-<!-- Moonbeams fading through the canopy -->
-<g clip-path="url(#sky)">
-  <g fill="#a1cbff" filter="url(#soft)" opacity=".09">
-    <path d="M547 92L355 470H393L562 91Z M531 85L106 470H143L549 92Z M568 93L512 470H542L576 96Z"/>
-  </g>
-</g>
 <!-- Moonlit edges, lit from the upper right -->
 <g fill="#b6ddff">
   <path d="M282 56l18 12 5-2 18 12-6 0-12-9-5 2-21-13Z M196 102l23 16-6 0-20-14Z M226 127l5-3 25 17-6 0-19-14-5 2Z"/>
