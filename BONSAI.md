@@ -2,7 +2,7 @@
 
 Edit the [dark SVG](adapton-logo-bonsai-dark.svg) and [light SVG](adapton-logo-bonsai-light.svg) directly. Use these approved references from 28 December 2026 when reviewing changes.
 
-- [Dark baseline](https://github.com/Adapton/adapton-homepage/blob/b23fe4647ded945315a03b0e95e6edf82622cee8/adapton-logo-bonsai-dark.svg) preserves the flowing trunk and angular foliage pads against a near-black sky.
+- [Dark baseline](https://github.com/Adapton/adapton-homepage/blob/7031cf91ccd45c4d5cc767752cc80dd3b5fd3420/adapton-logo-bonsai-dark.svg) places a textured full moon above the upper-right teal pad. Preserve the visible lunar plains and craters, the navy sky fading to indigo, and the silver-blue edges of the foliage. Three soft rays spread from the moon’s center and fade before the soil line.
 - [Light baseline](https://github.com/Adapton/adapton-homepage/blob/e147f173ca66b4216cf7dd30450943dedf823357/adapton-logo-bonsai-light.svg) pairs an upper-right sun and soft rays with a warm sky that cools toward the horizon. Keep the yellow edges of the sunlit leaf pads crisp above the haze.
 
 Keep the tree geometry in sync across themes and the rendered area from y = 470 down identical. Check the masthead, full-size link and SVG favicon in Light, Dark and Auto.
