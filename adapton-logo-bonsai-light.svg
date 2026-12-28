@@ -9,21 +9,24 @@
     <stop stop-color="#7461a8"/><stop offset="1" stop-color="#a38ac6"/>
   </linearGradient>
   <clipPath id="sky"><path d="M5.5 470V30A24.5 24.5 0 0 1 30 5.5H630A24.5 24.5 0 0 1 654.5 30V470Z"/></clipPath>
-  <radialGradient id="day" gradientUnits="userSpaceOnUse" cx="69" cy="55" r="590">
-    <stop stop-color="#fffef5"/><stop offset=".45" stop-color="#fff4ce"/><stop offset="1" stop-color="#fffbee"/>
+  <linearGradient id="morning" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#fff7dd"/><stop offset=".55" stop-color="#fff8e4"/><stop offset="1" stop-color="#f4f4e8"/>
+  </linearGradient>
+  <radialGradient id="sunglow" gradientUnits="userSpaceOnUse" cx="560" cy="92" r="330">
+    <stop stop-color="#fff3b8" stop-opacity=".95"/><stop offset=".25" stop-color="#ffe9a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/>
   </radialGradient>
-  <radialGradient id="rays" gradientUnits="userSpaceOnUse" cx="69" cy="55" r="490">
-    <stop stop-color="#ffc041" stop-opacity=".32"/><stop offset="1" stop-color="#ffce62" stop-opacity="0"/>
-  </radialGradient>
-  <linearGradient id="sun" x2=".5" y2="1">
-    <stop stop-color="#ffdb5d"/><stop offset="1" stop-color="#f2a821"/>
+  <linearGradient id="ray" gradientUnits="userSpaceOnUse" x1="560" y1="92" x2="200" y2="470">
+    <stop stop-color="#fff0b0" stop-opacity=".55"/><stop offset="1" stop-color="#fff0b0" stop-opacity="0"/>
   </linearGradient>
 </defs>
 <rect x="4" y="4" width="652" height="652" rx="26" fill="#0b0b0d" stroke="#212124" stroke-width="3"/>
 <g clip-path="url(#sky)">
-  <rect width="660" height="470" fill="url(#day)"/>
-  <path fill="url(#rays)" d="M69 55L654 149 654 230Z M69 55L651 323 636 415Z M69 55L514 470 418 470Z M69 55L303 470 218 470Z M69 55L118 470 83 470Z"/>
-  <circle cx="69" cy="55" r="22" fill="url(#sun)" stroke="#fffef4" stroke-width="2"/>
+<rect x="4" y="4" width="652" height="470" fill="url(#morning)"/>
+<rect x="4" y="4" width="652" height="470" fill="url(#sunglow)"/>
+<g fill="url(#ray)">
+<path d="M560 92 L60 330 L90 400Z"/><path d="M560 92 L170 470 L250 470Z"/><path d="M560 92 L360 470 L420 470Z"/><path d="M560 92 L20 160 L30 215Z"/><path d="M560 92 L540 470 L585 470Z"/>
+</g>
+<circle cx="560" cy="92" r="34" fill="#fff6c9"/><circle cx="560" cy="92" r="24" fill="#fffbe6"/>
 </g>
 <rect x="18" y="470" width="624" height="176" rx="10" fill="#17122a" stroke="#2e2545" stroke-width="2"/>
 <!-- Trunk and primary limbs -->
@@ -98,14 +101,15 @@ M344 113 Q348 95 325 91 Q345 96 344 113"/>
 <path fill="#2f6f74" d="M485 271l21-13 6 2 22-15 8 3 27-16 27 16-10 1 16 8 6-1 28 14-60-1 6 4-49 1 8-5Z"/>
 <path fill="#3d5c34" d="M432 139l14 24h-28Z M418 163l14 24h-28Z M446 163l14 24h-28Z"/>
 <path fill="#2f6f74" d="M463 188l13 22h-26Z M450 210l13 22h-26Z M476 210l13 22h-26Z"/>
-<!-- Sun-facing facets -->
-<g fill="#f4bd49">
-  <path d="M290 52l19-13 5 2 13-8 8 3 10-8 5 3 17-12 4 2-21 13-5-3-10 8-8-3-13 8-5-2-13 10Z"/>
-  <path d="M241 80l13-8 5 1 23-17 3 2-26 18-5-1-7 5Z M101 154l16-13 5 2 11-13 9 4 24-17 6 2 24-17 3 2-27 18-6-2-24 17-9-4-11 13-5-2-10 10Z"/>
-  <path d="M246 132l12-9 6 2 15-11 3 2-18 12-6-2-6 6Z M22 285l26-18 6 0-26 18Z M38 267l25-14 9 4 28-19 5 0-33 22-9-4-19 11Z M88 238l29-18 2 2-25 16Z M109 231l20-20 3 3-4 0Z"/>
-  <path d="M221 294l23-13 6 1 12-10 3 2-15 11-6-1-17 10Z M471 376l21-15 5 2 30-17 5 3 17-8 3 2-20 9-5-3-30 17-5-2-15 12Z"/>
-  <path d="M275 205l18-12 7 2 22-14 5 1-27 16-7-2-12 9Z M331 178l16-10 8 2 23-17 6 0-29 20-8-2-13 9Z M366 153l21-13 9 4 36-22 4 3-40 23-9-4-14 9Z"/>
-  <path d="M370 347l24-14 7 1 15-10 8 3 26-16 4 2-30 17-8-3-15 10-7-1-18 11Z M481 150l19-13 5 0-18 13Z M492 137l17-10 6 2 13-9 6 3 18-12 3 2-21 13-6-3-13 9-6-2-11 7Z M485 271l21-13 6 2 22-15 8 3 27-16 4 2-31 17-8-3-22 15-6-2-15 10Z"/>
+<!-- Sunward edges, lit from the upper right -->
+<g fill="#f6cc66">
+  <path d="M282 56l18 12 5-2 18 12-6 0-12-9-5 2-21-13Z M196 102l23 16-6 0-20-14Z M226 127l5-3 25 17-6 0-19-14-5 2Z"/>
+  <path d="M279 114l12 8 5-2 20 13-6 0-14-10-5 2-15-9Z M146 212l18 14-6 0-15-12Z M156 226l24 13 8-2 23 17-6 0-17-14-8 2-24-14Z M203 254l29 19-6 0-23-16Z"/>
+  <path d="M262 272l17 12 6-1 13 8-6 0-7-5-6 1-20-13Z M549 341l26 17-6 0-23-15Z M566 358l13 9 6-2 15 12-6 0-9-9-6 2-13-9Z"/>
+  <path d="M367 19l27 17-7 0-23-15Z M383 36l22 12 7-2 18 10 7-1 22 14-7 0-15-11-7 1-18-10-7 2-22-12Z"/>
+  <path d="M432 122l31 19-7 0-28-17Z M453 142l13 10 7-2 24 17-7 0-17-14-7 2-13-10Z M484 167l23 12-7 0-16-9Z M500 180l32 21 8-3 43 29-8 0-35-25-8 3-32-22Z"/>
+  <path d="M450 311l28 15-7 0-24-13Z M469 327l36 18-7 0-29-15Z M481 150l19-13 5 0-18 13Z M492 137l17-10 6 2 13-9 6 3 18-12 20 13 6-2 12 9-7 0-5-5-6 2-20-13-18 12-6-3-13 9-6-2-10 6Z"/>
+  <path d="M512 260l22-15 8 3 27-16 27 16-8 0-19-12-27 16-8-3-20 13Z M586 249l16 8 6-1 28 14-8 0-20-11-6 1-16-8Z"/>
 </g>
 <!-- Root flare and primary roots -->
 <g fill="url(#root)">
