@@ -89,6 +89,14 @@
 
       header { margin-bottom: 4.5rem; }
 
+      /* one bonsai per theme: sunlit sky in light mode, night in dark mode */
+      .mark .logo-dark { display: none; }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .mark .logo-light { display: none; }
+        :root:not([data-theme="light"]) .mark .logo-dark { display: block; }
+      }
+      :root[data-theme="dark"] .mark .logo-light { display: none; }
+      :root[data-theme="dark"] .mark .logo-dark { display: block; }
       .mark { display: flex; align-items: center; gap: 1.15rem; margin-bottom: 1rem; }
       .mark a { flex: none; border-bottom: none; border-radius: 4px; cursor: zoom-in; }
       .mark a:hover, .mark a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
@@ -430,7 +438,11 @@
     <main>
       <header>
         <div class="mark">
-          <a href="adapton-logo-bonsai-dark.svg" title="View the full-size Adapton bonsai">
+          <a class="logo-light" href="adapton-logo-bonsai-light.svg" title="View the full-size Adapton bonsai">
+            <img src="adapton-logo-bonsai-light.svg" alt="View the full-size Adapton bonsai"
+                 width="96" height="96" onerror="this.parentElement.hidden = true">
+          </a>
+          <a class="logo-dark" href="adapton-logo-bonsai-dark.svg" title="View the full-size Adapton bonsai">
             <img src="adapton-logo-bonsai-dark.svg" alt="View the full-size Adapton bonsai"
                  width="96" height="96" onerror="this.parentElement.hidden = true">
           </a>
