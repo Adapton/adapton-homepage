@@ -90,8 +90,10 @@
       header { margin-bottom: 4.5rem; }
 
       .mark { display: flex; align-items: center; gap: 1.15rem; margin-bottom: 1rem; }
+      .mark a { flex: none; border-bottom: none; border-radius: 4px; cursor: zoom-in; }
+      .mark a:hover, .mark a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
       .mark img {
-        width: 4.5rem; height: 4.5rem; flex: none;
+        display: block; width: 6rem; height: 6rem;
         border: 1px solid var(--rule); border-radius: 4px;
       }
 
@@ -245,7 +247,7 @@
       @media (max-width: 34rem) {
         /* main keeps its 5rem top padding: the outline button sits in it. */
         h1 { font-size: 2rem; }
-        .mark img { width: 3.5rem; height: 3.5rem; }
+        .mark img { width: 4.5rem; height: 4.5rem; }
         .links li { display: block; }
         .links .what { margin-bottom: 0.15rem; }
       }
@@ -428,8 +430,10 @@
     <main>
       <header>
         <div class="mark">
-          <img src="adapton-logo-bonsai-dark.svg" alt="The Adapton bonsai."
-               width="72" height="72" onerror="this.hidden = true">
+          <a href="adapton-logo-bonsai-dark.svg" title="View the full-size Adapton bonsai">
+            <img src="adapton-logo-bonsai-dark.svg" alt="View the full-size Adapton bonsai"
+                 width="96" height="96" onerror="this.parentElement.hidden = true">
+          </a>
           <h1>adapton</h1>
         </div>
         <p class="tagline">
