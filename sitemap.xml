@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://adapton.org/</loc>
+  </url>
+  <url>
+    <loc>https://adapton.org/overview/</loc>
+    <image:image>
+      <image:loc>https://adapton.org/overview/merge-sort-reuse.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adapton.org/overview/dirty-path.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adapton.org/overview/cumulative-cost.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adapton.org/overview/loop-chunks.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adapton.org/overview/chunk-depth-sweep.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adapton.org/overview/adapton-binding.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adapton.org/overview/incremental-binding.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adapton.org/overview/hazel-type-change.png</image:loc>
+    </image:image>
+  </url>
+</urlset>
