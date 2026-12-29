@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 760 445">
+<title id="title">Two directions of work in a let chain</title>
+<desc id="desc">The type of a0 flows through b0 to a distant sum. The intervening definitions are independent. The summary of the sum feeds every earlier summary.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#176759"/></marker>
+<marker id="back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#98401e"/></marker>
+<style>text{font:17px system-ui,sans-serif;fill:#143542}.head{font-size:20px;font-weight:700}.code{font:16px monospace}.small{font-size:15px}.dim{fill:#52636b}.hot{fill:#d6eee6;stroke:#176759}.cool{fill:#f0f2ef;stroke:#a6b5b4}.summary{fill:#fce7d6;stroke:#98401e}</style>
+</defs>
+<rect width="760" height="445" rx="20" fill="#fcfbf7"/>
+<text x="24" y="36" class="head">1   Which bodies must the checker run again?</text>
+<text x="24" y="65">Changing 12 to 12.5 changes the type that reaches the sum.</text>
+<g transform="translate(0,121)" text-anchor="middle">
+<rect class="hot" x="24" width="128" height="58" rx="8"/><text class="code" x="88" y="35">a0 = 12.5</text>
+<rect class="hot" x="185" width="109" height="58" rx="8"/><text class="code" x="239" y="35">b0 = a0</text>
+<rect class="cool" x="326" width="173" height="58" rx="8"/><text class="small dim" x="412" y="25">independent</text><text class="small dim" x="412" y="44">of this edit</text>
+<rect class="hot" x="531" width="205" height="58" rx="8"/><text class="code" x="634" y="35">a799 = b0 + b798</text>
+<path d="M152 29H182" stroke="#176759" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M239 0V-25H634V-3" fill="none" stroke="#176759" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="88" y="83">first</text><text x="239" y="83">copy</text><text x="412" y="83">1,596 bodies</text><text x="634" y="83">distant use</text>
+</g>
+<path d="M24 228H736" stroke="#a6b5b4"/>
+<text x="24" y="262" class="head">2   Which summaries must DefStatics rebuild?</text>
+<text x="24" y="291">Each summary includes the answer for the rest of the chain.</text>
+<g transform="translate(0,316)" text-anchor="middle">
+<rect class="summary" x="24" width="128" height="51" rx="8"/><text x="88" y="32">first</text>
+<rect class="summary" x="185" width="109" height="51" rx="8"/><text x="239" y="32">copy</text>
+<rect class="summary" x="326" width="173" height="51" rx="8"/><text x="412" y="32">all intervening</text>
+<rect class="summary" x="531" width="205" height="51" rx="8"/><text x="634" y="32">distant use</text>
+<path d="M185 25H155" stroke="#98401e" stroke-width="2.5" marker-end="url(#back)"/>
+<path d="M326 25H297" stroke="#98401e" stroke-width="2.5" marker-end="url(#back)"/>
+<path d="M531 25H502" fill="none" stroke="#98401e" stroke-width="2.5" marker-end="url(#back)"/>
+</g>
+<text x="24" y="401">Both policies recheck 3 bodies and rebuild 1,599 summaries.</text>
+<text class="small dim" x="24" y="425">The last binding and the final expression follow the sum. Both summaries survive.</text>
+</svg>

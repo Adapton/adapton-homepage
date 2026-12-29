@@ -1,0 +1,158 @@
+<!doctype html>
+<!-- Generated from tools/key_figures.json by adapton-reports/tools/export_overview.py. -->
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Adapton reuses work after an edit</title>
+<meta name="description" content="Follow an edit from one changed cell through a demanded computation graph. See when repair pays off, how chunking changes the cost and how Hazel checks types.">
+<link rel="canonical" href="https://adapton.org/overview/">
+<link rel="icon" href="../adapton-logo-bonsai-64.png">
+<meta property="og:title" content="How Adapton reuses work after an edit">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://adapton.org/overview/">
+<meta property="og:image" content="https://adapton.org/overview/dirty-path.png">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How Adapton reuses work after an edit",
+  "url": "https://adapton.org/overview/",
+  "image": [
+    "https://adapton.org/overview/merge-sort-reuse.png",
+    "https://adapton.org/overview/dirty-path.png",
+    "https://adapton.org/overview/cumulative-cost.png",
+    "https://adapton.org/overview/loop-chunks.png",
+    "https://adapton.org/overview/chunk-depth-sweep.png",
+    "https://adapton.org/overview/adapton-binding.png",
+    "https://adapton.org/overview/incremental-binding.png",
+    "https://adapton.org/overview/hazel-type-change.png"
+  ],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://adapton.org/overview/",
+    "primaryImageOfPage": {
+      "@type": "ImageObject",
+      "url": "https://adapton.org/overview/dirty-path.png"
+    }
+  }
+}</script>
+<style>:root { color-scheme:light dark; --paper:#fff; --ink:#1f1f1f; --link:#0451a5; --accent:#3f7d2c; --rule:#dce3df; --soft:#f4f7f3 }
+@media(prefers-color-scheme:dark) {
+  :root { --paper:#171918; --ink:#eee; --link:#8fc5ff; --accent:#a4d98a; --rule:#414742; --soft:#212822 }
+}
+body { margin:0; font:1.08rem/1.65 system-ui,sans-serif; background:var(--paper); color:var(--ink) }
+main { max-width:48rem; margin:auto; padding:3rem 5vw 6rem }
+a { color:var(--link); text-underline-offset:.18em }
+.brand { display:inline-flex; gap:.75rem; align-items:center; font-size:1.55rem; font-weight:600; color:var(--ink); text-decoration:none }
+h1,h2 { line-height:1.13; letter-spacing:-.035em; text-wrap:balance }
+h1 { font-size:clamp(2.1rem,6vw,3.8rem); margin:.6em 0 .4em }
+header p { font-size:1.18rem }
+ol { padding:1rem 1rem 1rem 2.8rem; background:var(--soft); border-radius:.5rem }
+li::marker,.step { font:600 .9rem ui-monospace,monospace; color:var(--accent) }
+li { padding:.15rem }
+section { border-top:1px solid var(--rule); padding-top:1.8rem; margin-top:2.6rem }
+h2 { font-size:clamp(1.6rem,4vw,2.15rem); margin:.4em 0 }
+h2 a { font-size:.72em; text-decoration:none; color:var(--accent) }
+figure { margin:1.45rem 0 0; min-width:0 }
+figure img { display:block; width:100%; height:auto; background:white; outline:1px solid var(--rule); border-radius:.5rem }
+figcaption { font-size:.94rem; margin:.7rem 0 }
+blockquote { border-left:3px solid var(--accent); padding:.2rem 1rem; margin:1.4rem 0 0; background:var(--soft) }
+blockquote p { margin:.5rem 0; font:1.2rem/1.5 Georgia,serif }
+cite { display:block; margin:.3rem 0; font-size:.9rem }
+@media(min-width:44rem) { .dependencies { display:grid; grid-template-columns:1fr 1fr; gap:1rem } }
+</style></head>
+<body id="top"><main>
+<header><a class="brand" href="../"><img src="../adapton-logo-bonsai-64.png" width="48" height="48" alt="">adapton</a>
+<h1>How Adapton reuses work after an edit</h1>
+<p>Change one number in a sorted list. Which parts of the sort have to run again?
+Adapton is a way to write programs that remember how they got an answer and use that history to answer again after an edit.</p>
+<nav aria-label="Overview sections"><ol><li><a href="#graph">What does a run remember?</a></li><li><a href="#repair">What changes when you edit one cell?</a></li><li><a href="#crossover">How many edits pay for the graph?</a></li><li><a href="#granularity">How much work belongs in one chunk?</a></li><li><a href="#dependencies">Which binding does a name depend on?</a></li><li><a href="#hazel">Why can a small edit still be expensive?</a></li></ol></nav></header>
+<section id="graph">
+<div class="step">01 / 06</div>
+<h2>What does a run remember? <a href="#graph" aria-label="Link to this section">#</a></h2>
+<p><strong>A demanded computation graph records which inputs a calculation actually used.</strong> Imagine sorting a list in blocks. A cell holds an input block. A thunk holds a calculation, such as sorting one block or merging two sorted blocks. Asking for the final list forces the root thunk, which asks its children for their results. Adapton records these reads and requests as edges. Names let the next run recognize the same cells and thunks.</p>
+<div class="plates graph"><figure>
+<a href="https://adapton.github.io/adapton-reports/figures/#merge-sort-reuse"><img src="merge-sort-reuse.png" width="1200" height="336" alt="One changed leaf triggers two merges. Its sibling and the opposite subtree are reused."></a>
+<figcaption>In this four-leaf sort, one changed block feeds two merges. The other branch supplies its cached result.
+<a href="https://adapton.github.io/adapton-reports/figures/#merge-sort-reuse">Full entry</a> · <a href="merge-sort-reuse.svg">SVG</a> · <a href="merge-sort-reuse.png">PNG</a></figcaption>
+</figure></div>
+<blockquote cite="https://adapton.github.io/adapton-reports/001/"><p>The remaining subtrees can supply cached values.</p>
+<cite><a href="https://adapton.github.io/adapton-reports/001/">Report 001</a></cite></blockquote>
+</section>
+<section id="repair">
+<div class="step">02 / 06</div>
+<h2>What changes when you edit one cell? <a href="#repair" aria-label="Link to this section">#</a></h2>
+<p><strong>An edit marks the dependent path dirty. The next request checks what needs repair.</strong> Follow x0 up the tree. T4 read that cell, T2 asked for T4, and T1 asked for T2. All three results may now be out of date. The edit leaves x1, T5 and T3 alone. When you ask for T1 again, the system can use those clean siblings. If a result on the dirty path is unchanged, its caller may be able to reuse its own answer too.</p>
+<div class="plates repair"><figure>
+<a href="https://adapton.github.io/adapton-reports/figures/#dirty-path"><img src="dirty-path.png" width="1200" height="1098" alt="Immediately after editing x0, the path T1 to T2 to T4 to x0 is signaled. T3, T5 and x1 are its unchanged siblings."></a>
+<figcaption>The arrows show what each thunk requested. News of the edit travels in the opposite direction, from x0 to T1.
+<a href="https://adapton.github.io/adapton-reports/figures/#dirty-path">Full entry</a> · <a href="dirty-path.svg">SVG</a> · <a href="dirty-path.png">PNG</a></figcaption>
+</figure></div>
+<blockquote cite="https://adapton.github.io/adapton-reports/015/"><p>A reader list lets a target find the computations that depend on it.</p>
+<cite><a href="https://adapton.github.io/adapton-reports/015/">Report 015</a></cite></blockquote>
+</section>
+<section id="crossover">
+<div class="step">03 / 06</div>
+<h2>How many edits pay for the graph? <a href="#crossover" aria-label="Link to this section">#</a></h2>
+<p><strong>A crossover plot shows when cheaper repairs recover the initial cost of recording dependencies.</strong> Start at zero edits. The height of each line is the cost of producing the first answer. Follow it to the right to add the cost of each edit. Fresh computes from scratch each time. If a repair line starts higher but rises more slowly, its intersection with Fresh marks the break-even point. For a short session, the cheaper first answer may still win.</p>
+<div class="plates crossover"><figure>
+<a href="https://adapton.github.io/adapton-reports/figures/#cumulative-cost"><img src="cumulative-cost.png" width="1200" height="657" alt="Cumulative time over 50 edits for Fresh and four K6 settings with different trie depths."></a>
+<figcaption>At a given edit count, the lowest line has spent the least time overall. Open Report 011 to change the workload.
+<a href="https://adapton.github.io/adapton-reports/figures/#cumulative-cost">Full entry</a> · <a href="cumulative-cost.svg">SVG</a> · <a href="cumulative-cost.png">PNG</a></figcaption>
+</figure></div>
+<blockquote cite="https://adapton.github.io/adapton-reports/011/"><p>“First saving” gives the first whole edit at which the second method costs less.</p>
+<cite><a href="https://adapton.github.io/adapton-reports/011/">Report 011</a></cite></blockquote>
+</section>
+<section id="granularity">
+<div class="step">04 / 06</div>
+<h2>How much work belongs in one chunk? <a href="#granularity" aria-label="Link to this section">#</a></h2>
+<p><strong>The loop and the name table have separate controls for how much work to share.</strong> K controls where a loop over definitions starts a new chunk. Bigger chunks can reduce bookkeeping, but changing one definition can make a larger chunk run again. D controls how many hash bits split the name table into smaller groups. At D0 every name shares one leaf. A deeper trie separates more names at the cost of more structure.</p>
+<div class="plates granularity"><figure>
+<a href="https://adapton.github.io/adapton-reports/figures/#loop-chunks"><img src="loop-chunks.png" width="1200" height="392" alt="Seven AST items with two loop chunks and two possible flush schedules"></a>
+<figcaption>The first item starts a chunk. E starts another. Lowering the threshold adds a boundary at C.
+<a href="https://adapton.github.io/adapton-reports/figures/#loop-chunks">Full entry</a> · <a href="loop-chunks.svg">SVG</a> · <a href="loop-chunks.png">PNG</a></figcaption>
+</figure>
+<figure>
+<a href="https://adapton.github.io/adapton-reports/figures/#chunk-depth-sweep"><img src="chunk-depth-sweep.png" width="1200" height="368" alt="OCaml · Distinct names, large expressions"></a>
+<figcaption>The OCaml sweep varies both K and D. Compare the first answer with later repairs before choosing a setting.
+<a href="https://adapton.github.io/adapton-reports/figures/#chunk-depth-sweep">Full entry</a> · <a href="chunk-depth-sweep.svg">SVG</a> · <a href="chunk-depth-sweep.png">PNG</a></figcaption>
+</figure></div>
+<blockquote cite="https://adapton.github.io/adapton-reports/010/"><p>Build and repair minima are selected separately.</p>
+<cite><a href="https://adapton.github.io/adapton-reports/010/">Report 010</a></cite></blockquote>
+</section>
+<section id="dependencies">
+<div class="step">05 / 06</div>
+<h2>Which binding does a name depend on? <a href="#dependencies" aria-label="Link to this section">#</a></h2>
+<p><strong>Two programs can return the same answer while recording different dependencies.</strong> A local declaration hides an earlier binding. In this Adapton example, the check reads the source and stops as soon as it finds the local declaration. Delete it and the next run reads the outer binding too. In the Jane Street Incremental example, the programmer connects both inputs with map2. Both connections remain when the answer changes. This illustrates two ways to build this particular check.</p>
+<div class="plates dependencies"><figure>
+<a href="https://adapton.github.io/adapton-reports/figures/#adapton-binding"><img src="adapton-binding.png" width="1200" height="641" alt="Adapton, before deletion. The check depends on the source alone and returns the local binding."></a>
+<figcaption>Adapton before deletion. The check has one input. Editing the unused outer binding cannot signal it through a direct edge.
+<a href="https://adapton.github.io/adapton-reports/figures/#adapton-binding">Full entry</a> · <a href="adapton-binding.svg">SVG</a> · <a href="adapton-binding.png">PNG</a></figcaption>
+</figure>
+<figure>
+<a href="https://adapton.github.io/adapton-reports/figures/#incremental-binding"><img src="incremental-binding.png" width="1200" height="641" alt="Incremental, before deletion. The check depends on the source and the earlier binding and returns the local binding."></a>
+<figcaption>Incremental before deletion. Both inputs are connected. An unchanged result can still spare downstream work.
+<a href="https://adapton.github.io/adapton-reports/figures/#incremental-binding">Full entry</a> · <a href="incremental-binding.svg">SVG</a> · <a href="incremental-binding.png">PNG</a></figcaption>
+</figure></div>
+<blockquote cite="https://adapton.github.io/adapton-reports/030/"><p>Imagine editing the outer binding while the local one still hides it.</p>
+<cite><a href="https://adapton.github.io/adapton-reports/030/">Report 030</a></cite></blockquote>
+</section>
+<section id="hazel">
+<div class="step">06 / 06</div>
+<h2>Why can a small edit still be expensive? <a href="#hazel" aria-label="Link to this section">#</a></h2>
+<p><strong>Hazel’s type checker follows changed types forward and rebuilds summaries back through enclosing scopes.</strong> Change 12 to 12.5. A copy now has a floating-point type, and a distant integer addition needs a diagnostic. Only three bodies need checking in this example. But each enclosing definition stores a summary of the program inside it. Updating the distant answer changes 1,599 summaries. Finding the right readers solves only one part of the problem.</p>
+<div class="plates hazel"><figure>
+<a href="https://adapton.github.io/adapton-reports/figures/#hazel-type-change"><img src="hazel-type-change.png" width="1200" height="703" alt="A type change reaches a copy and a distant sum. The new summary travels back through 1,599 definitions."></a>
+<figcaption>Three bodies are rechecked. The return path crosses the intervening definitions even though their bodies are unchanged.
+<a href="https://adapton.github.io/adapton-reports/figures/#hazel-type-change">Full entry</a> · <a href="hazel-type-change.svg">SVG</a> · <a href="hazel-type-change.png">PNG</a></figcaption>
+</figure></div>
+<blockquote cite="https://adapton.github.io/adapton-reports/037/"><p>Binding information flows forward to readers.</p>
+<cite><a href="https://adapton.github.io/adapton-reports/037/">Report 037</a></cite></blockquote>
+</section>
+<section id="reading"><h2>Where to read more <a href="#reading" aria-label="Link to further reading">#</a></h2>
+<p>Follow the examples in order through the original reports.</p>
+<p><a href="https://adapton.github.io/adapton-reports/001/">Report 001</a> · <a href="https://adapton.github.io/adapton-reports/015/">Report 015</a> · <a href="https://adapton.github.io/adapton-reports/011/">Report 011</a> · <a href="https://adapton.github.io/adapton-reports/010/">Report 010</a> · <a href="https://adapton.github.io/adapton-reports/030/">Report 030</a> · <a href="https://adapton.github.io/adapton-reports/037/">Report 037</a></p>
+<p>For the comparisons with Salsa and Jane Street Incremental, start with
+<a href="https://adapton.github.io/adapton-reports/030/">the paired Rust and OCaml experiments</a>.
+Each comparison has its own baseline, so read the timings within each language.</p>
+<p><a href="https://adapton.github.io/adapton-reports/figures/">All figures</a> · <a href="https://adapton.github.io/adapton-reports/">All reports</a> · <a href="#top">Back to top ↑</a></p></section>
+</main></body></html>
