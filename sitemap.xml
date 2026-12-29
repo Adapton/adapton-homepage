@@ -2,6 +2,12 @@
 <urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://adapton.org/</loc>
+    <image:image>
+      <image:loc>https://adapton.org/adapton-logo-bonsai-light.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adapton.org/adapton-logo-bonsai-dark.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://adapton.org/overview/</loc>
