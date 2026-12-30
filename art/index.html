@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Botanical studies · Adapton artwork gallery</title>
+<meta name="description" content="Eight botanical illustrations of incremental computation, from the crown of a hazel tree to the cells of a leaf.">
+<meta property="og:image" content="https://adapton.org/art/oak.webp">
+<link rel="icon" href="../adapton-logo-bonsai-dark.svg">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;background:#03121e;color:#f6f2df;font:17px/1.55 system-ui,sans-serif;--gold:#ffda88;--mint:#8cdcc6;--line:#25424b}
+body{margin:auto;width:min(91%,1260px)}
+a{color:var(--mint);text-underline-offset:.25em}
+a:hover,button:hover{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+nav,footer,.bar,.actions{display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap}
+nav,footer{justify-content:space-between;padding:1.3rem 0;font-size:.9rem}
+nav{border-bottom:1px solid var(--line)}
+nav a{text-decoration:none}
+nav a:first-child{font:1.55rem Georgia,serif;color:#fff3cb}
+header{display:grid;grid-template-columns:4fr 6fr;align-items:center;gap:3%;padding:3.5rem 0}
+h1,h2,h3{font:normal 2rem/1.08 Georgia,serif;margin:0;text-wrap:balance}
+h1{font-size:clamp(3rem,6vw,5.4rem);letter-spacing:-.045em}
+p{color:#c0d2d7;max-width:52ch}
+small,.tag{font:600 .74rem/1.4 system-ui;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.tag{margin:0 0 1rem}
+.download,button{display:inline-block;border:1px solid #53736e;padding:.65em 1em;border-radius:2em;text-decoration:none;font:inherit;font-size:.88rem;background:none;color:var(--mint);cursor:pointer}
+.download{margin-top:.6rem;background:var(--gold);border-color:transparent;color:#122129;font-weight:650}
+.download:hover{background:#ffeabb;color:#03121e}
+img{width:100%;height:auto;display:block}
+a.print{display:block;cursor:zoom-in;border-radius:5px;overflow:hidden;border:1px solid var(--line)}
+a.print:hover{border-color:var(--gold)}
+section,footer{border-top:1px solid var(--line)}
+section{padding:2.3rem 0 3.5rem}
+h2{font-size:clamp(2rem,4vw,3.35rem);margin-bottom:1.5rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem 2rem}
+article{scroll-margin:1rem}
+article:target h3{color:var(--gold)}
+h3{margin:1.1rem 0 .5rem;font-size:1.65rem}
+h3 a{color:inherit;text-decoration:none}
+article p{margin:.5rem 0 .8rem}
+.actions,footer{font-size:.85rem}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;background:#010b13;color:inherit;border:0;padding:1rem}
+dialog[open]{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.75rem}
+dialog img{min-height:0;object-fit:contain;flex:1}
+.bar{justify-content:center;gap:.6rem}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:760px){header,.grid{grid-template-columns:1fr}header{padding:2rem 0;gap:1.6rem}header .print{grid-row:1}.bar strong{width:100%;text-align:center}nav{gap:.5rem}.grid{gap:2rem}}
+</style>
+</head>
+<body>
+<nav><a href="../">Adapton</a><a href="https://adapton.github.io/adapton-reports/">Implementation reports ↗</a></nav>
+<main>
+<header>
+<div>
+<p class="tag">Artwork archive &nbsp; / &nbsp; Vol. 01</p>
+<h1>Botanical studies</h1>
+<p>Which branches carry a change? Eight illustrations follow that question through roots, fronds and the veins of a leaf.</p>
+<a class="download" download href="adapton-botanical-studies-01.zip">Download 8 originals ↓</a>
+<p>PNG · 1536 × 1024 · ZIP, 27 MB</p>
+</div>
+<a class="print" href="oak.webp" data-view="oak"><img width="1536" height="1024" src="oak.webp" alt="Root to crown. A glowing path rises through an oak."></a>
+</header>
+<!-- collection -->
+<section><p class="tag">Series 01</p><h2>A hazel tree at four scales</h2><div class="grid">
+<article id="canopy">
+<a class="print" data-view="canopy" href="canopy.webp"><img loading="lazy" width="1536" height="1024" src="canopy.webp" alt="A ladybird on a sunlit hazel leaf beneath a canopy of branching twigs and a golden sun."></a>
+<h3><a href="#canopy">A place in the sun</a></h3>
+<p>Follow the bough toward the sun. A single dark line opens into a lace of twigs.</p>
+<div class="actions"><a href="https://adapton.github.io/adapton-reports/037/#artwork">Report 037 ↗</a><a download href="canopy.webp">Save WebP ↓</a></div>
+</article>
+<article id="cell">
+<a class="print" data-view="cell" href="cell.webp"><img loading="lazy" width="1536" height="1024" src="cell.webp" alt="A mosaic of green leaf cells with blue centers, a gold vein and one red path to a cell."></a>
+<h3><a href="#cell">One cell changes</a></h3>
+<p>Inside the leaf, a red thread picks out one cell among hundreds.</p>
+<div class="actions"><a href="https://adapton.github.io/adapton-reports/037/#artwork">Report 037 ↗</a><a download href="cell.webp">Save WebP ↓</a></div>
+</article>
+<article id="loop">
+<a class="print" data-view="loop" href="loop.webp"><img loading="lazy" width="1536" height="1024" src="loop.webp" alt="Two floating slices of turquoise tissue with an intricate branching lattice above each row of cells. A golden filament lights up the lower band."></a>
+<h3><a href="#loop">A loop under the microscope</a></h3>
+<p>An edge-on view of a recorded computation graph inspired these two slices of leaf tissue.</p>
+<div class="actions"><a href="https://adapton.github.io/adapton-reports/037/#artwork">Report 037 ↗</a><a download href="loop.webp">Save WebP ↓</a></div>
+</article>
+<article id="roots">
+<a class="print" data-view="roots" href="roots.webp"><img loading="lazy" width="1536" height="1024" src="roots.webp" alt="Moonlit roots fork through dark soil beside a sleeping mouse. A single red thread runs from a drop of water to the trunk."></a>
+<h3><a href="#roots">Let the mouse sleep</a></h3>
+<p>A drop of water finds a route to the trunk. The mouse beside it sleeps through the change.</p>
+<div class="actions"><a href="https://adapton.github.io/adapton-reports/037/#artwork">Report 037 ↗</a><a download href="roots.webp">Save WebP ↓</a></div>
+</article>
+</div></section>
+<section><p class="tag">Series 02</p><h2>Paths of repair</h2><div class="grid">
+<article id="oak">
+<a class="print" data-view="oak" href="oak.webp"><img loading="lazy" width="1536" height="1024" src="oak.webp" alt="An oak with a golden route from a root tip to the canopy"></a>
+<h3><a href="#oak">Root to crown</a></h3>
+<p>From one root tip, follow the gold path through the trunk. The arcs overhead connect distant branches.</p>
+<div class="actions"><a href="https://adapton.github.io/adapton-reports/039/#artwork">Report 039 ↗</a><a download href="oak.webp">Save WebP ↓</a></div>
+</article>
+<article id="twig">
+<a class="print" data-view="twig" href="twig.webp"><img loading="lazy" width="1536" height="1024" src="twig.webp" alt="A forked twig with a single coral leaf and gold stem"></a>
+<h3><a href="#twig">The coral leaf</a></h3>
+<p>Trace the coral leaf back to the stem. Each fork passes a green branch whose work can be reused.</p>
+<div class="actions"><a href="https://adapton.github.io/adapton-reports/040/#artwork">Report 040 ↗</a><a download href="twig.webp">Save WebP ↓</a></div>
+</article>
+<article id="fern">
+<a class="print" data-view="fern" href="fern.webp"><img loading="lazy" width="1536" height="1024" src="fern.webp" alt="An open fern and a curled frond share a rhizome beneath two glowing observers"></a>
+<h3><a href="#fern">Two views of a fern</a></h3>
+<p>An open frond and a curled tip share a rhizome. Two readers can draw on the same computation.</p>
+<div class="actions"><a href="https://adapton.github.io/adapton-reports/041/#artwork">Report 041 ↗</a><a download href="fern.webp">Save WebP ↓</a></div>
+</article>
+<article id="veins">
+<a class="print" data-view="veins" href="veins.webp"><img loading="lazy" width="1536" height="1024" src="veins.webp" alt="Four coral points feed two golden veins in a translucent leaf"></a>
+<h3><a href="#veins">Confluence</a></h3>
+<p>Four points feed two veins. Several edits can reach the same block before a reader asks for the result.</p>
+<div class="actions"><a href="https://adapton.github.io/adapton-reports/042/#artwork">Report 042 ↗</a><a download href="veins.webp">Save WebP ↓</a></div>
+</article>
+</div></section>
+</main>
+<footer><span>AI-generated illustrations for the Adapton reports</span><a href="catalog.json">Archive catalog and checksums</a></footer>
+<dialog aria-label="Artwork viewer">
+<img alt="">
+<div class="bar"><strong></strong><button>Previous</button><button>Next</button><a download>Save WebP</a><button>Close</button></div>
+</dialog>
+<script>
+const works = [...document.querySelectorAll('article')]
+const viewer = document.querySelector('dialog')
+const [prev,next,closeView] = viewer.querySelectorAll('button')
+let index
+function show(i) {
+  index = (i + works.length) % works.length
+  const work = works[index]
+  const img = work.querySelector('img')
+  const large = viewer.querySelector('img')
+  large.src = img.src
+  large.alt = img.alt
+  viewer.querySelector('strong').textContent = (index+1)+' / '+works.length+' · '+work.querySelector('h3').textContent
+  viewer.querySelector('a').href = img.src
+}
+for(const link of document.querySelectorAll('[data-view]')){
+  link.onclick = event => {
+    if(event.metaKey || event.ctrlKey || event.shiftKey || !viewer.showModal) return
+    event.preventDefault()
+    show(works.findIndex(w=>w.id===link.dataset.view))
+    viewer.showModal()
+    closeView.focus()
+  }
+}
+prev.onclick=()=>show(index-1)
+next.onclick=()=>show(index+1)
+closeView.onclick=()=>viewer.close()
+viewer.onkeydown=e=>{
+  if(e.key==='ArrowRight') next.click()
+  if(e.key==='ArrowLeft') prev.click()
+}
+</script>
+</body>
+</html>

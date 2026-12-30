@@ -1,0 +1,82 @@
+{
+  "collection": "Adapton · Botanical studies I",
+  "medium": "AI-generated illustration",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "works": [
+    {
+      "id": "canopy",
+      "title": "A place in the sun",
+      "description": "Follow the bough toward the sun. A single dark line opens into a lace of twigs.",
+      "alt": "A ladybird on a sunlit hazel leaf beneath a canopy of branching twigs and a golden sun.",
+      "report": "https://adapton.github.io/adapton-reports/037/#artwork",
+      "original": "canopy.png",
+      "sha256": "60e1ced43748298617689b61ef4861ce196230340612c5ed4a7abd6676623539"
+    },
+    {
+      "id": "cell",
+      "title": "One cell changes",
+      "description": "Inside the leaf, a red thread picks out one cell among hundreds.",
+      "alt": "A mosaic of green leaf cells with blue centers, a gold vein and one red path to a cell.",
+      "report": "https://adapton.github.io/adapton-reports/037/#artwork",
+      "original": "cell.png",
+      "sha256": "f1ef430da648d5579f81f8ea5cee7b7d3eb74e262c3b5649f40d9d975be59861"
+    },
+    {
+      "id": "loop",
+      "title": "A loop under the microscope",
+      "description": "An edge-on view of a recorded computation graph inspired these two slices of leaf tissue.",
+      "alt": "Two floating slices of turquoise tissue with an intricate branching lattice above each row of cells. A golden filament lights up the lower band.",
+      "report": "https://adapton.github.io/adapton-reports/037/#artwork",
+      "original": "loop.png",
+      "sha256": "367d359d26e62ada7fd29ce4b196d015091c3f927fca7be5e2826fa3caf0b61c"
+    },
+    {
+      "id": "roots",
+      "title": "Let the mouse sleep",
+      "description": "A drop of water finds a route to the trunk. The mouse beside it sleeps through the change.",
+      "alt": "Moonlit roots fork through dark soil beside a sleeping mouse. A single red thread runs from a drop of water to the trunk.",
+      "report": "https://adapton.github.io/adapton-reports/037/#artwork",
+      "original": "roots.png",
+      "sha256": "0d077fbd4358e8621ec506cd088016111ad49857b4a8b4faaf586f3a2e23acf8"
+    },
+    {
+      "id": "oak",
+      "title": "Root to crown",
+      "description": "From one root tip, follow the gold path through the trunk. The arcs overhead connect distant branches.",
+      "alt": "An oak with a golden route from a root tip to the canopy",
+      "report": "https://adapton.github.io/adapton-reports/039/#artwork",
+      "original": "oak.png",
+      "sha256": "a5b8c4b607715600adffc8335b2cd2e189f20849e87d9721079d1c6fb73f5783"
+    },
+    {
+      "id": "twig",
+      "title": "The coral leaf",
+      "description": "Trace the coral leaf back to the stem. Each fork passes a green branch whose work can be reused.",
+      "alt": "A forked twig with a single coral leaf and gold stem",
+      "report": "https://adapton.github.io/adapton-reports/040/#artwork",
+      "original": "twig.png",
+      "sha256": "f3c1ba12c82ed1a2208ec70f14e71607d8e1f70f59e5435db2e5c6331e65ae02"
+    },
+    {
+      "id": "fern",
+      "title": "Two views of a fern",
+      "description": "An open frond and a curled tip share a rhizome. Two readers can draw on the same computation.",
+      "alt": "An open fern and a curled frond share a rhizome beneath two glowing observers",
+      "report": "https://adapton.github.io/adapton-reports/041/#artwork",
+      "original": "fern.png",
+      "sha256": "12a1149e931c91ac6c47a3abde628228d8d3c5d997839f73cd942becbefc58c6"
+    },
+    {
+      "id": "veins",
+      "title": "Confluence",
+      "description": "Four points feed two veins. Several edits can reach the same block before a reader asks for the result.",
+      "alt": "Four coral points feed two golden veins in a translucent leaf",
+      "report": "https://adapton.github.io/adapton-reports/042/#artwork",
+      "original": "veins.png",
+      "sha256": "08c2cda7265c807494c0e9989ba36e05fac3840b82154e453fb9edcb2e564fc2"
+    }
+  ]
+}
