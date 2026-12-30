@@ -1,5 +1,5 @@
 {
-  "collection": "Adapton · Botanical studies I",
+  "collection": "Adapton · Botanical studies",
   "medium": "AI-generated illustration",
   "dimensions": [
     1536,
@@ -77,6 +77,42 @@
       "report": "https://adapton.github.io/adapton-reports/042/#artwork",
       "original": "veins.png",
       "sha256": "08c2cda7265c807494c0e9989ba36e05fac3840b82154e453fb9edcb2e564fc2"
+    },
+    {
+      "id": "rain",
+      "title": "After the rain",
+      "description": "A single drop has caught the light. One close look answers the question for now.",
+      "alt": "A red-capped gnome with a magnifying glass studies a drop on a spotted red mushroom beside a snail.",
+      "report": "https://adapton.github.io/adapton-reports/043/#artwork",
+      "original": "rain.webp",
+      "sha256": "6ed572e97907c55acd95e37aae246e8261dcb1ba16bb93182e2ac73ad5d774b3"
+    },
+    {
+      "id": "watch",
+      "title": "The evening watch",
+      "description": "The lantern stays lit as daylight fades. Someone has agreed to keep watch.",
+      "alt": "A gnome with a lantern sits on a shelf fungus above a glade of mushrooms at dusk.",
+      "report": "https://adapton.github.io/adapton-reports/043/#artwork",
+      "original": "watch.webp",
+      "sha256": "7922198012eb103e4f4250c4bf7ac1f82dc886c7b867f3d7f88f0b9e45ae1ed4"
+    },
+    {
+      "id": "fork",
+      "title": "A fork in the moss",
+      "description": "Which patch needs a visit? The turn at the fork decides which mushrooms the gnome will inspect.",
+      "alt": "A gnome pauses between violet mushrooms and golden chanterelles on a mossy path.",
+      "report": "https://adapton.github.io/adapton-reports/043/#artwork",
+      "original": "fork.webp",
+      "sha256": "8007fa940b05c726ca5d313c298698087560866ab43500f4cc644dc27d8109b5"
+    },
+    {
+      "id": "thread",
+      "title": "Under one roof",
+      "description": "Two gnomes follow pale threads beneath the mushrooms. What looks separate above ground shares work below.",
+      "alt": "In a cutaway beneath brown mushroom caps, two gnomes examine white strands of mycelium while a mouse sleeps nearby.",
+      "report": "https://adapton.github.io/adapton-reports/043/#artwork",
+      "original": "thread.webp",
+      "sha256": "78a6c7c8d54561dc24bacb7d294a52f2526e3d8fee299dcbdbca9e6abfcefd64"
     }
   ]
 }
