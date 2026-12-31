@@ -47,6 +47,22 @@ button{margin-bottom:.4rem}
 #testimonials summary{cursor:pointer;font:600 1rem/1.6 system-ui;text-decoration:underline;text-underline-offset:.2em}
 #testimonials details{margin-top:1rem;max-width:68ch}
 #testimonials li{margin-bottom:.8rem}
+#report,#shelves{max-width:46rem;margin:2rem auto}
+#report img,#shelves img{max-width:13rem;margin:auto}
+.node{background:#e2efdf;color:#19473b;border:1px solid currentColor;border-radius:.75rem;text-align:center;padding:.65rem .25rem;font:600 1rem/1.5 system-ui}
+.node.dirty{background:#ffe1a4;color:#823c10}
+.node b{display:block;font:normal 1.8rem Georgia;margin:.25rem}
+#report .grid,#shelves .grid{gap:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+#report figure,#shelves figure{padding:0 .3rem}
+#report svg{display:block;width:100%;height:3rem;stroke:#19473b;fill:none}
+#report path{vector-effect:non-scaling-stroke;stroke-width:2}
+#report svg.dirty path:last-child{stroke:#a44e0b;stroke-dasharray:5 4}
+#sales-node{max-width:18rem;margin:auto}
+#report h2{margin:.5em 0;font-size:2rem}
+.controls{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:1rem}
+.controls button{padding:.7rem 1rem}
+#shelves figcaption{font:600 1rem/1.5 system-ui}
+#shelves span{display:block;font-weight:400}
 </style>
 <canvas id="pond" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:100;pointer-events:none"></canvas>
 <script defer src="pond.js"></script>
@@ -65,7 +81,7 @@ We do not recognize unrelated sites using this name as representatives of our pr
 <nav aria-label="Spa directory" style="font:600 1rem/2 system-ui"><a href="capibilities/">Capabilities</a> · <a href="team/">Team</a> · <a href="status/">Status</a> · <a href="pricing/">Pricing</a> · <a href="research/">Research</a> · <a href="careers/">Careers</a> · <a href="#testimonials">Testimonials</a> · <a href="faq/">FAQ</a></nav>
 <section id="services">
 <h2>Choose a treatment</h2>
-<p>Bring us one repetitive task. We’ll model its rules in Hazel’s live programming environment and test them with sample records. Custom connectors handle scheduling, messages and updates to your existing systems. Each pilot needs its own build and testing before going live.</p>
+<p>Hazel is a live programming language that lets you edit a rule and see how the result changes as you type. Bring us one repetitive task and we’ll test its rules with sample records. Custom connectors handle scheduling, messages and updates to your existing systems. Each pilot needs its own build and testing before going live.</p>
 <div class="services">
 <section>
 <img class="pond" loading="lazy" src="towels.webp" alt="Spa towels beside a goldfish pond">
@@ -97,6 +113,49 @@ We do not recognize unrelated sites using this name as representatives of our pr
 <p>To discuss a pilot with <a href="https://matthewhammer.org/">Matthew Hammer</a>, describe the tools you use, what starts the job and where a person should approve it. Leave out private customer data.</p>
 <a class="book" href="mailto:matthewhammer@gmail.com?subject=Hazel%20integration%20pilot%20call">Book a call</a>
 </section>
+
+<h2>The gift shop test</h2>
+<p>Our imaginary spa sells two kinds of bonsai. A customer changes an order before the morning report goes out. How much work should the software repeat? This interactive JavaScript example illustrates <a href="../overview/">Adapton’s incremental computation</a>.</p>
+<section id="report" aria-labelledby="graph-title">
+<h2 id="graph-title">What needs to run again?</h2>
+<p>Add a kumquat. The order changes immediately. Amber nodes are <strong>dirty</strong> and show the last calculated amounts until you refresh. Green nodes are <strong>clean</strong> and ready to reuse.</p>
+<div class="grid">
+<figure><img src="pine.webp" alt="Japanese black pine in a blue pot"><figcaption>3 × $29</figcaption>
+<div class="node">Black pine<b>$87</b>Clean</div></figure>
+<figure><img src="kumquat.webp" alt="Kumquat with orange fruit"><figcaption id="line">2 × $25</figcaption>
+<div class="node" id="fruit">Kumquat<b>$50</b><span>Clean</span></div></figure>
+</div>
+<svg viewBox="0 0 100 48" preserveAspectRatio="none" aria-hidden="true">
+<path d="M25 0 V20 H50 V48"/><path d="M75 0 V20 H50 V48"/>
+</svg>
+<div class="node" id="sales-node">Morning sales<b id="total">$137</b><span>Clean</span></div>
+<div class="controls">
+<button id="edit">Add a kumquat</button>
+<button id="refresh">Refresh report</button>
+<button id="reset">Reset</button>
+</div>
+<output aria-live="polite">Both subtotals are current. Try adding two kumquats before refreshing.</output>
+<noscript>Adding one kumquat raises its subtotal to $75 and sales to $162. The pine subtotal stays at $87.</noscript>
+</section>
+<section id="shelves" aria-labelledby="shelf-title">
+<h2 id="shelf-title">A tree remains itself when moved to another shelf.</h2>
+<p>Each display tree has a permanent tag. We save its gift price under that tag, including $6 for wrapping when requested. Swap the trees, then change the wrapping on the left shelf.</p>
+<div class="grid">
+<figure><small>Left shelf</small><img src="pine.webp" alt=""><figcaption>Pine · P01<span>Unwrapped · $29</span></figcaption></figure>
+<figure><small>Right shelf</small><img src="kumquat.webp" alt=""><figcaption>Kumquat · K02<span>Unwrapped · $25</span></figcaption></figure>
+</div>
+<div class="controls"><button id="swap">Swap trees</button><button id="wrap">Wrap left tree</button><button id="restore">Reset shelves</button></div>
+<output aria-live="polite">Two prices calculated.</output>
+<p>This is <strong>nominal memoization</strong>. A stable name lets the shop find a saved calculation after a move. We still check whether its inputs changed. The display trees are separate from the morning order.</p>
+</section>
+<h2>From orders to profit</h2>
+<p>Sales are only the first step. Suppose a grower corrects the cost of a pine. Profit changes, but the sales figure above stays current. Adapton tracks which values each calculation read. An edit marks dependent work for checking, and requesting a result gives the system a reason to check it. This is called demand-driven computation.</p>
+<h2>Where automated workflows can reuse work</h2>
+<article><h3>Scheduled reporting</h3><p>Group orders by store and day. When a refund arrives late, update the affected group and the totals that include it. Compare the result with a full rebuild to catch missing dependencies.</p></article>
+<article><h3>Pipelines between systems</h3><p>In a Shopify to Google Sheets integration, key each row by order ID. A retry should update that row. Keep a record of successful writes outside the calculation so a replay cannot silently append a second sale.</p></article>
+<article><h3>Operational dashboards</h3><p>Open the sales tab while shipping rates change. If only the profit tab reads those rates, its calculation can wait until someone opens it. Show the last successful import time so staff can spot stale data.</p></article>
+<article><h3>Research and monitoring</h3><p>Track a supplier’s price list. If a page changes but the extracted prices match, downstream margin calculations can reuse their results. If extraction fails, flag the missing data instead of reporting a zero price.</p></article>
+<img class="pond hero" loading="lazy" src="lantern.webp" alt="Lantern light reflected in a goldfish pond at dusk">
 <section id="testimonials" aria-labelledby="testimonials-title">
 <h2 id="testimonials-title">Testimonials</h2>
 <blockquote class="tagline">“Trojan-Horsing Rigorous Computer Science”</blockquote>
@@ -114,59 +173,10 @@ We do not recognize unrelated sites using this name as representatives of our pr
 </blockquote>
 </details>
 </section>
-<h2>The gift shop test</h2>
-<p>Our imaginary spa sells two kinds of bonsai. A customer changes an order before the morning report goes out. How much work should the software repeat? This interactive JavaScript example illustrates <a href="../overview/">Adapton’s incremental computation</a>.</p>
-<section id="report">
-<div class="grid">
-<figure><img src="pine.webp" alt="Windswept Japanese black pine in a blue ceramic pot"><figcaption>Black pine · 3 × $29 = $87</figcaption></figure>
-<figure><img src="kumquat.webp" alt="Flowering kumquat bonsai with ripe orange fruit"><figcaption>Kumquat · <span id="line">2 × $25 = $50</span></figcaption></figure>
-</div>
-<h2>Morning sales · <span id="total">$137</span></h2>
-<p>The report remembers both subtotals. Edit the kumquat order, then request a fresh report. Try several edits before you refresh.</p>
-<button id="edit">Add a kumquat</button>
-<button id="refresh">Refresh report</button>
-<button id="reset">Reset</button>
-<output aria-live="polite">Both subtotals are current.</output>
-<noscript>Adding one kumquat raises its subtotal to $75 and sales to $162. The pine subtotal stays at $87.</noscript>
-</section>
-<h2>From orders to profit</h2>
-<p>Sales are only the first step. Suppose a grower corrects the cost of a pine. Profit changes, but the sales figure above stays current. Adapton tracks which values each calculation read. An edit marks dependent work for checking, and requesting a result gives the system a reason to check it. This is called demand-driven computation.</p>
-<h2>Where automated workflows can reuse work</h2>
-<article><h3>Scheduled reporting</h3><p>Group orders by store and day. When a refund arrives late, update the affected group and the totals that include it. Compare the result with a full rebuild to catch missing dependencies.</p></article>
-<article><h3>Pipelines between systems</h3><p>In a Shopify to Google Sheets integration, key each row by order ID. A retry should update that row. Keep a record of successful writes outside the calculation so a replay cannot silently append a second sale.</p></article>
-<article><h3>Operational dashboards</h3><p>Open the sales tab while shipping rates change. If only the profit tab reads those rates, its calculation can wait until someone opens it. Show the last successful import time so staff can spot stale data.</p></article>
-<article><h3>Research and monitoring</h3><p>Track a supplier’s price list. If a page changes but the extracted prices match, downstream margin calculations can reuse their results. If extraction fails, flag the missing data instead of reporting a zero price.</p></article>
-<img class="pond hero" loading="lazy" src="lantern.webp" alt="Lantern light reflected in a goldfish pond at dusk">
 <aside id="project"><strong>About the Adapton name</strong>
 <p>Adapton.org is the home of the incremental computation research project. We published under the name Adapton in our <a href="https://matthewhammer.org/adapton/">2014 PLDI paper</a>.</p>
 <p>The spa and pond scenes are AI-generated illustrations.</p></aside>
 </main>
 <footer><a href="../">Adapton research →</a><a href="../overview/">See the dependency graph →</a><a href="../#papers">Papers →</a></footer>
-<script>
-const statusLine = document.querySelector('output')
-const pine = 3 * 29
-let quantity = 2
-let reported = 2
-let sales = pine + reported * 25
-function render(message) {
-  document.querySelector('#line').textContent = quantity + ' × $25 = $' + quantity * 25
-  document.querySelector('#total').textContent = '$' + sales + (quantity === reported ? '' : ' (pending update)')
-  statusLine.textContent = message
-}
-document.querySelector('#edit').onclick = () => {
-  quantity++
-  render(quantity + ' kumquats ordered. The report still uses ' + reported + '.')
-}
-document.querySelector('#refresh').onclick = () => {
-  if (quantity === reported) return render('No changes. Reused the entire report.')
-  reported = quantity
-  sales = pine + reported * 25
-  render('Reused the $87 pine subtotal. Updated kumquats and sales to give $' + (pine + reported * 25) + ' in total.')
-}
-document.querySelector('#reset').onclick = () => {
-  quantity = reported = 2
-  sales = pine + reported * 25
-  render('Both subtotals are current.')
-}
-</script>
+<script src="shop.js"></script>
 </html>
