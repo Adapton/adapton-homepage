@@ -149,6 +149,42 @@
       "report": "https://adapton.github.io/adapton-reports/044/#implementation",
       "original": "arbor.png",
       "sha256": "46d57a91343e00d60334a8543d51e35d01fddb368af4c4a98e71ed2e7edd1cf4"
+    },
+    {
+      "id": "interleave",
+      "title": "Interleaving",
+      "description": "Read the gold spray from the left and the red from the right. Between them, the buds fall into a single line.",
+      "alt": "Gold and scarlet crocosmia sprays curve past each other against midnight blue.",
+      "report": "https://adapton.github.io/adapton-reports/045/#rank",
+      "original": "interleave.png",
+      "sha256": "117e50af7fe3a568250348eda21be0e222438ff39cd4295173f54c09f910bc0e"
+    },
+    {
+      "id": "dewdrop",
+      "title": "At the edge",
+      "description": "A drop hangs from the open flower. Behind it, the closed buds wait their turn.",
+      "alt": "A bead of water hangs from an orange petal beside two upright buds.",
+      "report": "https://adapton.github.io/adapton-reports/045/#implementation",
+      "original": "dewdrop.png",
+      "sha256": "9949498589fd832e1caf7bd2ac07109808b3f347b0821b59aab319735120b806"
+    },
+    {
+      "id": "sprays",
+      "title": "A choice of forks",
+      "description": "Follow each bud down to the stalk. Where the paths meet determines which neighbors share a branch.",
+      "alt": "A forked crocosmia stem carries orange flowers and arching rows of buds.",
+      "report": "https://adapton.github.io/adapton-reports/045/#splits",
+      "original": "sprays.png",
+      "sha256": "f80f1bcddfacfd7ee0c79b329649fb30241ec686819c84dc2b9b79ef62e40dea"
+    },
+    {
+      "id": "capsules",
+      "title": "The whole stem",
+      "description": "From split capsules to the last flower, the whole season is visible along a single stem.",
+      "alt": "Green and brown capsules open to reveal black seeds below a final orange bloom.",
+      "report": "https://adapton.github.io/adapton-reports/045/#full",
+      "original": "capsules.png",
+      "sha256": "dc0cea2db239b9d4d456046c6f1ab6924c48806aff5770898e00d29bbfd5c84e"
     }
   ]
 }

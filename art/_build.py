@@ -9,8 +9,8 @@ start,end='<!-- collection -->','</main>'
 before,after=page.read_text().split(start)
 output=[before+start]
 series=[(0,'A hazel tree at four scales'),(4,'Paths of repair'),
-        (8,'On watch in the mushroom wood'),(12,'Lilacs and vines')]
-volumes={8:('mycelium','WebP'),12:('lilacs-and-vines','PNG')}
+        (8,'On watch in the mushroom wood'),(12,'Lilacs and vines'),(16,'Crocosmia')]
+volumes={8:('mycelium','WebP'),12:('lilacs-and-vines','PNG'),16:('crocosmia','PNG')}
 for index,(offset,title) in enumerate(series):
     stop=series[index+1][0] if index+1<len(series) else len(works)
     anchor=f' id="{volumes[offset][0]}"' if offset in volumes else ''
