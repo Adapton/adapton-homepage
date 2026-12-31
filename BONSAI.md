@@ -1,3 +1,6 @@
+<link rel="stylesheet" href="./appearance.css">
+<script src="./appearance.js" data-section="docs"></script>
+
 # The Adapton bonsai
 
 Edit the [dark SVG](adapton-logo-bonsai-dark.svg) and [light SVG](adapton-logo-bonsai-light.svg) directly. Use these approved references from 28 December 2026 when reviewing changes.

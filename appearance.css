@@ -1,0 +1,73 @@
+#appearance {
+  display:flex; align-items:center; justify-content:flex-end; gap:.6em;
+  margin:0 auto; padding:.55rem .4rem; max-width:100%;
+  font:600 14px/1.4 system-ui,sans-serif; color:inherit;
+}
+#appearance select {
+  border:1px solid currentColor; border-radius:2rem; padding:6px 12px;
+  font:inherit; background:transparent; color:inherit; cursor:pointer;
+}
+#appearance select:focus-visible { outline:3px solid currentColor; outline-offset:3px }
+#appearance option { background:Canvas; color:CanvasText }
+@media print { #appearance {display:none} }
+:root[data-palette="dark"] {color-scheme:dark}
+:root[data-palette="light"] {color-scheme:light}
+
+/* Explicit choices also override the overview's original system palette. */
+:root[data-section="overview"][data-palette="light"] {
+  --paper:#f7f6ee;--sheet:#fffef9;--ink:#142f30;--dim:#476263;--rule:#c7d4ca;
+  --green:#116452;--mint:#d7eddb;--fire:#a13d16;--warm:#ffdfc2;
+}
+:root[data-section="overview"][data-palette="dark"] {
+  --paper:#0e1b1d;--sheet:#19292a;--ink:#f4f3e5;--dim:#b5c7c2;--rule:#415453;
+  --green:#99e4be;--mint:#204635;--fire:#ffb487;--warm:#582e20;
+}
+:root[data-section="art"][data-palette="light"] {
+  background:#fff9ed;color:#193c33;--gold:#8c4815;--mint:#12644e;--line:#b6c8bd;
+}
+[data-section="art"][data-palette="light"] :is(p,nav a:first-child) {color:#23483f}
+[data-section="art"][data-palette="light"] .download {color:white}
+[data-section="art"][data-palette="light"] .download:hover {background:#65320d}
+[data-section="art"][data-palette="light"] dialog {background:#fff9ed}
+
+[data-section="spa"][data-palette="dark"] body {
+  background:#091925; color:#f4eddd; accent-color:#ffc375;
+}
+[data-section="spa"][data-palette="dark"] :is(small,.tagline,output) {color:#ffc685}
+[data-section="spa"][data-palette="dark"] :is(header,footer,aside,article,#testimonials) {border-color:#476373}
+[data-section="spa"][data-palette="dark"] .project-notice {background:#112e41;border-left-color:#ffbd67}
+[data-section="spa"][data-palette="dark"] :is(button,.book) {background:#235654;color:#fff8ea}
+[data-section="spa"][data-palette="dark"] :is(button,.book):hover {background:#884318}
+[data-section="spa"][data-palette="dark"] :is(output,textarea) {background:#122b39}
+[data-section="spa"][data-palette="dark"] .node {background:#163d36;color:#b3f6d5}
+[data-section="spa"][data-palette="dark"] .node.dirty {background:#553315;color:#ffda92}
+[data-section="spa"][data-palette="dark"] #report svg {stroke:#b3f6d5}
+[data-section="spa"][data-palette="dark"] #report svg.dirty path:last-child {stroke:#ffda92}
+[data-section="spa"][data-palette="dark"] img {mix-blend-mode:normal}
+/* Keep both the high moon and the fish near the bottom in frame. */
+[data-palette="dark"] img[data-night$="garden.webp"],
+[data-palette="dark"] img[data-night$="lantern.webp"] {aspect-ratio:1.5!important;object-position:center!important}
+[data-palette="dark"] img[data-night$="pine.webp"],
+[data-palette="dark"] img[data-night$="kumquat.webp"] {object-fit:contain}
+
+/* Keep the lab's red/green change markers independent of the paper colour. */
+[data-section="lab"] body {display:block}
+[data-section="lab"][data-palette="light"] body {color:#382949;background:#faf7ff}
+[data-section="lab"][data-palette="dark"] body {color:#ede6fa;background:#20182d}
+[data-section="lab"][data-palette="light"] :is(a.lab-name,.page-title,a:not(.traces)) {color:#572c88}
+[data-section="lab"][data-palette="dark"] :is(a.lab-name,.page-title,a:not(.traces)) {color:#e1c5ff}
+[data-section="lab"][data-palette="light"] :is(.lab-details,.input-value,.output-value,.traces-box,[class*="archivist-"]) {
+  background:#ede6f7;color:#382949;border-color:#815da1;
+}
+[data-section="lab"][data-palette="light"] :is(.val-name,.val-constr,.val-struct,.val-tuple,.val-vec,.val-art) {
+  background:#d6c6ea;color:#321848;border-color:#694982;
+}
+[data-section="lab"] :is(.tr-dirty,.tr-clean-rec) {color:#fff}
+[data-section="docs"][data-palette="dark"] body {background:#091925;color:#f4eddd}
+[data-section="docs"][data-palette="dark"] .markdown-body {color:#f4eddd}
+[data-section="docs"][data-palette="dark"] a {color:#9fdacf}
+[data-section="docs"][data-palette="dark"] :is(code,pre,blockquote,tr) {background:#193444;color:#e0eeee}
+[data-section="lab"][data-palette="dark"] .tr-effect a {color:#382949}
+[data-section="lab"] .val-const {background:#d0c8d4;color:#251f2a}
+[data-section="lab"][data-palette="light"] .lab-name {color:#572c88}
+[data-section="lab"][data-palette="light"] .lab-name:hover {text-decoration:underline}

@@ -1,3 +1,6 @@
+<link rel="stylesheet" href="../appearance.css">
+<script src="../appearance.js" data-section="docs"></script>
+
 Why Zippers?
 -------------
 

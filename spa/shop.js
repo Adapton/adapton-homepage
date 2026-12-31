@@ -51,7 +51,10 @@
         updates.push(tag)
       }
       const caption = shelves[i].querySelector('figcaption')
-      shelves[i].querySelector('img').src = image
+      const img = shelves[i].querySelector('img')
+      img.dataset.night = 'night/' + image
+      if (document.documentElement.dataset.palette === 'dark') img.srcset = img.dataset.night
+      img.src = image
       caption.firstChild.textContent = name + ' · ' + tag
       caption.querySelector('span').textContent =
         (wrapped ? 'Wrapped' : 'Unwrapped') + ' · $' + prices.get(tag).price

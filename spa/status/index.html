@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
+<link rel="stylesheet" href="../../appearance.css">
+<script src="../../appearance.js" data-section="spa"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="/spa/notice.css">
 <title>Service status | Adapton Spa</title>
@@ -17,7 +19,7 @@ We do not recognize unrelated sites using this name as representatives of our pr
 <main>
 <h1>Service status</h1>
 <p>This desk monitors the pond in this tab. Each change of shift runs a Hazel check in your browser.</p>
-<img class="pond hero" src="../bamboo.webp" alt="">
+<img class="pond hero" data-night="../night/bamboo.webp" src="../bamboo.webp" alt="">
 <canvas id="pond" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:100;pointer-events:none"></canvas>
 <button hidden id="fish">Pause fish</button>
 <output id="staff" aria-live="polite">Awaiting attendance records</output>
