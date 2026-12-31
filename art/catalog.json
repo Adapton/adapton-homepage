@@ -113,6 +113,42 @@
       "report": "https://adapton.github.io/adapton-reports/043/#artwork",
       "original": "thread.webp",
       "sha256": "78a6c7c8d54561dc24bacb7d294a52f2526e3d8fee299dcbdbca9e6abfcefd64"
+    },
+    {
+      "id": "floret",
+      "title": "In a drop of dew",
+      "description": "A drop beneath one flower holds a whole spray in miniature. Above it, a single bud begins to open.",
+      "alt": "A drop reflects lilac flowers beneath a lavender petal. A gold line leads to a pink bud.",
+      "report": "https://adapton.github.io/adapton-reports/044/#implementation",
+      "original": "floret.png",
+      "sha256": "bee20137120158fee406ee740d018113ccaa806d12a55cbf88ae27eed6fae8df"
+    },
+    {
+      "id": "lilac",
+      "title": "A cluster of lilacs",
+      "description": "Follow the pink buds down to the first fork. Each little spray joins another until the stem holds them all.",
+      "alt": "Two sprays of lilac flowers and heart-shaped leaves branch from a stem with coral buds at its tip.",
+      "report": "https://adapton.github.io/adapton-reports/044/#implementation",
+      "original": "lilac.png",
+      "sha256": "09168587d5386e41f54ada3372bc7e0e777e4e1710f679263a7591a75cb23aa9"
+    },
+    {
+      "id": "vine",
+      "title": "The growing tip",
+      "description": "A new leaf unfolds at the tip. Follow the gold line back past the older leaves and the grapes that stay in place.",
+      "alt": "A grapevine with curling tendrils, dark grapes and a single coral leaf at the end of a golden stem.",
+      "report": "https://adapton.github.io/adapton-reports/044/#implementation",
+      "original": "vine.png",
+      "sha256": "f610a4fb4c5d7417fc07deb786f6bf79da1270f720aaf4edc55b6b41d22445c0"
+    },
+    {
+      "id": "arbor",
+      "title": "The other branch",
+      "description": "The right arm of the vine has grown a leaf. In the left fork, the dormouse sleeps through the change.",
+      "alt": "A dormouse sleeps in a gnarled grapevine. A golden path leads from the roots to a red leaf on the opposite branch.",
+      "report": "https://adapton.github.io/adapton-reports/044/#implementation",
+      "original": "arbor.png",
+      "sha256": "46d57a91343e00d60334a8543d51e35d01fddb368af4c4a98e71ed2e7edd1cf4"
     }
   ]
 }
