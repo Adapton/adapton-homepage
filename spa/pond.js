@@ -115,6 +115,7 @@
   }
   function setMotion(on) {
     running=on
+    canvas.dataset.staff = on ? "2" : "0"
     cancelAnimationFrame(frame)
     c.clearRect(0,0,innerWidth,innerHeight)
     button.textContent=on?'Pause fish':'Resume fish'

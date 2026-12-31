@@ -66,4 +66,10 @@
   <url><loc>https://adapton.org/spa/work/lily-selection/</loc></url>
   <url><loc>https://adapton.org/spa/work/feed-budget/</loc></url>
   <url><loc>https://adapton.org/spa/work/fish/</loc></url>
+  <url><loc>https://adapton.org/spa/team/</loc><image:image><image:loc>https://adapton.org/spa/maple.webp</image:loc></image:image><image:image><image:loc>https://adapton.org/spa/pearl.webp</image:loc></image:image></url>
+  <url><loc>https://adapton.org/spa/status/</loc></url>
+  <url><loc>https://adapton.org/spa/pricing/</loc></url>
+  <url><loc>https://adapton.org/spa/research/</loc></url>
+  <url><loc>https://adapton.org/spa/careers/</loc></url>
+  <url><loc>https://adapton.org/spa/faq/</loc></url>
 </urlset>
