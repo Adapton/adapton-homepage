@@ -1,0 +1,19 @@
+.project-notice {
+  position: relative;
+  z-index: 101;
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  background: #193c33;
+  color: #fff8ea;
+  border: 0;
+  border-left: .32rem solid #db913d;
+  font: 500 clamp(1rem, 1.6vw, 1.125rem)/1.5 system-ui, sans-serif;
+}
+.project-notice strong {
+  display: block;
+  color: #ffcf8c;
+  font-size: .79rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: .25rem;
+}
