@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/spa/notice.css">
+<title>Capabilities | Adapton Spa</title>
+<meta name="description" content="Scheduled reporting, pipelines between systems, operational dashboards and research at Adapton Spa. Review the morning pond census and test the lily scoring rule.">
+<link rel="canonical" href="https://adapton.org/spa/capibilities/">
+<meta property="og:image" content="https://adapton.org/spa/bamboo.webp">
+<link rel="stylesheet" href="../service.css">
+<link rel="icon" href="../../adapton-logo-bonsai-dark.svg">
+<header><a href="../">adapton spa</a><small>Operations</small></header>
+<aside class="project-notice" aria-label="Adapton project notice">
+<strong>Adapton project notice</strong>
+We do not recognize unrelated sites using this name as representatives of our project or endorse their services.
+</aside>
+<main>
+<h1>Capabilities</h1>
+<p>At seven each morning, we establish how many goldfish spent the night in the pond. By seven fifteen, the directors have everything they need to remain there.</p>
+<img class="pond hero" src="../bamboo.webp" alt="Water flowing from a bamboo spout into the goldfish pond">
+<section>
+<small>07:00 · Daily</small>
+<h2 style="margin-top:.25em">Scheduled reporting</h2>
+<p>We reconcile the evening headcount with the morning roll call and deliver the difference to reception. On days when nobody asks how many fish are missing, the report arrives at the usual time.</p>
+<p>Both directors receive a copy. Each can independently verify half the figures.</p>
+<p><strong>Google Sheets · Email · Telegram · Shopify</strong></p>
+<a href="../work/morning/">Review the morning briefing →</a>
+</section>
+<hr style="border:0;border-top:1px solid #a2ac92;margin:2rem 0">
+<section>
+<small>Once · On a schedule</small>
+<h2 style="margin-top:.25em">Pipelines between systems</h2>
+<p>A towel leaves inventory, passes through housekeeping and arrives in the quiet room. Our pipeline gives the order, the supplier and the spreadsheet a common reference.</p>
+<p>If a guest asks where the towel is, the system locates the existing towel. Earlier versions manufactured demand for a second one.</p>
+<p><strong>REST APIs · OAuth · Playwright · Node</strong></p>
+<a href="../work/reception/">Inspect the eleven-call incident →</a>
+</section>
+<hr style="border:0;border-top:1px solid #a2ac92;margin:2rem 0">
+<section>
+<small>Live · Local time</small>
+<h2 style="margin-top:.25em">Operational dashboards</h2>
+<p>The duty roster and the service dashboard read from the same attendance record. Pause both directors and the count falls to zero. Their employment status remains unchanged.</p>
+<p>The dashboard once disagreed with the morning report. We traced the discrepancy to an event that occurred in the afternoon.</p>
+<p><strong>Apps Script · AppSheet · Static web</strong></p>
+<a href="../status/">Check the current shift →</a>
+</section>
+<hr style="border:0;border-top:1px solid #a2ac92;margin:2rem 0">
+<section>
+<small>Written rubric · Pass mark 8/10</small>
+<h2 style="margin-top:.25em">Research and monitoring</h2>
+<p>We gather lily candidates, exclude pots wider than the shelf and score the remaining flowers against a written rubric. The pass mark stays fixed throughout the buying season, including days when the committee has already driven to the nursery.</p>
+<p><strong>Scheduled jobs · LLM APIs · Rubric scoring</strong></p>
+<h3><label for="code">Test the procurement rule</label></h3>
+<p>Widen the shelf from 30 to 32 centimetres. Then lower the score to 7 and run the inspection again.</p>
+<textarea id="code" rows="7" spellcheck="false" autocapitalize="off">let shelf = 30 in
+let pot = 32 in
+let score = 10 in
+if pot > shelf then "Requires a wider shelf"
+else if score >= 8 then "Approve purchase"
+else "Return to nursery"</textarea>
+<button id="run">Run Hazel</button> <button id="reset">Reset example</button>
+<output for="code" aria-live="polite">Example result · Requires a wider shelf</output>
+<noscript>Enable JavaScript to test a change.</noscript>
+<p>The <a href="../runtime.txt">Hazel rule</a> runs in your browser. Purchasing authority remains with <a href="../team/">Pearl</a>.</p>
+</section>
+</main>
+<nav aria-label="Spa directory"><a href="../work/">Operations register</a><a href="../research/">Research</a><a href="../faq/">FAQ</a></nav>
+<footer><a href="../">Reception</a><a href="../#services">Service directory</a></footer>
+<script src="../demo.js"></script>
+</html>
