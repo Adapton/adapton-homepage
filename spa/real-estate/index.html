@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Real estate lead follow-up automation | Adapton Spa</title>
+<meta name="description" content="Who gets the next enquiry? Edit a live Hazel rule in your browser. Plan a two-week sequence.">
+<link rel="canonical" href="https://adapton.org/spa/real-estate/">
+<meta property="og:image" content="https://adapton.org/spa/fern.webp">
+<link rel="stylesheet" href="../service.css">
+<link rel="icon" href="../../adapton-logo-bonsai-dark.svg">
+<header><a href="../">adapton spa</a><small>Pilot 03 / 04</small></header>
+<main>
+<h1>Real estate lead follow-up automation</h1>
+<div class="intro">
+<img class="pond" src="../fern.webp" alt="">
+<div><h2>Who gets the next enquiry?</h2><p>A buyer replies to the second listing email just as the third one enters the queue. Give the agent the conversation and cancel the next automated message.</p></div>
+</div>
+<h2><label for="code">Try the Hazel rule</label></h2>
+<p>Set replied to true, then set opted_out to true as well. Which rule takes priority?</p>
+<textarea id="code" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off">let opted_out = false in
+let replied = false in
+let touches = 2 in
+if opted_out then &quot;Stop contact&quot;
+else if replied then &quot;Hand off to agent&quot;
+else if touches &lt; 7 then &quot;Queue email&quot;
+else &quot;Sequence complete&quot;</textarea>
+<button id="run">Run Hazel</button> <button id="reset">Reset example</button>
+<output for="code" aria-live="polite">Example result · Queue email</output>
+<noscript>Turn on JavaScript to run edits.</noscript>
+<p>This example uses the experimental <a href="../runtime.txt">Hazel library</a> in your browser. It uses fictional data and cannot contact customers or change records.</p>
+<h2>Plan a two-week sequence</h2><p>We’ll connect your own lead source to your CRM. Start by email and allow at most seven contacts over 14 days. The scheduler checks recorded permission for each channel before it queues a message.</p>
+<h2>Give replies priority</h2><p>Review the full thread when a buyer responds. A late opt-out needs to cancel pending messages even after an agent takes over. The example models this priority for an enquiry already cleared for email.</p>
+<p>The two-week sequence can finish on the first day. We report the remaining thirteen days as time saved.</p>
+<p><a href="../#services">Explore custom integration pilots →</a></p>
+</main>
+<nav aria-label="More pilots"><a href="../front-desk/">Med spa front desk automation</a><a href="../automation/">Operations automation for small businesses</a><a href="../assistant/">AI executive assistant for small teams</a></nav>
+<footer><a href="../../">Adapton research</a><a href="../#project">About the project</a></footer>
+<script src="../demo.js"></script>
+</html>

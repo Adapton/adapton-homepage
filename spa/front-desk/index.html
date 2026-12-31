@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Med spa front desk automation | Adapton Spa</title>
+<meta name="description" content="When should the receptionist follow up? Edit a live Hazel rule in your browser. Start with the booking calendar.">
+<link rel="canonical" href="https://adapton.org/spa/front-desk/">
+<meta property="og:image" content="https://adapton.org/spa/towels.webp">
+<link rel="stylesheet" href="../service.css">
+<link rel="icon" href="../../adapton-logo-bonsai-dark.svg">
+<header><a href="../">adapton spa</a><small>Pilot 01 / 04</small></header>
+<main>
+<h1>Med spa front desk automation</h1>
+<div class="intro">
+<img class="pond" src="../towels.webp" alt="">
+<div><h2>When should the receptionist follow up?</h2><p>A caller leaves a message at closing time and books online ten minutes later. The appointment should clear the follow-up queue before the next shift.</p></div>
+</div>
+<h2><label for="code">Try the Hazel rule</label></h2>
+<p>Change booked to true. Then switch consent off by changing consent to false.</p>
+<textarea id="code" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off">let consent = true in
+let booked = false in
+if consent then
+  if booked then &quot;Clear follow-up&quot;
+  else &quot;Queue a reply&quot;
+else &quot;Do not text&quot;</textarea>
+<button id="run">Run Hazel</button> <button id="reset">Reset example</button>
+<output for="code" aria-live="polite">Example result · Queue a reply</output>
+<noscript>Turn on JavaScript to run edits.</noscript>
+<p>This example uses the experimental <a href="../runtime.txt">Hazel library</a> in your browser. It uses fictional data and cannot contact customers or change records.</p>
+<h2>Start with the booking calendar</h2><p>We’ll map missed calls to existing appointments, connect an after-hours AI receptionist and measure the time to the first text against a ten-second target. A second check before delivery catches a booking made while a message was waiting.</p>
+<h2>After the visit</h2><p>Schedule a review request after a completed visit. At 90 days, check for a new booking and current messaging permission before inviting a guest back. Test with fictional records first.</p>
+<p>A confirmed appointment counts as a successful outcome, even if the receptionist had no part in it.</p>
+<p><a href="../#services">Explore custom integration pilots →</a></p>
+</main>
+<nav aria-label="More pilots"><a href="../automation/">Operations automation for small businesses</a><a href="../real-estate/">Real estate lead follow-up automation</a><a href="../assistant/">AI executive assistant for small teams</a></nav>
+<footer><a href="../../">Adapton research</a><a href="../#project">About the project</a></footer>
+<script src="../demo.js"></script>
+</html>

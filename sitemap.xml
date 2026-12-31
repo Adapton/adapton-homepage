@@ -41,4 +41,20 @@
     <image:image><image:loc>https://adapton.org/spa/pine.webp</image:loc></image:image>
     <image:image><image:loc>https://adapton.org/spa/towels.webp</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://adapton.org/spa/front-desk/</loc>
+    <image:image><image:loc>https://adapton.org/spa/towels.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://adapton.org/spa/automation/</loc>
+    <image:image><image:loc>https://adapton.org/spa/bamboo.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://adapton.org/spa/real-estate/</loc>
+    <image:image><image:loc>https://adapton.org/spa/fern.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://adapton.org/spa/assistant/</loc>
+    <image:image><image:loc>https://adapton.org/spa/lily.webp</image:loc></image:image>
+  </url>
 </urlset>

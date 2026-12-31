@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operations automation for small businesses | Adapton Spa</title>
+<meta name="description" content="What happens when a refund arrives late? Edit a live Hazel rule in your browser. One calculation for two views.">
+<link rel="canonical" href="https://adapton.org/spa/automation/">
+<meta property="og:image" content="https://adapton.org/spa/bamboo.webp">
+<link rel="stylesheet" href="../service.css">
+<link rel="icon" href="../../adapton-logo-bonsai-dark.svg">
+<header><a href="../">adapton spa</a><small>Pilot 02 / 04</small></header>
+<main>
+<h1>Operations automation for small businesses</h1>
+<div class="intro">
+<img class="pond" src="../bamboo.webp" alt="">
+<div><h2>What happens when a refund arrives late?</h2><p>The spa gift shop sold three black pines and two kumquats. Yesterday’s sales dashboard shows $137. A $25 refund comes in after the report goes out.</p></div>
+</div>
+<h2><label for="code">Try the Hazel rule</label></h2>
+<p>Change refund from 0 to 25. The revised report should show 112 dollars.</p>
+<textarea id="code" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off">let pines = 3 * 29 in
+let kumquats = 2 * 25 in
+let refund = 0 in
+pines + kumquats - refund</textarea>
+<button id="run">Run Hazel</button> <button id="reset">Reset example</button>
+<output for="code" aria-live="polite">Example result · 137</output>
+<noscript>Turn on JavaScript to run edits.</noscript>
+<p>This example uses the experimental <a href="../runtime.txt">Hazel library</a> in your browser. It uses fictional data and cannot contact customers or change records.</p>
+<h2>One calculation for two views</h2><p>We’ll audit a recurring task and connect two systems, such as an order feed and a spreadsheet. The scheduled sales email and the dashboard can both use the same net sales rule. Keep the original report and label the correction.</p>
+<h2>What to test before scheduling</h2><p>Import the same refund twice. The pipeline should recognize the refund ID and deduct it once. The example assumes the pipeline has already removed duplicates.</p>
+<p>The audit includes a second count of the trees. We conduct it from the other side of the pond.</p>
+<p><a href="../#services">Explore custom integration pilots →</a></p>
+</main>
+<nav aria-label="More pilots"><a href="../front-desk/">Med spa front desk automation</a><a href="../real-estate/">Real estate lead follow-up automation</a><a href="../assistant/">AI executive assistant for small teams</a></nav>
+<footer><a href="../../">Adapton research</a><a href="../#project">About the project</a></footer>
+<script src="../demo.js"></script>
+</html>

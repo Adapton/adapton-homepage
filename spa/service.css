@@ -1,0 +1,36 @@
+
+body{margin:auto;padding:0 5vw 5rem;max-width:980px;background:#fff8ea;color:#193c33;font:1.16rem/1.6 Georgia,serif}
+header,footer,article{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-bottom:1px solid #a2ac92;padding:1.2rem 0}
+a{color:inherit;text-underline-offset:.2em}
+header a{font:bold 1.7rem Georgia;text-decoration:none}
+small,button,footer,output{font:600 .95rem/1.5 system-ui}
+small{color:#90420d;letter-spacing:.1em;text-transform:uppercase;font-size:.76rem}
+h1,h2,h3{font-weight:normal;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(2.6rem,6vw,4.8rem);letter-spacing:-.045em;margin:.65em 0 .3em}
+h2{font-size:clamp(2rem,4vw,3rem);margin:1.25em 0 .4em}
+h3{font-size:1.65rem;margin:0}
+p{max-width:68ch;margin:.6em 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:3vw}
+figure{margin:0}img{width:100%;display:block;mix-blend-mode:multiply}
+figcaption{font-style:italic;text-align:center}
+button{background:#19473b;color:white;border:0;border-radius:2rem;padding:.8rem 1.3rem;cursor:pointer}
+button:hover{background:#894214}
+output{display:block;margin:1rem 0;color:#823c10}
+article{align-items:baseline}article h3{flex:0 0 32%}article p{margin:0}
+footer{margin-top:2rem;border-top:1px solid #a2ac92}
+@media(max-width:650px){article{display:block}h3{margin-bottom:.6rem}figcaption{font-size:.95rem}}
+img{aspect-ratio:1;object-fit:cover}
+.pond{aspect-ratio:3/2;mix-blend-mode:normal;margin:1rem 0}
+.hero{aspect-ratio:2.4;object-position:center 68%}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.services h3{font-size:2rem}
+aside{font-size:1rem;border-top:1px solid #a2ac92;margin-top:2rem;padding-top:1rem}
+button{margin-bottom:.4rem}
+@media(max-width:650px){.services{display:block}.hero{aspect-ratio:1.5}}
+
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.intro h2{margin:0;font-size:clamp(1.9rem,3.5vw,2.7rem)}
+textarea{display:block;box-sizing:border-box;width:100%;background:#12352e;color:#fff8ea;padding:1rem;font:1rem/1.55 monospace;border-radius:.5rem;margin:1rem 0;resize:vertical}
+output{overflow-wrap:anywhere;background:#f6ebd6;padding:1rem}
+nav{display:flex;flex-wrap:wrap;gap:1rem;margin:2rem 0;font:1rem system-ui}
+@media(max-width:720px){.intro{display:block}h1{font-size:2.3rem}}
