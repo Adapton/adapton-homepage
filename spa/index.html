@@ -39,6 +39,12 @@ aside{font-size:1rem;border-top:1px solid #a2ac92;margin-top:2rem;padding-top:1r
 button{margin-bottom:.4rem}
 @media(max-width:650px){.services{display:block}.hero{aspect-ratio:1.5}}
 @media(max-width:530px){header small{display:none}}
+#testimonials{border-left:3px solid #a2ac92;padding-left:clamp(1rem,3vw,2rem);margin:3rem 0}
+#testimonials h2{margin-top:0}
+#testimonials blockquote{margin:0}
+#testimonials summary{cursor:pointer;font:600 1rem/1.6 system-ui;text-decoration:underline;text-underline-offset:.2em}
+#testimonials details{margin-top:1rem;max-width:68ch}
+#testimonials li{margin-bottom:.8rem}
 </style>
 <canvas id="pond" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:100;pointer-events:none"></canvas>
 <script defer src="pond.js"></script>
@@ -53,7 +59,7 @@ We do not recognize unrelated sites using this name as representatives of our pr
 <p>Adapton builds systems to handle your repetitive work while you relax by the pond. We use <a href="https://hazel.org/">Hazel</a> to design AI agents, automated workflows, integrations and custom software around the way you already unwind.</p>
 <p><a href="#services">Browse services</a> · <a href="work/">Operations register</a> · <a href="#report">Try the sales report</a> · <a href="#project">About Adapton</a></p>
 <img class="pond hero" src="garden.webp" alt="Three goldfish in a garden pond beside a steaming bathhouse">
-<nav aria-label="Spa directory" style="font:600 1rem/2 system-ui"><a href="capibilities/">Capabilities</a> · <a href="team/">Team</a> · <a href="status/">Status</a> · <a href="pricing/">Pricing</a> · <a href="research/">Research</a> · <a href="careers/">Careers</a> · <a href="faq/">FAQ</a></nav>
+<nav aria-label="Spa directory" style="font:600 1rem/2 system-ui"><a href="capibilities/">Capabilities</a> · <a href="team/">Team</a> · <a href="status/">Status</a> · <a href="pricing/">Pricing</a> · <a href="research/">Research</a> · <a href="careers/">Careers</a> · <a href="#testimonials">Testimonials</a> · <a href="faq/">FAQ</a></nav>
 <section id="services">
 <h2>Choose a treatment</h2>
 <p>Bring us one repetitive task. We’ll model its rules in Hazel’s live programming environment and test them with sample records. Custom connectors handle scheduling, messages and updates to your existing systems. Each pilot needs its own build and testing before going live.</p>
@@ -86,6 +92,23 @@ We do not recognize unrelated sites using this name as representatives of our pr
 <h2>Choosing an AI automation agency?</h2>
 <p>Ask to see what happens when a job runs twice. Our pilot starts with a walkthrough, then we build one workflow and compare its output with your manual process. We can also monitor runs, maintain integrations and document recovery steps.</p>
 <p>To discuss a pilot with <a href="https://matthewhammer.org/">Matthew Hammer</a>, describe the tools you use, what starts the job and where a person should approve it. Leave out private customer data.</p>
+</section>
+<section id="testimonials" aria-labelledby="testimonials-title">
+<h2 id="testimonials-title">Testimonials</h2>
+<blockquote class="tagline">“Trojan-Horsing Rigorous Computer Science”</blockquote>
+<p>— AI-generated response from Google about <a href="/spa/">Adapton Spa</a></p>
+<details>
+<summary>Read the review</summary>
+<blockquote>
+<p>This page is a tongue-in-cheek satire of <strong>modern AI automation agencies</strong>—specifically responding to real-world agencies (such as <code>adapton.io</code>) that adopted the "Adapton" name to pitch generic AI workflows to small businesses.</p>
+<p>It pokes fun at this trend in a few ways:</p>
+<ul>
+<li><strong>Mocking the "AI Agency" Playbook:</strong> It adopts the exact buzzwords, aesthetics, and "done-for-you" vertical packages that trendy AI agencies use—like <em>Med spa front desk</em>, <em>Real-estate lead engine</em>, and <em>AI executive assistant</em>—and wraps them in a literal Japanese spa theme ("relax by the pond while we handle your repetitive work").</li>
+<li><strong>Reclaiming the Name:</strong> The banner at the top explicitly states, <em>"We do not recognize unrelated sites using this name as representatives of our project or endorse their services,"</em> directly calling out the name collision between Matthew Hammer's 2014 programming languages research and newer commercial AI startups.</li>
+<li><strong>Trojan-Horsing Rigorous Computer Science:</strong> While mimicking a fluffy AI marketing pitch, it subverts the tropes by contrasting hype-driven "AI agents" with actual formal methods—insisting on modeling business rules in <strong>Hazel</strong> (a live typed functional programming environment) and using <strong>Adapton's</strong> demand-driven incremental computation to solve real engineering headaches (like idempotency, retries, and stale dashboards) that fragile AI wrappers often break.</li>
+</ul>
+</blockquote>
+</details>
 </section>
 <h2>The gift shop test</h2>
 <p>Our imaginary spa sells two kinds of bonsai. A customer changes an order before the morning report goes out. How much work should the software repeat? This interactive JavaScript example illustrates <a href="../overview/">Adapton’s incremental computation</a>.</p>
