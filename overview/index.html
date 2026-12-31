@@ -3,28 +3,28 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How Adapton reuses work after an edit</title>
+<title>What has to run again after an edit?</title>
 <meta name="description" content="Follow an edit from one changed cell through a demanded computation graph. See when repair pays off, how chunking changes the cost and how Hazel checks types.">
 <link rel="canonical" href="https://adapton.org/overview/">
 <link rel="icon" href="../adapton-logo-bonsai-64.png">
-<meta property="og:title" content="How Adapton reuses work after an edit">
+<meta property="og:title" content="What has to run again after an edit?">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://adapton.org/overview/">
 <meta property="og:image" content="https://adapton.org/overview/dirty-path.png">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "How Adapton reuses work after an edit",
+  "headline": "What has to run again after an edit?",
   "url": "https://adapton.org/overview/",
   "image": [
     "https://adapton.org/overview/merge-sort-reuse.png",
     "https://adapton.org/overview/dirty-path.png",
-    "https://adapton.org/overview/cumulative-cost.png",
-    "https://adapton.org/overview/loop-chunks.png",
-    "https://adapton.org/overview/chunk-depth-sweep.png",
     "https://adapton.org/overview/adapton-binding.png",
     "https://adapton.org/overview/incremental-binding.png",
-    "https://adapton.org/overview/hazel-type-change.png"
+    "https://adapton.org/overview/hazel-type-change.png",
+    "https://adapton.org/overview/loop-chunks.png",
+    "https://adapton.org/overview/chunk-depth-sweep.png",
+    "https://adapton.org/overview/cumulative-cost.png"
   ],
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -35,94 +35,175 @@
     }
   }
 }</script>
-<style>:root { color-scheme:light dark; --paper:#fff; --ink:#1f1f1f; --link:#0451a5; --accent:#3f7d2c; --rule:#dce3df; --soft:#f4f7f3 }
-@media(prefers-color-scheme:dark) {
-  :root { --paper:#171918; --ink:#eee; --link:#8fc5ff; --accent:#a4d98a; --rule:#414742; --soft:#212822 }
+<style>:root{color-scheme:light;--paper:#f7f6ee;--sheet:#fffef9;--ink:#142f30;--dim:#476263;--rule:#c7d4ca;--green:#116452;--mint:#d7eddb;--fire:#a13d16;--warm:#ffdfc2}
+@media(prefers-color-scheme:dark){
+:root{color-scheme:dark;--paper:#0e1b1d;--sheet:#19292a;--ink:#f4f3e5;--dim:#b5c7c2;--rule:#415453;--green:#99e4be;--mint:#204635;--fire:#ffb487;--warm:#582e20}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 system-ui,sans-serif}
+main{width:min(1180px,92%);margin:auto}
+a{color:var(--green);text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:var(--fire)}
+:focus-visible{outline:3px solid var(--fire);outline-offset:3px}
+.mast,.brand,.toolbar,.controls,.legend,ol,.schedule{display:flex;align-items:center;gap:1em;flex-wrap:wrap}
+.mast{border-bottom:1px solid var(--rule);padding:16px 0;font-size:15px}
+.brand{margin-right:auto;font:bold 27px Georgia;gap:8px;text-decoration:none;color:var(--ink)}
+.hero,.pair,.dependencies{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%}
+.hero{padding:48px 0}
+h1,h2,h3{font:normal clamp(2.7rem,5.6vw,5rem)/1.04 Georgia,serif;letter-spacing:-.04em;margin:.27em 0}
+h2{font-size:clamp(2rem,4.3vw,3.3rem);max-width:25ch}
+h2 a{font:normal .54em system-ui;vertical-align:middle;text-decoration:none}
+h3{font-size:1.8rem}
+.hero p{max-width:43ch;font-size:clamp(17px,1.55vw,21px)}
+.step,.legend,.hint,.source,.schedule{font-weight:650;color:var(--green)}
+.step{font:600 13px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em}
+.hero .hint,figcaption,.source,nav,aside{font-size:16px}
+ol{list-style:none;margin:0;padding:18px 0;justify-content:space-between;border-block:1px solid var(--rule)}
+.demo,aside,.pair>div{border:1px solid var(--rule);background:var(--sheet);border-radius:18px;padding:22px}
+.demo{box-shadow:0 10px 35px #21452a0b;font-size:16px}
+.toolbar{justify-content:space-between;font-size:14px;gap:6px}
+select,button{font:inherit;color:inherit;background:var(--sheet);border:1px solid var(--rule);padding:8px;border-radius:7px;cursor:pointer}
+button{font-size:15px;min-height:44px}
+button:hover{border-color:var(--green)}
+button:disabled{opacity:.45}
+#forward{background:var(--green);color:var(--sheet);flex:1;font-weight:650}
+svg{width:100%;display:block;color:var(--dim)}
+svg rect{fill:var(--paper);stroke:var(--rule);stroke-width:1.8}
+svg text{font:600 17px system-ui;fill:var(--ink);text-anchor:middle}
+.cell rect{stroke:var(--dim)}
+.warn rect{fill:var(--warm);stroke:var(--fire)}
+.done rect{fill:var(--mint);stroke:var(--green)}
+#edges path{stroke:var(--dim);stroke-width:2;marker-end:url(#tip)}
+#edges .marked{stroke:var(--fire);stroke-dasharray:6 4;stroke-width:3}
+@media(prefers-reduced-motion:no-preference){
+#edges .marked{animation:travel 1s linear 3}
+@keyframes travel{to{stroke-dashoffset:-30}}}
+.legend{justify-content:center;font-size:13px;gap:12px}
+.legend span:first-child{color:var(--dim)}
+.legend span:nth-child(2){color:var(--fire)}
+.explain{padding:14px 0;min-height:9.6em;line-height:1.46}
+.explain p{margin:.25em 0 0}
+.controls{gap:7px}
+section{width:min(940px,100%);margin:auto;padding:68px 0;border-bottom:1px solid var(--rule)}
+section>p,section>h2,section>.step,aside,.source{max-width:720px;margin-inline:auto}
+.source{display:block}
+#regions{margin-top:1.4em}
+.pair,.dependencies{gap:18px;align-items:stretch;margin:32px 0}
+.pair>div{display:flex;flex-direction:column}
+.schedule{margin-top:auto;font-size:14px;gap:0}
+.schedule>*{flex:auto;padding:10px;text-align:center;border-block:1px solid var(--rule)}
+.schedule b{background:var(--mint)}
+.schedule i{font-style:normal;color:var(--dim)}
+aside p{margin:6px 0 0}
+figure{margin:32px auto;max-width:100%}
+figure img{display:block;width:100%;height:auto;background:white;border-radius:10px}
+.repair,.region{max-width:650px;margin:auto}
+.dependencies figure{margin:0}
+figcaption{color:var(--dim);margin:12px auto;max-width:720px}
+@media(max-width:930px){
+.hero,.pair,.dependencies{grid-template-columns:1fr;gap:16px}
+.hero{max-width:620px;margin:auto;padding:32px 0}
+ol{justify-content:start;gap:10px 22px}
+section{padding:42px 0}
 }
-body { margin:0; font:1.08rem/1.65 system-ui,sans-serif; background:var(--paper); color:var(--ink) }
-main { max-width:48rem; margin:auto; padding:3rem 5vw 6rem }
-a { color:var(--link); text-underline-offset:.18em }
-.brand { display:inline-flex; gap:.75rem; align-items:center; font-size:1.55rem; font-weight:600; color:var(--ink); text-decoration:none }
-h1,h2 { line-height:1.13; letter-spacing:-.035em; text-wrap:balance }
-h1 { font-size:clamp(2.1rem,6vw,3.8rem); margin:.6em 0 .4em }
-header p { font-size:1.18rem }
-ol { padding:1rem 1rem 1rem 2.8rem; background:var(--soft); border-radius:.5rem }
-li::marker,.step { font:600 .9rem ui-monospace,monospace; color:var(--accent) }
-li { padding:.15rem }
-section { border-top:1px solid var(--rule); padding-top:1.8rem; margin-top:2.6rem }
-h2 { font-size:clamp(1.6rem,4vw,2.15rem); margin:.4em 0 }
-h2 a { font-size:.72em; text-decoration:none; color:var(--accent) }
-figure { margin:1.45rem 0 0; min-width:0 }
-figure img { display:block; width:100%; height:auto; background:white; outline:1px solid var(--rule); border-radius:.5rem }
-figcaption { font-size:.94rem; margin:.7rem 0 }
-blockquote { border-left:3px solid var(--accent); padding:.2rem 1rem; margin:1.4rem 0 0; background:var(--soft) }
-blockquote p { margin:.5rem 0; font:1.2rem/1.5 Georgia,serif }
-cite { display:block; margin:.3rem 0; font-size:.9rem }
-@media(min-width:44rem) { .dependencies { display:grid; grid-template-columns:1fr 1fr; gap:1rem } }
+@media(max-width:560px){
+body{font-size:17px}
+.mast{font-size:13px;gap:10px}
+.brand{font-size:22px}
+.brand img{width:34px;height:auto}
+.demo,.pair>div{padding:12px}
+.legend{font-size:11px;gap:7px}
+.controls{gap:4px}
+button{font-size:14px;padding:6px}
+.explain{min-height:11em}
+.schedule>*{padding:7px}
+nav{font-size:14px}
+}
 </style></head>
 <body id="top"><main>
-<header><a class="brand" href="../"><img src="../adapton-logo-bonsai-64.png" width="48" height="48" alt="">adapton</a>
-<h1>How Adapton reuses work after an edit</h1>
-<p>Change one number in a sorted list. Which parts of the sort have to run again?
-Adapton is a way to write programs that remember how they got an answer and use that history to answer again after an edit.</p>
-<nav aria-label="Overview sections"><ol><li><a href="#graph">What does a run remember?</a></li><li><a href="#repair">What changes when you edit one cell?</a></li><li><a href="#crossover">How many edits pay for the graph?</a></li><li><a href="#granularity">How much work belongs in one chunk?</a></li><li><a href="#dependencies">Which binding does a name depend on?</a></li><li><a href="#hazel">Why can a small edit still be expensive?</a></li></ol></nav></header>
+<header><div class="mast"><a class="brand" href="../"><img src="../adapton-logo-bonsai-64.png" width="48" height="48" alt="">adapton</a>
+<a href="https://adapton.github.io/adapton-reports/benchmarks/">Benchmarks</a><a href="https://adapton.github.io/adapton-reports/">Reports ↗</a></div>
+<div class="hero"><div><div class="step">An illustrated introduction</div>
+<h1>What has to run again after an edit?</h1>
+<p>A scoreboard shows the fastest time across all heats. An official corrects a runner’s time. Does the scoreboard need to compare every runner again?</p>
+<p>Adapton is a library for incremental computation. It remembers which results each calculation used. It can check the affected heat, reuse the others and stop if the heat winner’s time stays the same.</p>
+<p class="hint" hidden id="hint">Step through the race. Try both corrections and watch what happens at the root.</p></div>
+<div class="demo" id="walk" hidden>
+<div class="toolbar"><strong>Try a correction</strong><label>Change Ada’s time
+<select id="edit"><option value="8">14 → 8 seconds</option><option value="13">14 → 13 seconds</option></select></label></div>
+<svg viewBox="0 0 480 307" role="img" aria-labelledby="traceTitle traceDesc">
+<title id="traceTitle">Fastest time across two heats</title><desc id="traceDesc"></desc>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="currentColor"/></marker></defs>
+<g id="edges"></g><g id="nodes"></g>
+</svg>
+<div class="legend"><span>Recorded read ↓</span><span>Signal ↑</span><span>Recomputed</span></div>
+<div class="explain" aria-live="polite"><strong id="phase"></strong><p id="event"></p></div>
+<div class="controls"><button id="back" aria-label="Previous step">←</button><button id="forward">Build the graph →</button><button id="play">Play</button><button id="start">Reset</button></div>
+</div>
+</div>
+<nav aria-label="Overview sections"><ol><li><a href="#graph">Build</a></li><li><a href="#repair">Signal &amp; repair</a></li><li><a href="#standing">Standing &amp; Regions</a></li><li><a href="#dependencies">Changing connections</a></li><li><a href="#hazel">Limits of reuse</a></li><li><a href="#granularity">Choosing the unit of work</a></li><li><a href="#crossover">Evidence</a></li></ol></nav></header>
 <section id="graph">
-<div class="step">01 / 06</div>
-<h2>What does a run remember? <a href="#graph" aria-label="Link to this section">#</a></h2>
-<p><strong>A demanded computation graph records which inputs a calculation actually used.</strong> Imagine sorting a list in blocks. A cell holds an input block. A thunk holds a calculation, such as sorting one block or merging two sorted blocks. Asking for the final list forces the root thunk, which asks its children for their results. Adapton records these reads and requests as edges. Names let the next run recognize the same cells and thunks.</p>
+<div class="step">Build</div>
+<h2>How does a run become a graph? <a href="#graph" aria-label="Link to this section">#</a></h2>
+<p>Start with the scoreboard switched off. Each runner’s time lives in a <strong>cell</strong>, a named place for an input that can change. Each heat has a <strong>thunk</strong>, a calculation that can save its result. The scoreboard has its own thunk, the <strong>root</strong>, which compares the heat winners.</p>
+<p>Asking a thunk for its value is called <strong>forcing</strong> it. Force the root for the first time and it runs its comparison. To make that comparison it forces the heats. Each heat reads its runners’ cells.</p>
+<p>Adapton records each read and each force as an edge from the caller to the input or calculation it used. The caller keeps those edges in order, together with the values it saw. This record is its <strong>trace</strong>. Each input also keeps track of its readers. Together, these records form a <strong>demanded computation graph (DCG)</strong>.</p>
+<p>A sorting program builds the same kind of graph. Replace each heat with a sorted block and each comparison with a merge. The names let the program find the same blocks and merges again after an edit.</p>
 <div class="plates graph"><figure>
 <a href="https://adapton.github.io/adapton-reports/figures/#merge-sort-reuse"><img src="merge-sort-reuse.png" width="1200" height="336" alt="One changed leaf triggers two merges. Its sibling and the opposite subtree are reused."></a>
 <figcaption>In this four-leaf sort, one changed block feeds two merges. The other branch supplies its cached result.
 <a href="https://adapton.github.io/adapton-reports/figures/#merge-sort-reuse">Full entry</a> · <a href="merge-sort-reuse.svg">SVG</a> · <a href="merge-sort-reuse.png">PNG</a></figcaption>
 </figure></div>
-<blockquote cite="https://adapton.github.io/adapton-reports/001/"><p>The remaining subtrees can supply cached values.</p>
-<cite><a href="https://adapton.github.io/adapton-reports/001/">Report 001</a></cite></blockquote>
+<a class="source" href="https://adapton.github.io/adapton-reports/001/">Read the experiment · Report 001 ↗</a>
 </section>
 <section id="repair">
-<div class="step">02 / 06</div>
-<h2>What changes when you edit one cell? <a href="#repair" aria-label="Link to this section">#</a></h2>
-<p><strong>An edit marks the dependent path dirty. The next request checks what needs repair.</strong> Follow x0 up the tree. T4 read that cell, T2 asked for T4, and T1 asked for T2. All three results may now be out of date. The edit leaves x1, T5 and T3 alone. When you ask for T1 again, the system can use those clean siblings. If a result on the dirty path is unchanged, its caller may be able to reuse its own answer too.</p>
+<div class="step">Signal &amp; repair</div>
+<h2>Why can a signal travel farther than a change? <a href="#repair" aria-label="Link to this section">#</a></h2>
+<p>Suppose the officials correct Ada’s time. Her cell knows which thunk read it. Adapton marks that read and follows the readers back toward the scoreboard, marking their edges too. This is <strong>signaling</strong>. A marked edge means the value a caller saw might be stale. The saved answers are still in place.</p>
+<p>When the scoreboard asks again, <strong>repair</strong> starts at the root. Adapton checks the root’s trace in order. It skips clean edges. For a marked call it repairs the called thunk first, then compares the result with the value the caller saw. For a marked cell read it compares the current input with the saved value.</p>
+<p>The first mismatch makes a thunk run again. Adapton removes its old trace and records the reads it makes this time. If every check passes, the thunk keeps its answer. That is how Heat A can rerun while the scoreboard reuses its comparison.</p>
+<p>In the diagram, follow the signal from the edited cell x0 through T4 and T2 to the root T1. A request starts at T1 and checks back down that path. The other branches can supply their cached answers.</p>
 <div class="plates repair"><figure>
 <a href="https://adapton.github.io/adapton-reports/figures/#dirty-path"><img src="dirty-path.png" width="1200" height="1098" alt="Immediately after editing x0, the path T1 to T2 to T4 to x0 is signaled. T3, T5 and x1 are its unchanged siblings."></a>
 <figcaption>The arrows show what each thunk requested. News of the edit travels in the opposite direction, from x0 to T1.
 <a href="https://adapton.github.io/adapton-reports/figures/#dirty-path">Full entry</a> · <a href="dirty-path.svg">SVG</a> · <a href="dirty-path.png">PNG</a></figcaption>
 </figure></div>
-<blockquote cite="https://adapton.github.io/adapton-reports/015/"><p>A reader list lets a target find the computations that depend on it.</p>
-<cite><a href="https://adapton.github.io/adapton-reports/015/">Report 015</a></cite></blockquote>
+<a class="source" href="https://adapton.github.io/adapton-reports/015/">Read the experiment · Report 015 ↗</a>
 </section>
-<section id="crossover">
-<div class="step">03 / 06</div>
-<h2>How many edits pay for the graph? <a href="#crossover" aria-label="Link to this section">#</a></h2>
-<p><strong>A crossover plot shows when cheaper repairs recover the initial cost of recording dependencies.</strong> Start at zero edits. The height of each line is the cost of producing the first answer. Follow it to the right to add the cost of each edit. Fresh computes from scratch each time. If a repair line starts higher but rises more slowly, its intersection with Fresh marks the break-even point. For a short session, the cheaper first answer may still win.</p>
-<div class="plates crossover"><figure>
-<a href="https://adapton.github.io/adapton-reports/figures/#cumulative-cost"><img src="cumulative-cost.png" width="1200" height="657" alt="Cumulative time over 50 edits for Fresh and four K6 settings with different trie depths."></a>
-<figcaption>At a given edit count, the lowest line has spent the least time overall. Open Report 011 to change the workload.
-<a href="https://adapton.github.io/adapton-reports/figures/#cumulative-cost">Full entry</a> · <a href="cumulative-cost.svg">SVG</a> · <a href="cumulative-cost.png">PNG</a></figcaption>
-</figure></div>
-<blockquote cite="https://adapton.github.io/adapton-reports/011/"><p>“First saving” gives the first whole edit at which the second method costs less.</p>
-<cite><a href="https://adapton.github.io/adapton-reports/011/">Report 011</a></cite></blockquote>
-</section>
-<section id="granularity">
-<div class="step">04 / 06</div>
-<h2>How much work belongs in one chunk? <a href="#granularity" aria-label="Link to this section">#</a></h2>
-<p><strong>The loop and the name table have separate controls for how much work to share.</strong> K controls where a loop over definitions starts a new chunk. Bigger chunks can reduce bookkeeping, but changing one definition can make a larger chunk run again. D controls how many hash bits split the name table into smaller groups. At D0 every name shares one leaf. A deeper trie separates more names at the cost of more structure.</p>
-<div class="plates granularity"><figure>
-<a href="https://adapton.github.io/adapton-reports/figures/#loop-chunks"><img src="loop-chunks.png" width="1200" height="392" alt="Seven AST items with two loop chunks and two possible flush schedules"></a>
-<figcaption>The first item starts a chunk. E starts another. Lowering the threshold adds a boundary at C.
-<a href="https://adapton.github.io/adapton-reports/figures/#loop-chunks">Full entry</a> · <a href="loop-chunks.svg">SVG</a> · <a href="loop-chunks.png">PNG</a></figcaption>
+<section id="standing">
+<div class="step">Scheduling repair</div>
+<h2>When does the scoreboard need an answer? <a href="#standing" aria-label="Link to Standing">#</a></h2>
+<p>A spectator might close the results page while the officials correct several times. A stadium display stays on. Both screens ask for the fastest time, but each makes a different promise about when it will ask again.</p>
+<div class="pair">
+<div><h3>Demanded</h3><p>The results page uses lazy, demand-driven evaluation. Corrections signal the graph. The next request forces the root. If the spectator never returns, the page can skip that repair.</p>
+<div class="schedule" aria-label="Edit, wait, then repair at the next request"><span>Edit</span><i>Wait</i><b>Ask &amp; repair</b></div></div>
+<div><h3>Standing</h3><p>The stadium registers the fastest time with a Standing Group. Officials batch their corrections and then <em>stabilize</em> the group. Stabilization forces its registered roots, so the display can read a current answer.</p>
+<div class="schedule" aria-label="Edit, repair at stabilization, then display"><span>Edit</span><b>Stabilize</b><i>Display</i></div></div>
+</div>
+<p>Both screens can use the same graph. The Group tells Adapton when to repair it. If both screens show every correction, moving the repair earlier can leave the amount of work unchanged.</p>
+<h2 id="regions">What can a Standing Region prepare in advance? <a href="#regions" aria-label="Link to Regions">#</a></h2>
+<p>Once the roster closes, the officials know which runners belong to each heat. They also know which heats feed the display. A <strong>Standing Region</strong> can use that extra knowledge. The programmer declares the inputs and connects pure calculations in dependency order. The Region computes their initial values and seals the graph around an output.</p>
+<figure class="region">
+<svg viewBox="0 0 540 194" role="img" aria-label="Ada’s time changes from 14 to 13. Heat A compares 13 with Bo’s 12 and still returns 12. Propagation stops there. Heat B and Fastest keep their cached results.">
+<g fill="none" stroke="currentColor" stroke-width="2"><path d="M104 33L193 62M104 97L193 62M313 149L408 101"/><path d="M313 62L408 101" stroke-dasharray="4 6"/></g>
+<g class="warn"><rect x="6" y="9" width="98" height="48" rx="5"/><text x="55" y="39">Ada 13</text></g>
+<rect x="6" y="74" width="98" height="48" rx="5"/><text x="55" y="104">Bo 12</text>
+<g class="done"><rect x="190" y="37" width="125" height="51" rx="25"/><text x="253" y="69">Heat A 12</text></g>
+<rect x="190" y="124" width="125" height="51" rx="25"/><text x="253" y="156">Heat B 10</text>
+<rect x="405" y="76" width="132" height="51" rx="25"/><text x="471" y="108">Fastest 10</text>
+<text x="410" y="38">Stop on equality</text><path d="M370 61l-10 25" stroke="currentColor" stroke-width="5"/>
+</svg>
+<figcaption>Follow the values from left to right. Ada’s correction leaves Heat A’s minimum unchanged. The Region never schedules the comparison between heats.</figcaption>
 </figure>
-<figure>
-<a href="https://adapton.github.io/adapton-reports/figures/#chunk-depth-sweep"><img src="chunk-depth-sweep.png" width="1200" height="368" alt="OCaml · Distinct names, large expressions"></a>
-<figcaption>The OCaml sweep varies both K and D. Compare the first answer with later repairs before choosing a setting.
-<a href="https://adapton.github.io/adapton-reports/figures/#chunk-depth-sweep">Full entry</a> · <a href="chunk-depth-sweep.svg">SVG</a> · <a href="chunk-depth-sweep.png">PNG</a></figcaption>
-</figure></div>
-<blockquote cite="https://adapton.github.io/adapton-reports/010/"><p>Build and repair minima are selected separately.</p>
-<cite><a href="https://adapton.github.io/adapton-reports/010/">Report 010</a></cite></blockquote>
+<p>At stabilization, the Region runs scheduled calculations in dependency order. An input change schedules its direct consumers. Each calculation runs at most once in the batch. Only a changed result schedules its consumers. In the ordinary graph, the signal reached the root before repair discovered that Heat A’s answer still held. Here equality stops the work at the heat.</p>
+<p>What happens when officials add another heat? That changes the connections. This fixed Region needs a new graph. A changing roster can make rebuilding more expensive than the work the Region saved.</p>
+<aside><strong>Where the tradeoff shows up</strong><p>In a <a href="https://adapton.github.io/adapton-reports/044/#region-cost">filtering experiment</a>, a live display received every answer. A Region saved time while readings fit into an existing chunk. Adding a leaf required rebuilding. Even occasional rebuilds could reverse the result. The experiment timed the whole session, including setup.</p></aside>
 </section>
+
 <section id="dependencies">
-<div class="step">05 / 06</div>
-<h2>Which binding does a name depend on? <a href="#dependencies" aria-label="Link to this section">#</a></h2>
-<p><strong>Two programs can return the same answer while recording different dependencies.</strong> A local declaration hides an earlier binding. In this Adapton example, the check reads the source and stops as soon as it finds the local declaration. Delete it and the next run reads the outer binding too. In the Jane Street Incremental example, the programmer connects both inputs with map2. Both connections remain when the answer changes. This illustrates two ways to build this particular check.</p>
+<div class="step">Changing connections</div>
+<h2>What if the next run reads different inputs? <a href="#dependencies" aria-label="Link to this section">#</a></h2>
+<p>A heat always reads its runners. Other calculations choose what to read as they run. Consider an editor checking a name. A local declaration can hide an outer declaration. While the local declaration is present, the checker can stop there.</p>
+<p>Delete the local declaration and the checker must look farther. When the Adapton thunk runs again, its new trace includes the outer binding. A later edit to that binding can now signal the checker. The contrasting implementation below uses Jane Street Incremental’s <code>map2</code> to connect both inputs from the start.</p>
 <div class="plates dependencies"><figure>
 <a href="https://adapton.github.io/adapton-reports/figures/#adapton-binding"><img src="adapton-binding.png" width="1200" height="641" alt="Adapton, before deletion. The check depends on the source alone and returns the local binding."></a>
 <figcaption>Adapton before deletion. The check has one input. Editing the unused outer binding cannot signal it through a direct edge.
@@ -133,26 +214,125 @@ Adapton is a way to write programs that remember how they got an answer and use 
 <figcaption>Incremental before deletion. Both inputs are connected. An unchanged result can still spare downstream work.
 <a href="https://adapton.github.io/adapton-reports/figures/#incremental-binding">Full entry</a> · <a href="incremental-binding.svg">SVG</a> · <a href="incremental-binding.png">PNG</a></figcaption>
 </figure></div>
-<blockquote cite="https://adapton.github.io/adapton-reports/030/"><p>Imagine editing the outer binding while the local one still hides it.</p>
-<cite><a href="https://adapton.github.io/adapton-reports/030/">Report 030</a></cite></blockquote>
+<a class="source" href="https://adapton.github.io/adapton-reports/030/">Read the experiment · Report 030 ↗</a>
 </section>
 <section id="hazel">
-<div class="step">06 / 06</div>
-<h2>Why can a small edit still be expensive? <a href="#hazel" aria-label="Link to this section">#</a></h2>
-<p><strong>Hazel’s type checker follows changed types forward and rebuilds summaries back through enclosing scopes.</strong> Change 12 to 12.5. A copy now has a floating-point type, and a distant integer addition needs a diagnostic. Only three bodies need checking in this example. But each enclosing definition stores a summary of the program inside it. Updating the distant answer changes 1,599 summaries. Finding the right readers solves only one part of the problem.</p>
+<div class="step">Limits of reuse</div>
+<h2>How far does a correction reach? <a href="#hazel" aria-label="Link to this section">#</a></h2>
+<p>In the race, a correction that changes the winner has to reach the display. In the Hazel editor, a change of type can reach a distant use. Change an integer literal to a floating-point literal and a later integer addition may need an error message.</p>
+<p>Few expressions need a fresh type check. Yet each enclosing definition stores a summary of the program inside it. The diagnostic changes those summaries on the way back out. The way a program groups its results determines how much work a change can reach.</p>
 <div class="plates hazel"><figure>
 <a href="https://adapton.github.io/adapton-reports/figures/#hazel-type-change"><img src="hazel-type-change.png" width="1200" height="703" alt="A type change reaches a copy and a distant sum. The new summary travels back through 1,599 definitions."></a>
 <figcaption>Three bodies are rechecked. The return path crosses the intervening definitions even though their bodies are unchanged.
 <a href="https://adapton.github.io/adapton-reports/figures/#hazel-type-change">Full entry</a> · <a href="hazel-type-change.svg">SVG</a> · <a href="hazel-type-change.png">PNG</a></figcaption>
 </figure></div>
-<blockquote cite="https://adapton.github.io/adapton-reports/037/"><p>Binding information flows forward to readers.</p>
-<cite><a href="https://adapton.github.io/adapton-reports/037/">Report 037</a></cite></blockquote>
+<a class="source" href="https://adapton.github.io/adapton-reports/037/">Read the experiment · Report 037 ↗</a>
 </section>
-<section id="reading"><h2>Where to read more <a href="#reading" aria-label="Link to further reading">#</a></h2>
-<p>Follow the examples in order through the original reports.</p>
-<p><a href="https://adapton.github.io/adapton-reports/001/">Report 001</a> · <a href="https://adapton.github.io/adapton-reports/015/">Report 015</a> · <a href="https://adapton.github.io/adapton-reports/011/">Report 011</a> · <a href="https://adapton.github.io/adapton-reports/010/">Report 010</a> · <a href="https://adapton.github.io/adapton-reports/030/">Report 030</a> · <a href="https://adapton.github.io/adapton-reports/037/">Report 037</a></p>
+<section id="granularity">
+<div class="step">Choosing the unit of work</div>
+<h2>How much should a thunk remember? <a href="#granularity" aria-label="Link to this section">#</a></h2>
+<p>Imagine timing an entire meet in a single thunk. Every correction would repeat the entire search. Splitting the meet into heats limits that search, but each heat adds a result and a trace to maintain.</p>
+<p>The type checker faces the same choice. It groups definitions into chunks. The setting K controls where a new chunk starts. Larger chunks save bookkeeping but can increase the work repeated after an edit. The name table has a separate setting, D, which controls how finely it separates names. The plots show why the cheapest setup and the cheapest repair can call for different choices.</p>
+<div class="plates granularity"><figure>
+<a href="https://adapton.github.io/adapton-reports/figures/#loop-chunks"><img src="loop-chunks.png" width="1200" height="392" alt="Seven AST items with two loop chunks and two possible flush schedules"></a>
+<figcaption>The first item starts a chunk. E starts another. Lowering the threshold adds a boundary at C.
+<a href="https://adapton.github.io/adapton-reports/figures/#loop-chunks">Full entry</a> · <a href="loop-chunks.svg">SVG</a> · <a href="loop-chunks.png">PNG</a></figcaption>
+</figure>
+<figure>
+<a href="https://adapton.github.io/adapton-reports/figures/#chunk-depth-sweep"><img src="chunk-depth-sweep.png" width="1200" height="368" alt="OCaml · Distinct names, large expressions"></a>
+<figcaption>The OCaml sweep varies both K and D. Compare the first answer with later repairs before choosing a setting.
+<a href="https://adapton.github.io/adapton-reports/figures/#chunk-depth-sweep">Full entry</a> · <a href="chunk-depth-sweep.svg">SVG</a> · <a href="chunk-depth-sweep.png">PNG</a></figcaption>
+</figure></div>
+<a class="source" href="https://adapton.github.io/adapton-reports/010/">Read the experiment · Report 010 ↗</a>
+</section>
+<section id="crossover">
+<div class="step">Evidence</div>
+<h2>When does keeping the graph pay off? <a href="#crossover" aria-label="Link to this section">#</a></h2>
+<p>For a final results sheet printed once, a direct comparison of the times may be cheapest. A live scoreboard can recover the cost of recording dependencies across many corrections. To find out, count everything from the first answer onward.</p>
+<p>The plot compares cumulative time. <strong>Fresh</strong> computes the requested answer from scratch each time. The height at the left includes the first answer. Move right to include successive edits and requests. A repair curve that crosses below Fresh has recovered its extra setup cost. Check whether it stays below for the rest of the session.</p>
+<div class="plates crossover"><figure>
+<a href="https://adapton.github.io/adapton-reports/figures/#cumulative-cost"><img src="cumulative-cost.png" width="1200" height="657" alt="Cumulative time over 50 edits for Fresh and four K6 settings with different trie depths."></a>
+<figcaption>At a given edit count, the lowest line has spent the least time overall. Open Report 011 to change the workload.
+<a href="https://adapton.github.io/adapton-reports/figures/#cumulative-cost">Full entry</a> · <a href="cumulative-cost.svg">SVG</a> · <a href="cumulative-cost.png">PNG</a></figcaption>
+</figure></div>
+<a class="source" href="https://adapton.github.io/adapton-reports/011/">Read the experiment · Report 011 ↗</a>
+</section>
+<section id="reading"><h2>Which approach fits your program? <a href="#reading" aria-label="Link to further reading">#</a></h2>
+<p>Start with the question the caller will ask. For occasional requests, let demand trigger repair. For a display that must stay current, register its answer with a Standing Group. If the connections also stay fixed, try a Region. Compare the whole session with Fresh, including any rebuilds.</p>
+<p><a href="https://adapton.github.io/adapton-reports/benchmarks/">Find a benchmark and replay it</a> · <a href="https://adapton.github.io/adapton-reports/045/">Follow the race through a full sorting experiment</a></p>
+<p><a href="https://adapton.github.io/adapton-reports/001/">Report 001</a> · <a href="https://adapton.github.io/adapton-reports/015/">Report 015</a> · <a href="https://adapton.github.io/adapton-reports/030/">Report 030</a> · <a href="https://adapton.github.io/adapton-reports/037/">Report 037</a> · <a href="https://adapton.github.io/adapton-reports/010/">Report 010</a> · <a href="https://adapton.github.io/adapton-reports/011/">Report 011</a></p>
 <p>For the comparisons with Salsa and Jane Street Incremental, start with
 <a href="https://adapton.github.io/adapton-reports/030/">the paired Rust and OCaml experiments</a>.
 Each comparison has its own baseline, so read the timings within each language.</p>
 <p><a href="https://adapton.github.io/adapton-reports/figures/">All figures</a> · <a href="https://adapton.github.io/adapton-reports/">All reports</a> · <a href="#top">Back to top ↑</a></p></section>
-</main></body></html>
+</main><script>// A small trace of min(min(Ada, Bo), min(Cy, Di)). Times in seconds.
+(() => {
+  const el = id => document.getElementById(id)
+  const names = ['Fastest', 'Heat A', 'Heat B', 'Ada', 'Bo', 'Cy', 'Di']
+  const x = [240,120,360,60,180,300,420]
+  const y = [40,148,148,257,257,257,257]
+  let step = 0, timer
+  function draw() {
+    const edit = Number(el('edit').value)
+    const changed = edit < 12
+    const times = [step >= 4 ? edit : 14,12,10,15]
+    const a = step < 7 ? 12 : Math.min(times[0],times[1])
+    const values = [step < 8 ? 10 : Math.min(a,10),a,10,...times]
+    const frames = [
+      ['Before demand','The cells hold finish times. The calculations have no saved answers yet. Ask for the fastest time.'],
+      ['Build · Force the root','Fastest asks Heat A for its answer. The downward arrow records who asked whom.'],
+      ['Build · Read the cells','Heat A reads Ada and Bo. It saves 12 seconds and records both reads. Fastest remembers the 12 it received.'],
+      ['Build · Cache the answer','Heat B returns 10. Fastest compares 12 with 10 and saves 10. Now correct Ada’s time.'],
+      ['Signal · Edit the cell','Ada’s time changes. Her cell finds its reader, Heat A, and marks the read. Heat A still holds its old answer.'],
+      ['Signal · Reach the root','Fastest asked Heat A for a result, so that edge receives the signal too. No comparison has run. Heat B stays clean.'],
+      ['Repair · Check the trace','Ask for Fastest again. It checks the marked call to Heat A first. Heat A compares its saved read of 14 with the new time.'],
+      ['Repair · Rerun Heat A','The read changed. Heat A replaces its old reads and computes '+a+'. Fastest compares this result with the 12 it saw before.'],
+      ['Repair · '+(changed?'Rerun the root':'Reuse the root'),changed?
+        'Heat A’s answer changed. Fastest runs again, reuses Heat B’s 10 and returns 8. Try the smaller correction to see repair stop earlier.':
+        'Heat A still returns 12. The other call is clean, so Fastest keeps 10 without running its comparison again.']
+    ]
+    const visible = [0,1,3,6][Math.min(step,3)]
+    // Caller and dependency indices, in evaluation order.
+    const arcs = [[0,1],[1,3],[1,4],[0,2],[2,5],[2,6]]
+    el('edges').innerHTML = arcs.slice(0,visible).map(([p,c])=>{
+      const dirty = (c===3 && step>=4 && step<7) || (c===1 && step>=5 && step<8)
+      const up = dirty && step<6
+      const u = up ? c : p, v = up ? p : c, sign=up?-1:1
+      return '<path class="'+(dirty?'marked':'')+'" d="M'+x[u]+' '+(y[u]+sign*29)+' L'+x[v]+' '+(y[v]-sign*32)+'"/>'
+    }).join('')
+    el('nodes').innerHTML = names.map((name,i)=>{
+      const empty = step < [3,2,3,0,0,0,0][i]
+      const pending = i===1 && step>=4 && step<7 || i===0 && step>=5 && step<8
+      const redone = i===1 && step>=7 || i===0 && step===8 && changed
+      const cls = pending || i===3 && step>=4 ? 'warn' : redone?'done':i>=3?'cell':''
+      const w = i>=3?100:138
+      return '<g transform="translate('+x[i]+' '+y[i]+')" class="'+cls+'"><rect x="'+(-w/2)+'" y="-28" width="'+w+'" height="56" rx="'+(i>=3?5:26)+'"/><text y="-6">'+name+'</text><text y="17">'+(empty?'—':(pending?'old ':'')+values[i]+' s')+'</text></g>'
+    }).join('')
+    const [phase,description]=frames[step]
+    el('phase').textContent=phase
+    el('event').textContent=description
+    el('traceDesc').textContent=description
+    el('back').disabled=step===0
+    el('forward').textContent=['Build the graph','Read times','Finish build','Edit Ada','Signal caller','Ask again','Repair Heat A','Check root','Replay'][step]+' →'
+    if(step===8) pause()
+  }
+  function pause(){clearInterval(timer);timer=null;el('play').textContent='Play'}
+  function move(n){pause();step=n;draw()}
+  el('back').onclick=()=>move(Math.max(0,step-1))
+  el('forward').onclick=()=>move((step+1)%9)
+  el('start').onclick=()=>move(0)
+  el('edit').onchange=()=>move(3)
+  el('play').onclick=()=>{
+    if(timer) return pause()
+    if(step===8) step=0
+    step++;draw()
+    if(step<8){
+      el('play').textContent='Pause'
+      timer=setInterval(()=>{step++;draw()},5200)
+    }
+  }
+  draw()
+  el('walk').hidden=false
+  el('hint').hidden=false
+})()
+</script></body></html>

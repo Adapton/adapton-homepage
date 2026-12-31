@@ -12,15 +12,6 @@
       <image:loc>https://adapton.org/overview/dirty-path.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://adapton.org/overview/cumulative-cost.png</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://adapton.org/overview/loop-chunks.png</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://adapton.org/overview/chunk-depth-sweep.png</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://adapton.org/overview/adapton-binding.png</image:loc>
     </image:image>
     <image:image>
@@ -29,6 +20,14 @@
     <image:image>
       <image:loc>https://adapton.org/overview/hazel-type-change.png</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://adapton.org/overview/loop-chunks.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adapton.org/overview/chunk-depth-sweep.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://adapton.org/overview/cumulative-cost.png</image:loc>
+    </image:image>
   </url>
-  <url><loc>https://adapton.org/art/</loc></url>
 </urlset>
