@@ -30,4 +30,15 @@
       <image:loc>https://adapton.org/overview/cumulative-cost.png</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://adapton.org/spa/</loc>
+    <image:image><image:loc>https://adapton.org/spa/bamboo.webp</image:loc></image:image>
+    <image:image><image:loc>https://adapton.org/spa/fern.webp</image:loc></image:image>
+    <image:image><image:loc>https://adapton.org/spa/garden.webp</image:loc></image:image>
+    <image:image><image:loc>https://adapton.org/spa/kumquat.webp</image:loc></image:image>
+    <image:image><image:loc>https://adapton.org/spa/lantern.webp</image:loc></image:image>
+    <image:image><image:loc>https://adapton.org/spa/lily.webp</image:loc></image:image>
+    <image:image><image:loc>https://adapton.org/spa/pine.webp</image:loc></image:image>
+    <image:image><image:loc>https://adapton.org/spa/towels.webp</image:loc></image:image>
+  </url>
 </urlset>
