@@ -1,8 +1,8 @@
-<link rel="stylesheet" href="../appearance.css">
-<script src="../appearance.js" data-section="docs"></script>
-
 Why Zippers?
 -------------
+
+<link rel="stylesheet" href="../appearance.css">
+<script src="../appearance.js" data-section="docs"></script>
 
 Zippers provide a simple, yet expressive functional model for
 incremental editing.  We consider a list editor below.  
