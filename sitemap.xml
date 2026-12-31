@@ -57,4 +57,13 @@
     <loc>https://adapton.org/spa/assistant/</loc>
     <image:image><image:loc>https://adapton.org/spa/lily.webp</image:loc></image:image>
   </url>
+  <url><loc>https://adapton.org/spa/work/</loc></url>
+  <url><loc>https://adapton.org/spa/work/morning/</loc></url>
+  <url><loc>https://adapton.org/spa/work/reception/</loc></url>
+  <url><loc>https://adapton.org/spa/work/second-pond/</loc></url>
+  <url><loc>https://adapton.org/spa/work/waterfront/</loc></url>
+  <url><loc>https://adapton.org/spa/work/closing-books/</loc></url>
+  <url><loc>https://adapton.org/spa/work/lily-selection/</loc></url>
+  <url><loc>https://adapton.org/spa/work/feed-budget/</loc></url>
+  <url><loc>https://adapton.org/spa/work/fish/</loc></url>
 </urlset>

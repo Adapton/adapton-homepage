@@ -36,12 +36,15 @@ img{aspect-ratio:1;object-fit:cover}
 aside{font-size:1rem;border-top:1px solid #a2ac92;margin-top:2rem;padding-top:1rem}
 button{margin-bottom:.4rem}
 @media(max-width:650px){.services{display:block}.hero{aspect-ratio:1.5}}
+@media(max-width:530px){header small{display:none}}
 </style>
-<header><a href="../">adapton</a><small>The Adapton spa</small></header>
+<canvas id="pond" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:100;pointer-events:none"></canvas>
+<script defer src="pond.js"></script>
+<header><a href="../">adapton</a><small>The Adapton spa</small><button id="fish" style="padding:.55rem .9rem;font-size:.85rem" hidden>Pause fish</button></header>
 <main>
 <h1>Operations automation for small businesses</h1>
 <p>Welcome to the Adapton Spa, where overworked computations come to rest. We offer four custom automation pilots with <a href="https://hazel.org/">Hazel</a> integration.</p>
-<p><a href="#services">Browse services</a> · <a href="#report">Try the sales report</a> · <a href="#project">About Adapton</a></p>
+<p><a href="#services">Browse services</a> · <a href="work/">Operations register</a> · <a href="#report">Try the sales report</a> · <a href="#project">About Adapton</a></p>
 <img class="pond hero" src="garden.webp" alt="Three goldfish in a garden pond beside a steaming bathhouse">
 <section id="services">
 <h2>Choose a treatment</h2>
@@ -100,7 +103,7 @@ button{margin-bottom:.4rem}
 <article><h3>Research and monitoring</h3><p>Track a supplier’s price list. If a page changes but the extracted prices match, downstream margin calculations can reuse their results. If extraction fails, flag the missing data instead of reporting a zero price.</p></article>
 <img class="pond hero" loading="lazy" src="lantern.webp" alt="Lantern light reflected in a goldfish pond at dusk">
 <aside id="project"><strong>About the Adapton name</strong>
-<p>Adapton.org is the home of the incremental computation research project. We published under the name Adapton in our <a href="https://matthewhammer.org/adapton/">2014 PLDI paper</a>. We do not recognize unrelated sites using this name as representatives of our project or endorse their services.</p>
+<p>Adapton.org is the home of the incremental computation research project. We published under the name Adapton in our <a href="https://matthewhammer.org/adapton/">2014 PLDI paper</a>.</p>
 <p>The spa and pond scenes are AI-generated illustrations.</p></aside>
 </main>
 <footer><a href="../">Adapton research →</a><a href="../overview/">See the dependency graph →</a><a href="../#papers">Papers →</a></footer>

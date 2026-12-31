@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waterfront enquiries · Real estate lead management | Adapton Spa</title>
+<meta name="description" content="One prospect visited the same waterfront property seven times in fourteen minutes.">
+<link rel="canonical" href="https://adapton.org/spa/work/waterfront/">
+<meta property="og:image" content="https://adapton.org/spa/fern.webp">
+<link rel="stylesheet" href="/spa/service.css">
+<link rel="icon" href="/adapton-logo-bonsai-dark.svg">
+<header><a href="/spa/">adapton spa</a><small>Operations</small></header>
+<main>
+<p><a href="../">Operations register</a> / 04</p>
+<h1>Waterfront enquiries</h1>
+<div class="intro">
+<img class="pond" src="../../fern.webp" alt="">
+<div><small>Real estate lead management</small><p style="font-size:1.5rem">One prospect visited the same waterfront property seven times in fourteen minutes.</p></div></div>
+<p>Our camera records visits to the viewing platform. An early version of the lead engine counted every return visit as a new expression of interest in the adjoining cottage.</p>
+<h2>Incident report</h2>
+<p>The prospect was following the perimeter of the pond. The sales team had prepared seven identical brochures.</p>
+<h2>Revised procedure</h2>
+<p>We now require a request for particulars and a reply address. A sighting still counts toward footfall.</p>
+<h2><label for="code">Test the rule in Hazel</label></h2>
+<p>Set requested to true. Then supply an address by changing address to true.</p>
+<textarea id="code" rows="8" spellcheck="false" autocapitalize="off">let visits = 7 in
+let requested = false in
+let address = false in
+if requested then
+  if address then &quot;Assign an agent&quot;
+  else &quot;Await contact details&quot;
+else &quot;Record footfall&quot;</textarea>
+<button id="run">Run Hazel</button> <button id="reset">Reset example</button>
+<output for="code" aria-live="polite">Example result · Record footfall</output>
+<noscript>Enable JavaScript to run edits.</noscript>
+<p>Runs locally with the <a href="../../runtime.txt">Hazel library</a>. Edits expire when you leave.</p>
+</main>
+<footer><a href="../../real-estate/">Related service</a><a href="../closing-books/">Next · The $137 close →</a></footer>
+<script src="../../demo.js"></script>
+</html>

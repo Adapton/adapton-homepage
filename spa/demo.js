@@ -14,7 +14,7 @@ function run() {
     result.textContent = message
   }
   try {
-    worker = new Worker('../worker.js')
+    worker = new Worker('/spa/worker.js')
     worker.onmessage = event => finish(event.data)
     worker.onerror = () => finish('Hazel could not start. Reload the page to try again.')
     timer = setTimeout(() => finish('Time limit reached. Try a shorter rule.'), 10000)

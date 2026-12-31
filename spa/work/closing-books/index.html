@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The $137 close · Order pipeline | Adapton Spa</title>
+<meta name="description" content="The gift shop closed at five. At five past five the register sent us the entire day again.">
+<link rel="canonical" href="https://adapton.org/spa/work/closing-books/">
+<meta property="og:image" content="https://adapton.org/spa/kumquat.webp">
+<link rel="stylesheet" href="/spa/service.css">
+<link rel="icon" href="/adapton-logo-bonsai-dark.svg">
+<header><a href="/spa/">adapton spa</a><small>Operations</small></header>
+<main>
+<p><a href="../">Operations register</a> / 05</p>
+<h1>The $137 close</h1>
+<div class="intro">
+<img class="pond" src="../../kumquat.webp" alt="">
+<div><small>Order pipeline</small><p style="font-size:1.5rem">The gift shop closed at five. At five past five the register sent us the entire day again.</p></div></div>
+<p>Three black pines at $29 and two kumquats at $25 made up the day’s business. The second delivery carried the same receipt number. Inventory still showed five trees missing.</p>
+<h2>Incident report</h2>
+<p>The evening report showed $274. For nine minutes this was our best day of the year.</p>
+<h2>Revised procedure</h2>
+<p>The ledger accepts each receipt number once. A correction gets its own reference and points back to the sale.</p>
+<h2><label for="code">Test the rule in Hazel</label></h2>
+<p>Change the second receipt number to 42 to record a second independent sale.</p>
+<textarea id="code" rows="5" spellcheck="false" autocapitalize="off">let sale = 3 * 29 + 2 * 25 in
+let first = 41 in
+let second = 41 in
+if first == second then sale else sale + sale</textarea>
+<button id="run">Run Hazel</button> <button id="reset">Reset example</button>
+<output for="code" aria-live="polite">Example result · 137</output>
+<noscript>Enable JavaScript to run edits.</noscript>
+<p>Runs locally with the <a href="../../runtime.txt">Hazel library</a>. Edits expire when you leave.</p>
+</main>
+<footer><a href="../../automation/">Related service</a><a href="../lily-selection/">Next · The lily procurement committee →</a></footer>
+<script src="../../demo.js"></script>
+</html>

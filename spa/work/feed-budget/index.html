@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The last ten cents · Automated spending limits | Adapton Spa</title>
+<meta name="description" content="Both attendants checked the remaining balance before buying feed. Both were correct.">
+<link rel="canonical" href="https://adapton.org/spa/work/feed-budget/">
+<meta property="og:image" content="https://adapton.org/spa/pine.webp">
+<link rel="stylesheet" href="/spa/service.css">
+<link rel="icon" href="/adapton-logo-bonsai-dark.svg">
+<header><a href="/spa/">adapton spa</a><small>Operations</small></header>
+<main>
+<p><a href="../">Operations register</a> / 07</p>
+<h1>The last ten cents</h1>
+<div class="intro">
+<img class="pond" src="../../pine.webp" alt="">
+<div><small>Automated spending limits</small><p style="font-size:1.5rem">Both attendants checked the remaining balance before buying feed. Both were correct.</p></div></div>
+<p>The pond had ten cents left. Each attendant priced a serving at eight cents. Both read the balance before either purchase appeared in the ledger.</p>
+<h2>Incident report</h2>
+<p>The ledger was accurate to the cent. It was six cents over budget.</p>
+<h2>Revised procedure</h2>
+<p>The first attendant now reserves eight cents before leaving the desk. The second sees the available balance after reservations. The live system would need to make the check and reservation in one transaction.</p>
+<h2><label for="code">Test the rule in Hazel</label></h2>
+<p>Set reserved to 0 to model the first request. Then try a two-cent serving with eight cents reserved.</p>
+<textarea id="code" rows="6" spellcheck="false" autocapitalize="off">let balance = 10 in
+let reserved = 8 in
+let serving = 8 in
+if serving &gt; balance - reserved then &quot;Decline&quot;
+else &quot;Reserve funds&quot;</textarea>
+<button id="run">Run Hazel</button> <button id="reset">Reset example</button>
+<output for="code" aria-live="polite">Example result · Decline</output>
+<noscript>Enable JavaScript to run edits.</noscript>
+<p>Runs locally with the <a href="../../runtime.txt">Hazel library</a>. Edits expire when you leave.</p>
+</main>
+<footer><a href="../../assistant/">Related service</a><a href="../fish/">Next · The floating staff →</a></footer>
+<script src="../../demo.js"></script>
+</html>

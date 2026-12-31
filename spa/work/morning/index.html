@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The morning briefing · AI executive assistant | Adapton Spa</title>
+<meta name="description" content="The first item on the agenda is whether to hold the morning briefing.">
+<link rel="canonical" href="https://adapton.org/spa/work/morning/">
+<meta property="og:image" content="https://adapton.org/spa/lantern.webp">
+<link rel="stylesheet" href="/spa/service.css">
+<link rel="icon" href="/adapton-logo-bonsai-dark.svg">
+<header><a href="/spa/">adapton spa</a><small>Operations</small></header>
+<main>
+<p><a href="../">Operations register</a> / 01</p>
+<h1>The morning briefing</h1>
+<div class="intro">
+<img class="pond" src="../../lantern.webp" alt="">
+<div><small>AI executive assistant</small><p style="font-size:1.5rem">The first item on the agenda is whether to hold the morning briefing.</p></div></div>
+<p>The closing shift records any changes to the pond. At 6:30 the assistant compares the log with yesterday’s approved plan. If the two agree, everyone gets the first half hour back.</p>
+<h2>Incident report</h2>
+<p>The calendar treated a cancelled briefing as a change to the plan. For six mornings the only item of business was the cancellation of the previous meeting.</p>
+<h2>Revised procedure</h2>
+<p>We now count changes to the pond separately from changes to the calendar.</p>
+<h2><label for="code">Test the rule in Hazel</label></h2>
+<p>Set pond_changes to 1. Calendar changes can be any number.</p>
+<textarea id="code" rows="5" spellcheck="false" autocapitalize="off">let pond_changes = 0 in
+let calendar_changes = 6 in
+if pond_changes &gt; 0 then &quot;Convene at 06:30&quot;
+else &quot;Release the room&quot;</textarea>
+<button id="run">Run Hazel</button> <button id="reset">Reset example</button>
+<output for="code" aria-live="polite">Example result · Release the room</output>
+<noscript>Enable JavaScript to run edits.</noscript>
+<p>Runs locally with the <a href="../../runtime.txt">Hazel library</a>. Edits expire when you leave.</p>
+</main>
+<footer><a href="../../assistant/">Related service</a><a href="../reception/">Next · The silent treatment →</a></footer>
+<script src="../../demo.js"></script>
+</html>

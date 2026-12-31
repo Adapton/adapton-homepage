@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opening the second pond · Workflow templates | Adapton Spa</title>
+<meta name="description" content="We copied six operating procedures from the east pond to the west pond. The first five worked immediately.">
+<link rel="canonical" href="https://adapton.org/spa/work/second-pond/">
+<meta property="og:image" content="https://adapton.org/spa/bamboo.webp">
+<link rel="stylesheet" href="/spa/service.css">
+<link rel="icon" href="/adapton-logo-bonsai-dark.svg">
+<header><a href="/spa/">adapton spa</a><small>Operations</small></header>
+<main>
+<p><a href="../">Operations register</a> / 03</p>
+<h1>Opening the second pond</h1>
+<div class="intro">
+<img class="pond" src="../../bamboo.webp" alt="">
+<div><small>Workflow templates</small><p style="font-size:1.5rem">We copied six operating procedures from the east pond to the west pond. The first five worked immediately.</p></div></div>
+<p>Both ponds use the same opening checklist, pump inspection, water test, visitor count, feeding round and closing report. Each task reads its destination from a shared record.</p>
+<h2>Incident report</h2>
+<p>The feeding round still contained the words “walk east.” The east pond passed its weight target ahead of schedule.</p>
+<h2>Revised procedure</h2>
+<p>Each instruction now takes a pond name. A separate feed log for each pond prevents a second serving on a retry.</p>
+<h2><label for="code">Test the rule in Hazel</label></h2>
+<p>Set east to true. Leave the feeding records alone.</p>
+<textarea id="code" rows="6" spellcheck="false" autocapitalize="off">let east = false in
+let east_fed = true in
+let west_fed = false in
+let fed = if east then east_fed else west_fed in
+if fed then &quot;Round complete&quot; else &quot;Issue one serving&quot;</textarea>
+<button id="run">Run Hazel</button> <button id="reset">Reset example</button>
+<output for="code" aria-live="polite">Example result · Issue one serving</output>
+<noscript>Enable JavaScript to run edits.</noscript>
+<p>Runs locally with the <a href="../../runtime.txt">Hazel library</a>. Edits expire when you leave.</p>
+</main>
+<footer><a href="../../automation/">Related service</a><a href="../waterfront/">Next · Waterfront enquiries →</a></footer>
+<script src="../../demo.js"></script>
+</html>

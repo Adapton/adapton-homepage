@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The silent treatment · Front desk automation | Adapton Spa</title>
+<meta name="description" content="The quiet room had the highest call volume in the building.">
+<link rel="canonical" href="https://adapton.org/spa/work/reception/">
+<meta property="og:image" content="https://adapton.org/spa/towels.webp">
+<link rel="stylesheet" href="/spa/service.css">
+<link rel="icon" href="/adapton-logo-bonsai-dark.svg">
+<header><a href="/spa/">adapton spa</a><small>Operations</small></header>
+<main>
+<p><a href="../">Operations register</a> / 02</p>
+<h1>The silent treatment</h1>
+<div class="intro">
+<img class="pond" src="../../towels.webp" alt="">
+<div><small>Front desk automation</small><p style="font-size:1.5rem">The quiet room had the highest call volume in the building.</p></div></div>
+<p>Guests could request another towel by telephone. Reception called back to confirm each request. Every confirmation interrupted a treatment and generated a new call asking us to stop ringing.</p>
+<h2>Incident report</h2>
+<p>The dashboard counted each successful callback as a resolved case. By lunch the desk had resolved the same towel eleven times.</p>
+<h2>Revised procedure</h2>
+<p>A quiet-room request now goes straight to housekeeping. We close it when the towel arrives.</p>
+<h2><label for="code">Test the rule in Hazel</label></h2>
+<p>Change delivered to true. Then try a room outside the quiet wing.</p>
+<textarea id="code" rows="6" spellcheck="false" autocapitalize="off">let quiet = true in
+let delivered = false in
+if delivered then &quot;Close request&quot;
+else if quiet then &quot;Deliver without calling&quot;
+else &quot;Confirm delivery time&quot;</textarea>
+<button id="run">Run Hazel</button> <button id="reset">Reset example</button>
+<output for="code" aria-live="polite">Example result · Deliver without calling</output>
+<noscript>Enable JavaScript to run edits.</noscript>
+<p>Runs locally with the <a href="../../runtime.txt">Hazel library</a>. Edits expire when you leave.</p>
+</main>
+<footer><a href="../../front-desk/">Related service</a><a href="../second-pond/">Next · Opening the second pond →</a></footer>
+<script src="../../demo.js"></script>
+</html>

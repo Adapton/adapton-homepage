@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The floating staff · Website operations | Adapton Spa</title>
+<meta name="description" content="Two members of staff have access to every part of the reception page. Neither can press a button.">
+<link rel="canonical" href="https://adapton.org/spa/work/fish/">
+<meta property="og:image" content="https://adapton.org/spa/garden.webp">
+<link rel="stylesheet" href="/spa/service.css">
+<link rel="icon" href="/adapton-logo-bonsai-dark.svg">
+<header><a href="/spa/">adapton spa</a><small>Operations</small></header>
+<main>
+<p><a href="../">Operations register</a> / 08</p>
+<h1>The floating staff</h1>
+<div class="intro">
+<img class="pond" src="../../garden.webp" alt="">
+<div><small>Website operations</small><p style="font-size:1.5rem">Two members of staff have access to every part of the reception page. Neither can press a button.</p></div></div>
+<p>The goldfish swim in a transparent layer above the page. Each follows a separate route. The browser delivers every click to the link, button or paragraph underneath.</p>
+<h2>Incident report</h2>
+<p>A visitor can request reduced motion before arriving at reception. The duty manager has to know before assigning either fish a shift.</p>
+<h2>Revised procedure</h2>
+<p>Visitors can pause both fish at reception. The sales report continues to run with no fish on duty.</p>
+<h2><label for="code">Test the rule in Hazel</label></h2>
+<p>Set reduced to true to check the initial staffing level. The control at reception operates independently.</p>
+<textarea id="code" rows="4" spellcheck="false" autocapitalize="off">let reduced = false in
+let paused = false in
+if reduced then 0 else if paused then 0 else 2</textarea>
+<button id="run">Run Hazel</button> <button id="reset">Reset example</button>
+<output for="code" aria-live="polite">Example result · 2</output>
+<noscript>Enable JavaScript to run edits.</noscript>
+<p>Runs locally with the <a href="../../runtime.txt">Hazel library</a>. Edits expire when you leave.</p>
+</main>
+<footer><a href="../../#report">Visit reception</a><a href="../morning/">Next · The morning briefing →</a></footer>
+<script src="../../demo.js"></script>
+</html>
