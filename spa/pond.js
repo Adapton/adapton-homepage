@@ -156,8 +156,9 @@ import { Engine } from "./adapton.js"
     panel.querySelectorAll('.node').forEach((el,i) => {
       const n = nodes[i]
       el.classList.toggle('dirty', dirty(n))
+      const count = evaluations[n.id[0]]
       el.querySelector('span').textContent = n.body ?
-        (dirty(n) ? 'Dirty' : 'Clean') + ' · ' + evaluations[n.id[0]] + ' evals' :
+        (dirty(n) ? 'Dirty' : 'Clean') + ' · ' + count + (count === 1 ? ' eval' : ' evals') :
         n.key.toFixed(2) + ' s'
     })
     panel.querySelectorAll('.edge').forEach((el,i) => {
@@ -218,7 +219,7 @@ import { Engine } from "./adapton.js"
         const clock=clocks[tick.dataset.tick]
         advance(clock,1)
         inspect()
-        log.textContent=clock.name+' advanced. No frame requested.'
+        log.textContent=clock.name+' advanced by one second. Request a frame to see the change.'
       }
     }
     document.querySelector('#demand').onclick=()=>{

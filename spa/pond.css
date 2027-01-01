@@ -14,9 +14,9 @@ header {flex-wrap:wrap}
 #routes .node {font-size:clamp(.82rem,3vw,1rem);font-variant-numeric:tabular-nums}
 #routes .node span {display:block;font-weight:400}
 #routes .root {grid-column:1/-1;width:48%;justify-self:center}
-#routes .edge {padding:.5rem 0;font-weight:600}
+#routes .edge {display:grid;justify-items:center;padding:.35rem 0;font-weight:600;font-size:.9rem}
 #routes .edge.dirty {color:#994311;text-decoration:underline dashed;text-underline-offset:.25em}
 [data-palette=dark] #routes .edge.dirty {color:#ffcb87}
 #circulation output {text-align:center}
-#routes svg {width:1.3em;height:1.3em;vertical-align:middle;margin-right:.3em;fill:none;stroke:currentColor;stroke-width:2}
+#routes svg {width:1.3em;height:1.3em;display:block;fill:none;stroke:currentColor;stroke-width:2}
 #still:not([hidden]) {display:block;width:min(100%,35rem);margin:1rem auto;background:linear-gradient(160deg,#408b8644,#28738477);border-radius:1rem}
