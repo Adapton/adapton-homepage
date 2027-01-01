@@ -85,27 +85,6 @@ button{margin-bottom:.4rem}
 <canvas id="pond" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:100;pointer-events:none"></canvas>
 <script type="module" src="pond.js"></script>
 <header><a href="../">adapton</a><small>The Adapton spa</small><button id="fish" style="padding:.55rem .9rem;font-size:.85rem" hidden>Pause fish</button></header>
-<details id="circulation" hidden>
-<summary>Inspect pond circulation <span id="condition"></span></summary>
-<h2>The pond’s demanded computation graph</h2>
-<p>Follow the arrows from the pond to each director of circulation. The pond forces two computations. Each fish reads her own clock to choose a position and a tail stroke.</p>
-<p>Pause the fish, advance Maple’s clock, then request a frame. Watch which evaluation counts go up. Pearl keeps her place.</p>
-<div class="controls">
-<button id="shift">Pause fish</button>
-<button data-tick="0">Maple +1 s</button><button data-tick="1">Pearl +1 s</button>
-<button id="demand">Request one frame</button>
-</div>
-<canvas id="still" width="560" height="160" aria-label="Last requested pond frame" hidden></canvas>
-<div id="routes">
-<div class="node root">Pond<span></span></div>
-<div class="edge"><svg aria-hidden="true" viewBox="0 0 24 24"><path transform="rotate(45 12 12)" d="M12 1V21 M5 14L12 21L19 14"/></svg><span></span></div><div class="edge"><svg aria-hidden="true" viewBox="0 0 24 24"><path transform="rotate(-45 12 12)" d="M12 1V21 M5 14L12 21L19 14"/></svg><span></span></div>
-<div class="node">Maple<span></span></div><div class="node">Pearl<span></span></div>
-<div class="edge"><svg aria-hidden="true" viewBox="0 0 24 24"><path transform="rotate(0 12 12)" d="M12 1V21 M5 14L12 21L19 14"/></svg><span></span></div><div class="edge"><svg aria-hidden="true" viewBox="0 0 24 24"><path transform="rotate(0 12 12)" d="M12 1V21 M5 14L12 21L19 14"/></svg><span></span></div>
-<div class="node">Maple’s clock<span></span></div><div class="node">Pearl’s clock<span></span></div>
-</div>
-<output aria-live="polite" id="pond-log"></output>
-<p>Dirty means a dependency needs checking. Pausing releases demand and leaves the last frame in place. The graph samples the live <a href="https://github.com/Adapton/adapton-ts">Adapton TypeScript engine</a> four times a second while the fish swim.</p>
-</details>
 <dialog id="intake" aria-labelledby="consult">
 <h2 id="consult">Complimentary consultation</h2>
 <form>
@@ -204,6 +183,27 @@ button{margin-bottom:.4rem}
 </section>
 <h2>From orders to profit</h2>
 <p>Sales are only the first step. Suppose a grower corrects the cost of a pine. Profit changes, but the sales figure above stays current. Adapton tracks which values each calculation read. An edit marks dependent work for checking, and requesting a result gives the system a reason to check it. This is called demand-driven computation.</p>
+<details id="circulation" hidden>
+<summary>Inspect pond circulation <span id="condition"></span></summary>
+<h2>The pond’s demanded computation graph</h2>
+<p>Follow the arrows from the pond to each director of circulation. The pond forces two computations. Each fish reads her own clock to choose a position and a tail stroke.</p>
+<p>Pause the fish, advance Maple’s clock, then request a frame. Watch which evaluation counts go up. Pearl keeps her place.</p>
+<div class="controls">
+<button id="shift">Pause fish</button>
+<button data-tick="0">Maple +1 s</button><button data-tick="1">Pearl +1 s</button>
+<button id="demand">Request one frame</button>
+</div>
+<canvas id="still" width="560" height="160" aria-label="Last requested pond frame" hidden></canvas>
+<div id="routes">
+<div class="node root">Pond<span></span></div>
+<div class="edge"><svg aria-hidden="true" viewBox="0 0 24 24"><path transform="rotate(45 12 12)" d="M12 1V21 M5 14L12 21L19 14"/></svg><span></span></div><div class="edge"><svg aria-hidden="true" viewBox="0 0 24 24"><path transform="rotate(-45 12 12)" d="M12 1V21 M5 14L12 21L19 14"/></svg><span></span></div>
+<div class="node">Maple<span></span></div><div class="node">Pearl<span></span></div>
+<div class="edge"><svg aria-hidden="true" viewBox="0 0 24 24"><path transform="rotate(0 12 12)" d="M12 1V21 M5 14L12 21L19 14"/></svg><span></span></div><div class="edge"><svg aria-hidden="true" viewBox="0 0 24 24"><path transform="rotate(0 12 12)" d="M12 1V21 M5 14L12 21L19 14"/></svg><span></span></div>
+<div class="node">Maple’s clock<span></span></div><div class="node">Pearl’s clock<span></span></div>
+</div>
+<output aria-live="polite" id="pond-log"></output>
+<p>Dirty means a dependency needs checking. Pausing releases demand and leaves the last frame in place. The graph samples the live <a href="https://github.com/Adapton/adapton-ts">Adapton TypeScript engine</a> four times a second while the fish swim.</p>
+</details>
 <h2>Where automated workflows can reuse work</h2>
 <article><h3>Scheduled reporting</h3><p>Group orders by store and day. When a refund arrives late, update the affected group and the totals that include it. Compare the result with a full rebuild to catch missing dependencies.</p></article>
 <article><h3>Pipelines between systems</h3><p>In a Shopify to Google Sheets integration, key each row by order ID. A retry should update that row. Keep a record of successful writes outside the calculation so a replay cannot silently append a second sale.</p></article>
