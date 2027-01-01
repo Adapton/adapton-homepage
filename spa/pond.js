@@ -1,16 +1,20 @@
+import { Engine } from "./adapton.js"
+
 (() => {
   const canvas = document.querySelector('#pond')
-  const c = canvas.getContext('2d')
-  if (!c) return
+  const still = document.querySelector('#still')
+  const overlay = canvas.getContext('2d')
+  if (!overlay) return
+  let c = overlay
   const button = document.querySelector('#fish')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const {sin, cos, PI} = Math
-  let time = 0, last = 0, frame, running = false
+  let last = 0, frame, running = false
   function size() {
     const d = Math.min(devicePixelRatio, 2)
     canvas.width = innerWidth * d
     canvas.height = innerHeight * d
-    c.scale(d, d)
+    overlay.scale(d, d)
   }
   size()
   addEventListener('resize', size)
@@ -87,42 +91,146 @@
       oval(25,side*10-.6,.7,.7,'white')
     }
   }
-  function fish(offset, duration, lane, direction, scale) {
-    const u = (offset+time/duration)%1
-    const t = u*PI*2
-    const span = innerWidth+260
-    const amplitude = Math.min(80,innerHeight*.1)
-    const y = lane*innerHeight+amplitude*sin(t*1.6+offset)
-    const x = (direction===1?u:1-u)*span-130
-    c.save()
-    c.translate(x,y)
-    c.scale(direction,1)
-    c.rotate(Math.atan(amplitude*10.05*cos(t*1.6+offset)/span)+.035*sin(time*5))
-    const s = scale*Math.min(1,innerWidth/620)
-    c.scale(s,s)
-    c.globalAlpha = .92
-    swim(time*5+offset*10,direction<0)
-    c.restore()
+  // Keep viewport projection and canvas effects outside the cached computations.
+  const graph = new Engine()
+  const group = graph.standingGroup()
+  const evaluations = {Pond:0, Maple:0, Pearl:0}
+  const clocks = []
+  function route(name, offset, duration, lane, direction, scale) {
+    const clock = graph.cell(name + ' clock', 0)
+    clocks.push(clock)
+    return graph.thunk(name, clock, () => {
+      evaluations[name]++
+      const time = graph.get(clock)
+      const u = (offset + time/duration) % 1
+      const wave = u*PI*3.2 + offset
+      return {
+        x: direction === 1 ? u : 1-u, lane, direction, scale,
+        rise: sin(wave), slope: PI*3.2*cos(wave),
+        turn: .035*sin(time*5), phase: time*5+offset*10
+      }
+    })
+  }
+  const maple = route('Maple', .23, 24, .61, 1, 1)
+  const pearl = route('Pearl', .32, 31, .26, -1, .79)
+  const pond = graph.thunk('Pond', [maple, pearl], () => {
+    evaluations.Pond++
+    return [graph.force(maple), graph.force(pearl)]
+  })
+  let observer, poses
+  function paint() {
+    if (!running && !still) return
+    c = running ? overlay : still.getContext('2d')
+    const width = running ? innerWidth : still.width
+    const height = running ? innerHeight : still.height
+    c.clearRect(0,0,width,height)
+    const span = running ? width+260 : width-100
+    const amplitude = Math.min(80,height*.1)
+    for (const pose of poses) {
+      c.save()
+      c.translate(pose.x*span+(running ? -130 : 50), pose.lane*height+amplitude*pose.rise)
+      c.scale(pose.direction,1)
+      c.rotate(Math.atan(amplitude*pose.slope/span)+pose.turn)
+      const s = pose.scale*(running ? Math.min(1,width/620) : .55)
+      c.scale(s,s)
+      c.globalAlpha = .92
+      swim(pose.phase,pose.direction<0)
+      c.restore()
+    }
+  }
+  addEventListener('resize', paint)
+  const panel = document.querySelector('#circulation')
+  const shift = document.querySelector('#shift')
+  const log = document.querySelector('#pond-log')
+  let sampled = 0
+  function inspect() {
+    if (!panel) return
+    // Read the pinned engine's current traces without forcing a thunk or
+    // retaining an unbounded history. Layout is fixed for these five sites.
+    const nodes = [pond, maple, pearl, ...clocks].map(h => graph.nodes.get(h.name))
+    const edges = nodes.flatMap(n => n.trace)
+    const dirty = n => n.trace.some(e => e.dirty)
+    document.querySelector('#condition').textContent =
+      ' · ' + (running ? 'On duty' : 'Resting') + (dirty(nodes[0]) ? ' · Dirty' : ' · Clean')
+    if (!panel.open) return
+    panel.querySelectorAll('.node').forEach((el,i) => {
+      const n = nodes[i]
+      el.classList.toggle('dirty', dirty(n))
+      el.querySelector('span').textContent = n.body ?
+        (dirty(n) ? 'Dirty' : 'Clean') + ' · ' + evaluations[n.id[0]] + ' evals' :
+        n.key.toFixed(2) + ' s'
+    })
+    panel.querySelectorAll('.edge').forEach((el,i) => {
+      const e = edges[i]
+      el.classList.toggle('dirty', e.dirty)
+      el.querySelector('span').textContent = e.kind + (e.dirty ? ' · dirty' : '')
+      el.title = e.source[0] + ' → ' + e.target[0]
+    })
+  }
+  function advance(clock, seconds) {
+    graph.put(clock, graph.peek(clock) + seconds)
   }
   function draw(now) {
     frame=requestAnimationFrame(draw)
     if (now-last<30) return
-    time+=Math.min(60,now-last)/1000
+    for (const clock of clocks) advance(clock, Math.min(60,now-last)/1000)
     last=now
-    c.clearRect(0,0,innerWidth,innerHeight)
-    fish(.23,24,.61,1,1)
-    fish(.32,31,.26,-1,.79)
+    poses=observer.value()
+    paint()
+    if (panel?.open && now-sampled>=250) {
+      inspect()
+      sampled=now
+    }
   }
   function setMotion(on) {
-    running=on
-    canvas.dataset.staff = on ? "2" : "0"
     cancelAnimationFrame(frame)
-    c.clearRect(0,0,innerWidth,innerHeight)
+    observer?.release()
+    observer = undefined
+    running=on
+    canvas.hidden=!on
+    if (still) still.hidden=on
+    canvas.dataset.staff = on ? "2" : "0"
     button.textContent=on?'Pause fish':'Resume fish'
-    if(on) frame=requestAnimationFrame(draw)
+    if (on) {
+      observer=group.observe(pond)
+      poses=observer.value()
+      last=performance.now()
+      frame=requestAnimationFrame(draw)
+    } else if (!poses) {
+      poses=graph.force(pond)
+    }
+    paint()
+    if (panel) {
+      shift.textContent=button.textContent
+      log.textContent=on?'Both routes operating.':'No standing demand.'
+      inspect()
+    }
   }
   button.hidden=false
   button.onclick=()=>setMotion(!running)
+  if (panel) {
+    panel.hidden=false
+    panel.ontoggle=inspect
+    shift.onclick=button.onclick
+    for (const tick of panel.querySelectorAll('[data-tick]')) {
+      tick.onclick=()=>{
+        if (running) setMotion(false)
+        const clock=clocks[tick.dataset.tick]
+        advance(clock,1)
+        inspect()
+        log.textContent=clock.name+' advanced. No frame requested.'
+      }
+    }
+    document.querySelector('#demand').onclick=()=>{
+      if (running) setMotion(false)
+      const before={...evaluations}
+      poses=graph.force(pond)
+      paint()
+      inspect()
+      log.textContent=Object.keys(before).map(name =>
+        name + (evaluations[name]===before[name]?' reused':' evaluated')).join(' · ')
+    }
+  }
   reduced.addEventListener('change',()=>setMotion(!reduced.matches))
   setMotion(!reduced.matches)
 })()

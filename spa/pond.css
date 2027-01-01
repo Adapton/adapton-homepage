@@ -1,0 +1,22 @@
+header {flex-wrap:wrap}
+#ingredients {font:italic 1rem/1.5 Georgia;max-width:62ch}
+#intake {width:min(30rem,80vw);padding:1.4rem;border:1px solid #a2ac92;border-radius:1rem;background:#fff8ea;color:#193c33}
+[data-palette=dark] #intake {background:#112e41;color:#fff8ea}
+#intake::backdrop {background:#071d20aa}
+#intake h2 {margin:0 0 1rem}
+#intake label,#intake p,#circulation {font:1rem/1.5 system-ui}
+#intake input,#intake select {display:block;width:100%;box-sizing:border-box;padding:.5rem;font:inherit;border:1px solid #80988b;border-radius:.4rem;margin:.25rem 0 .8rem}
+#circulation {border-bottom:1px solid #a2ac92;padding:.85rem 0}
+#circulation summary {cursor:pointer;font-weight:600}
+#circulation summary span {font-weight:400}
+#circulation p {max-width:65ch}
+#routes {max-width:36rem;margin:1.5rem auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.5rem;text-align:center}
+#routes .node {font-size:clamp(.82rem,3vw,1rem);font-variant-numeric:tabular-nums}
+#routes .node span {display:block;font-weight:400}
+#routes .root {grid-column:1/-1;width:48%;justify-self:center}
+#routes .edge {padding:.5rem 0;font-weight:600}
+#routes .edge.dirty {color:#994311;text-decoration:underline dashed;text-underline-offset:.25em}
+[data-palette=dark] #routes .edge.dirty {color:#ffcb87}
+#circulation output {text-align:center}
+#routes svg {width:1.3em;height:1.3em;vertical-align:middle;margin-right:.3em;fill:none;stroke:currentColor;stroke-width:2}
+#still:not([hidden]) {display:block;width:min(100%,35rem);margin:1rem auto;background:linear-gradient(160deg,#408b8644,#28738477);border-radius:1rem}

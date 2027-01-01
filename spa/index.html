@@ -10,6 +10,21 @@
 <link rel="canonical" href="https://adapton.org/spa/">
 <meta property="og:image" content="https://adapton.org/spa/garden.webp">
 <link rel="icon" href="../adapton-logo-bonsai-dark.svg">
+<link rel="stylesheet" href="pond.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Adapton Spa",
+  "url": "https://adapton.org/spa/",
+  "genre": "Satire",
+  "learningResourceType": "Interactive demonstration",
+  "about": ["Incremental computation", "Nominal memoization", "Demanded computation graphs"],
+  "teaches": "How changing an input marks dependencies dirty and demanding an output reuses unaffected work.",
+  "isBasedOn": "https://matthewhammer.org/adapton/",
+  "inLanguage": "en"
+}
+</script>
 <style>
 body{margin:auto;padding:0 5vw 5rem;max-width:980px;background:#fff8ea;color:#193c33;font:1.16rem/1.6 Georgia,serif}
 header,footer,article{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-bottom:1px solid #a2ac92;padding:1.2rem 0}
@@ -68,12 +83,47 @@ button{margin-bottom:.4rem}
 #shelves span{display:block;font-weight:400}
 </style>
 <canvas id="pond" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:100;pointer-events:none"></canvas>
-<script defer src="pond.js"></script>
+<script type="module" src="pond.js"></script>
 <header><a href="../">adapton</a><small>The Adapton spa</small><button id="fish" style="padding:.55rem .9rem;font-size:.85rem" hidden>Pause fish</button></header>
-<aside class="project-notice" aria-label="Adapton project notice">
-<strong>Adapton project notice</strong>
-We do not recognize unrelated sites using this name as representatives of our project or endorse their services.
-</aside>
+<details id="circulation" hidden>
+<summary>Inspect pond circulation <span id="condition"></span></summary>
+<h2>The pond’s demanded computation graph</h2>
+<p>Follow the arrows from the pond to each director of circulation. The pond forces two computations. Each fish reads her own clock to choose a position and a tail stroke.</p>
+<p>Pause the fish, advance Maple’s clock, then request a frame. Watch which evaluation counts go up. Pearl keeps her place.</p>
+<div class="controls">
+<button id="shift">Pause fish</button>
+<button data-tick="0">Maple +1 s</button><button data-tick="1">Pearl +1 s</button>
+<button id="demand">Request one frame</button>
+</div>
+<canvas id="still" width="560" height="160" aria-label="Last requested pond frame" hidden></canvas>
+<div id="routes">
+<div class="node root">Pond<span></span></div>
+<div class="edge"><svg aria-hidden="true" viewBox="0 0 24 24"><path transform="rotate(45 12 12)" d="M12 1V21 M5 14L12 21L19 14"/></svg><span></span></div><div class="edge"><svg aria-hidden="true" viewBox="0 0 24 24"><path transform="rotate(-45 12 12)" d="M12 1V21 M5 14L12 21L19 14"/></svg><span></span></div>
+<div class="node">Maple<span></span></div><div class="node">Pearl<span></span></div>
+<div class="edge"><svg aria-hidden="true" viewBox="0 0 24 24"><path transform="rotate(0 12 12)" d="M12 1V21 M5 14L12 21L19 14"/></svg><span></span></div><div class="edge"><svg aria-hidden="true" viewBox="0 0 24 24"><path transform="rotate(0 12 12)" d="M12 1V21 M5 14L12 21L19 14"/></svg><span></span></div>
+<div class="node">Maple’s clock<span></span></div><div class="node">Pearl’s clock<span></span></div>
+</div>
+<output aria-live="polite" id="pond-log"></output>
+<p>Dirty means a dependency needs checking. Pausing releases demand and leaves the last frame in place. The graph samples the live <a href="https://github.com/Adapton/adapton-ts">Adapton TypeScript engine</a> four times a second while the fish swim.</p>
+</details>
+<dialog id="intake" aria-labelledby="consult">
+<h2 id="consult">Complimentary consultation</h2>
+<form>
+<label>Where do you feel the most repetition?
+<input name="Discomfort" maxlength="140" placeholder="Recalculating the entire payroll"></label>
+<label>Which inputs change, and how often?
+<input name="Inputs" maxlength="140" placeholder="One timesheet every Friday"></label>
+<label>Which outputs do you actually need?
+<input name="Demand" maxlength="140" placeholder="This week’s total"></label>
+<label>Which invariant should we preserve?
+<input name="Invariant" maxlength="140" placeholder="Every employee gets paid exactly once"></label>
+<label>Preferred proof assistant
+<select name="Proof assistant"><option>No preference</option><option>Lean</option><option>Rocq</option><option>Agda</option><option>Isabelle</option><option>Whichever is on duty</option></select></label>
+<p>All fields are optional. Leave out confidential details. Review the draft in your email app before sending.</p>
+<div class="controls"><button>Open email draft</button><button type="button">Close</button></div>
+</form>
+</dialog>
+<script type="module" src="consultation.js"></script>
 <main>
 <h1>Operations automation for small businesses</h1>
 <p class="tagline">Work that repeats every week should free a person.</p>
@@ -81,6 +131,7 @@ We do not recognize unrelated sites using this name as representatives of our pr
 <a class="book" href="mailto:matthewhammer@gmail.com?subject=Adapton%20Spa%20introductory%20call">Book a call</a>
 <p><a href="#services">Browse services</a> · <a href="work/">Operations register</a> · <a href="#report">Try the sales report</a> · <a href="#project">About Adapton</a></p>
 <img class="pond hero" data-night="night/garden.webp" src="garden.webp" alt="Three goldfish in a garden pond beside a steaming bathhouse">
+<p id="ingredients"><strong>Active ingredients</strong> · Pure demand-driven incremental computation, enriched with nominal memoization and structural sharing. Originally formulated at <a href="https://matthewhammer.org/adapton/">PLDI 2014</a>. Paraben free.</p>
 <nav aria-label="Spa directory" style="font:600 1rem/2 system-ui"><a href="capibilities/">Capabilities</a> · <a href="team/">Team</a> · <a href="status/">Status</a> · <a href="pricing/">Pricing</a> · <a href="research/">Research</a> · <a href="careers/">Careers</a> · <a href="#testimonials">Testimonials</a> · <a href="faq/">FAQ</a></nav>
 <section id="services">
 <h2>Choose a treatment</h2>
@@ -195,6 +246,10 @@ We do not recognize unrelated sites using this name as representatives of our pr
 </blockquote>
 </details>
 </section>
+<aside class="project-notice" aria-label="Adapton project notice">
+<strong>Adapton project notice</strong>
+We do not recognize unrelated sites using this name as representatives of our project or endorse their services.
+</aside>
 <aside id="project"><strong>About the Adapton name</strong>
 <p>Adapton.org is the home of the incremental computation research project. We published under the name Adapton in our <a href="https://matthewhammer.org/adapton/">2014 PLDI paper</a>.</p>
 <p>The spa and pond scenes are AI-generated illustrations.</p></aside>
